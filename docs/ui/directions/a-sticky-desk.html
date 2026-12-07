@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A: Sticky desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #000000;
+  --ink-2: #444444;
+  --lavender: #D2BDFF;
+  --mint: #B4F2A6;
+  --sky: #C3E4FA;
+  --peach: #FFD6A3;
+  --lime: #D8FF3E;
+  --alarm: #A3150F;
+  --alarm-bg: #FFE9E6;
+  --line: 1px solid var(--ink);
+  --r-note: 20px;
+  --r-ctl: 12px;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-ui: "Bricolage Grotesque", system-ui, sans-serif;
+  --display-stretch: 75%;
+  --display-weight: 800;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --shadow-note: 0 14px 28px -12px rgba(60, 30, 120, .35);
+  --shadow-menu: 0 8px 20px -8px rgba(0, 0, 0, .3);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--font-ui); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.top { display: flex; align-items: center; gap: var(--s3); max-width: 46rem; margin: 0 auto; padding: var(--s5) var(--s5) var(--s2); }
+.brand { display: inline-flex; align-items: center; gap: var(--s3); font: 800 2.25rem/1 var(--font-display); text-decoration: none; margin-right: auto; }
+.brand-mark { display: inline-grid; place-items: center; width: 40px; height: 40px; background: var(--lime); border: var(--line); border-radius: 10px;
+  transform: rotate(-8deg); box-shadow: 0 6px 12px -6px rgba(60, 30, 120, .45); }
+.brand-mark svg { width: 24px; height: 24px; }
+.avatar { display: inline-grid; place-items: center; width: 40px; height: 40px; border: var(--line); border-radius: 50%; background: var(--peach); font-weight: 700; font-size: .875rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4);
+  font: 600 1rem/1 var(--font-ui); color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--r-ctl); cursor: pointer; text-decoration: none; }
+.btn:hover { background: #F3F3F3; }
+.btn-primary { background: var(--lime); }
+.btn-primary:hover { background: #C8F21F; }
+.btn-plain { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 3px; }
+.btn-danger { color: var(--alarm); border-color: var(--alarm); }
+.btn[disabled] { background: #EDEDED; color: #4A4A4A; border-style: dashed; cursor: progress; }
+.icon-btn { width: 36px; height: 36px; padding: 0; min-height: 0; border-radius: 10px; }
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn.del { color: var(--alarm); border-color: var(--alarm); }
+.icon-btn.del:hover { background: var(--alarm-bg); }
+main { max-width: 46rem; margin: 0 auto; padding: var(--s5) var(--s5) var(--s7); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2); padding: 2px 2px var(--s3); margin-bottom: var(--s5); scrollbar-width: thin; }
+.chip { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s4); border: var(--line); border-radius: var(--r-ctl); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.chip:hover { background: #F3F3F3; }
+.chip[aria-current] { background: var(--lime); }
+.chip .k { font-weight: 400; margin-left: var(--s2); color: var(--ink-2); }
+.flash { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding: var(--s2) var(--s2) var(--s2) var(--s4); min-height: 52px; border: var(--line); border-radius: var(--r-ctl); background: var(--mint); }
+.flash span { flex: 1; }
+.flash .btn { min-height: 36px; }
+.note { position: relative; padding: var(--s5) var(--s6); background: var(--lavender); border: var(--line); border-radius: var(--r-note);
+  transform: rotate(-1.5deg); box-shadow: var(--shadow-note); margin: var(--s2) var(--s2) var(--s6); }
+.note h1 { margin: 0; font: 700 3.5rem/1 var(--font-display); letter-spacing: .01em; overflow-wrap: anywhere; }
+.note p { margin: var(--s2) 0 0; font-size: 1.125rem; }
+.overdue-count { color: var(--alarm); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s5); }
+.add { display: grid; grid-template-columns: 1fr 11rem auto; gap: var(--s2); margin-top: var(--s4); }
+.add-flash { margin-top: var(--s4); }
+label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+input[type=text], input[type=date] { min-height: 44px; padding: 0 var(--s3); font: 400 1rem var(--font-ui); color: var(--ink); background: var(--paper);
+  border: var(--line); border-radius: var(--r-ctl); width: 100%; }
+.rows { list-style: none; margin: 0; padding: 0; border: var(--line); border-radius: var(--r-ctl); }
+.row { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s3); align-items: start; padding: var(--s3) var(--s4); border-top: var(--line); }
+.row:first-child { border-top: 0; }
+.row.is-new { background: #F7FFD6; }
+.row:last-child { border-radius: 0 0 11px 11px; }
+.check { width: 28px; height: 28px; margin-top: 4px; border: var(--line); border-radius: 50%; background: var(--paper); cursor: pointer; padding: 0; }
+.check:hover { background: var(--lime); }
+.title { font-weight: 600; overflow-wrap: anywhere; }
+.meta { font-size: .875rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.badge { display: inline-block; padding: 0 var(--s2); font: 600 .8125rem/1.6 var(--font-ui); color: var(--alarm); background: var(--alarm-bg); border: 1px solid var(--alarm); border-radius: 999px; }
+.ctl { display: flex; gap: var(--s1); align-items: start; }
+.move { position: relative; }
+.move summary { list-style: none; cursor: grab; }
+.move summary::-webkit-details-marker { display: none; }
+.move[open] summary { background: var(--sky); }
+.move-menu { position: absolute; right: 0; top: calc(100% + var(--s1)); z-index: 2; display: grid; gap: var(--s1); padding: var(--s2); min-width: 9.5rem;
+  background: var(--paper); border: var(--line); border-radius: var(--r-ctl); box-shadow: var(--shadow-menu); }
+.move-menu .btn { min-height: 40px; justify-content: flex-start; border-color: transparent; }
+.move-menu .btn:hover { border-color: var(--ink); }
+.more { display: inline-block; margin-top: var(--s5); font-weight: 600; }
+.stale { padding: var(--s4); border: 1px solid var(--alarm); border-radius: var(--r-ctl); background: var(--alarm-bg); }
+.stale strong { display: block; margin-bottom: var(--s2); }
+.err { color: var(--alarm); font-size: .875rem; font-weight: 600; margin-top: var(--s1); }
+input.invalid { border-color: var(--alarm); box-shadow: inset 0 0 0 1px var(--alarm); }
+h2 { font: 700 2rem/1.1 var(--font-display); margin: var(--s7) 0 var(--s4); }
+.kit { display: grid; gap: var(--s5); }
+.kit section { border-top: var(--line); padding-top: var(--s4); }
+.kit h3 { font-size: 1rem; margin: 0 0 var(--s3); }
+.confirm { border: var(--line); border-radius: var(--r-note); padding: var(--s5); }
+.confirm p { font: 700 2rem/1.1 var(--font-display); margin: 0 0 var(--s4); }
+.confirm .bar { display: flex; gap: var(--s3); justify-content: flex-end; }
+.notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s5); }
+.mini { display: block; padding: var(--s4); border: var(--line); border-radius: var(--r-note); text-decoration: none; min-height: 8rem; box-shadow: var(--shadow-note); }
+.mini:nth-child(odd) { transform: rotate(-1.5deg); } .mini:nth-child(even) { transform: rotate(1.2deg); }
+.mini b { display: block; font: 700 1.75rem/1 var(--font-display); margin-bottom: var(--s2); }
+.brand, .note h1, h2, .confirm p, .mini b { font-stretch: var(--display-stretch); font-weight: var(--display-weight); letter-spacing: -.01em; }
+.row.is-done .title { font-weight: 400; color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1px; }
+.row.is-done .meta { color: var(--ink-2); }
+.done-head { margin: 0 0 var(--s2); font-size: 1rem; font-weight: 600; }
+.check.on { display: inline-grid; place-items: center; background: var(--ink); color: var(--paper); }
+.check.on svg { width: 16px; height: 16px; }
+.check.on:hover { background: #333; }
+.due-pop { display: none; position: relative; }
+.due-pop summary { list-style: none; width: 44px; height: 44px; }
+.due-pop summary::-webkit-details-marker { display: none; }
+.due-pop[open] summary { background: var(--sky); }
+.due-pop .pop { position: absolute; right: 0; bottom: calc(100% + var(--s2)); z-index: 2; display: grid; gap: var(--s2); padding: var(--s3); width: 15rem;
+  background: var(--paper); border: var(--line); border-radius: var(--r-ctl); box-shadow: var(--shadow-menu); }
+.due-pop .pop label { font-weight: 600; }
+.demo-pop { display: flex; justify-content: flex-end; padding-top: 11rem; }
+.demo-pop .due-pop { display: block; }
+@media (max-width: 600px) {
+  .top { padding: var(--s3) var(--s4); }
+  .chips { flex-wrap: nowrap; overflow-x: auto; }
+  main { padding: var(--s4) var(--s4) var(--s7); }
+  .note { padding: var(--s4) var(--s5); } .note h1 { font-size: 2.75rem; }
+  .row { grid-template-columns: auto 1fr; }
+  .row .ctl { grid-column: 1 / -1; justify-content: flex-end; }
+  .top { padding: var(--s4) var(--s4) var(--s2); }
+  .brand { font-size: 1.875rem; }
+  .add { grid-template-columns: 1fr auto auto; } .add .date { display: none; } .add .due-pop { display: block; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></symbol>
+</svg>
+<header class="top">
+  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+  <span class="avatar" role="img" aria-label="Signed in as Ana Marsh" title="Signed in as Ana Marsh">AM</span>
+  <form><button class="btn" type="button">Sign out</button></form>
+</header>
+<main>
+  <nav class="chips" aria-label="Lists">
+    <a class="chip" href="#">All lists</a>
+    <a class="chip" href="#" aria-current="page">Home<span class="k">5</span></a>
+    <a class="chip" href="#">Work<span class="k">12</span></a>
+    <a class="chip" href="#">Groceries<span class="k">8</span></a>
+    <a class="chip" href="#">Trip to Lisbon<span class="k">4</span></a>
+    <a class="chip" href="#">Reading<span class="k">3</span></a>
+  </nav>
+
+  <div class="note">
+    <h1>Home</h1>
+    <p>5 open, <span class="overdue-count">1 overdue</span></p>
+  </div>
+
+  <div class="actions">
+    <button class="btn" type="button">Rename</button>
+    <button class="btn" type="button">Mark all done</button>
+    <button class="btn" type="button">Clear completed</button>
+    <button class="btn btn-danger" type="button">Delete list</button>
+  </div>
+
+  <ul class="rows">
+    <li class="row">
+      <button class="check" type="button" aria-label="Mark 'Book the boiler service' done"></button>
+      <div><div class="title">Book the boiler service</div><div class="meta">Due 5 Dec <span class="badge">Overdue</span></div></div>
+      <div class="ctl">
+        <button class="btn icon-btn del" type="button" aria-label="Delete 'Book the boiler service'"><svg><use href="#i-del"/></svg></button>
+        <button class="btn icon-btn" type="button" aria-label="Edit 'Book the boiler service'"><svg><use href="#i-edit"/></svg></button>
+        <details class="move"><summary class="btn icon-btn" aria-label="Move 'Book the boiler service'"><svg><use href="#i-grip"/></svg></summary>
+          <div class="move-menu"><button class="btn" type="button">Move down</button></div></details>
+      </div>
+    </li>
+    <li class="row">
+      <button class="check" type="button" aria-label="Mark 'Return library books' done"></button>
+      <div><div class="title">Return library books</div><div class="meta">Due today</div></div>
+      <div class="ctl">
+        <button class="btn icon-btn del" type="button" aria-label="Delete 'Return library books'"><svg><use href="#i-del"/></svg></button>
+        <button class="btn icon-btn" type="button" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></button>
+        <details class="move" open><summary class="btn icon-btn" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary>
+          <div class="move-menu"><button class="btn" type="button">Move up</button><button class="btn" type="button">Move down</button></div></details>
+      </div>
+    </li>
+    <li class="row">
+      <button class="check" type="button" aria-label="Mark 'Buy a birthday card for Sam' done"></button>
+      <div><div class="title">Buy a birthday card for Sam</div><div class="meta">Due 12 Dec</div></div>
+      <div class="ctl">
+        <button class="btn icon-btn del" type="button" aria-label="Delete 'Buy a birthday card for Sam'"><svg><use href="#i-del"/></svg></button>
+        <button class="btn icon-btn" type="button" aria-label="Edit 'Buy a birthday card for Sam'"><svg><use href="#i-edit"/></svg></button>
+        <details class="move"><summary class="btn icon-btn" aria-label="Move 'Buy a birthday card for Sam'"><svg><use href="#i-grip"/></svg></summary>
+          <div class="move-menu"><button class="btn" type="button">Move up</button><button class="btn" type="button">Move down</button></div></details>
+      </div>
+    </li>
+    <li class="row">
+      <button class="check" type="button" aria-label="Mark 'Sort winter clothes' done"></button>
+      <div><div class="title">Sort winter clothes into keep and donate piles, and take the donate bag to the shop on Saturday morning before it closes</div></div>
+      <div class="ctl">
+        <button class="btn icon-btn del" type="button" aria-label="Delete 'Sort winter clothes'"><svg><use href="#i-del"/></svg></button>
+        <button class="btn icon-btn" type="button" aria-label="Edit 'Sort winter clothes'"><svg><use href="#i-edit"/></svg></button>
+        <details class="move"><summary class="btn icon-btn" aria-label="Move 'Sort winter clothes'"><svg><use href="#i-grip"/></svg></summary>
+          <div class="move-menu"><button class="btn" type="button">Move up</button><button class="btn" type="button">Move down</button></div></details>
+      </div>
+    </li>
+    <li class="row is-new">
+      <button class="check" type="button" aria-label="Mark 'Buy oat milk' done"></button>
+      <div><div class="title">Buy oat milk</div></div>
+      <div class="ctl">
+        <button class="btn icon-btn del" type="button" aria-label="Delete 'Buy oat milk'"><svg><use href="#i-del"/></svg></button>
+        <button class="btn icon-btn" type="button" aria-label="Edit 'Buy oat milk'"><svg><use href="#i-edit"/></svg></button>
+        <details class="move"><summary class="btn icon-btn" aria-label="Move 'Buy oat milk'"><svg><use href="#i-grip"/></svg></summary>
+          <div class="move-menu"><button class="btn" type="button">Move up</button></div></details>
+      </div>
+    </li>
+  </ul>
+
+  <div class="flash add-flash" role="status"><span>Todo added: Buy oat milk</span></div>
+  <form class="add" id="add">
+    <label class="sr" for="t">New todo</label>
+    <input id="t" type="text" placeholder="Add a todo">
+    <span class="date"><label class="sr" for="d">Due date</label><input id="d" type="date"></span>
+    <details class="due-pop"><summary class="btn icon-btn" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></summary>
+      <div class="pop"><label for="d2">Due date</label><input id="d2" type="date"></div></details>
+    <button class="btn btn-primary" type="button">Add</button>
+  </form>
+  <a class="more" href="#">Show 3 completed</a>
+
+  <h2>Components</h2>
+  <div class="kit">
+    <section><h3>Buttons</h3>
+      <div class="actions"><button class="btn btn-primary" type="button">Save</button><button class="btn" type="button">Cancel</button><button class="btn btn-danger" type="button">Delete</button><button class="btn btn-primary" type="button" disabled>Adding…</button></div>
+    </section>
+    <section id="done-shown"><h3>Completed shown (?showDone=1)</h3>
+      <div class="done-group">
+        <h4 class="done-head">Completed</h4>
+        <ul class="rows">
+        <li class="row is-done">
+          <button class="check on" type="button" aria-label="Mark 'Renew the passport photos' not done"><svg><use href="#i-check"/></svg></button>
+          <div><div class="title">Renew the passport photos</div><div class="meta">Done</div></div>
+          <div class="ctl">
+            <button class="btn icon-btn del" type="button" aria-label="Delete 'Renew the passport photos'"><svg><use href="#i-del"/></svg></button>
+            <button class="btn icon-btn" type="button" aria-label="Edit 'Renew the passport photos'"><svg><use href="#i-edit"/></svg></button>
+          </div>
+        </li>
+        <li class="row is-done">
+          <button class="check on" type="button" aria-label="Mark 'Water the balcony plants' not done"><svg><use href="#i-check"/></svg></button>
+          <div><div class="title">Water the balcony plants</div><div class="meta">Done</div></div>
+          <div class="ctl">
+            <button class="btn icon-btn del" type="button" aria-label="Delete 'Water the balcony plants'"><svg><use href="#i-del"/></svg></button>
+            <button class="btn icon-btn" type="button" aria-label="Edit 'Water the balcony plants'"><svg><use href="#i-edit"/></svg></button>
+          </div>
+        </li>
+        <li class="row is-done">
+          <button class="check on" type="button" aria-label="Mark 'Pay the window cleaner' not done"><svg><use href="#i-check"/></svg></button>
+          <div><div class="title">Pay the window cleaner</div><div class="meta">Done</div></div>
+          <div class="ctl">
+            <button class="btn icon-btn del" type="button" aria-label="Delete 'Pay the window cleaner'"><svg><use href="#i-del"/></svg></button>
+            <button class="btn icon-btn" type="button" aria-label="Edit 'Pay the window cleaner'"><svg><use href="#i-edit"/></svg></button>
+          </div>
+        </li>
+        </ul>
+        <a class="more" href="#">Hide 3 completed</a>
+      </div>
+    </section>
+    <section><h3>Due date on phone, open</h3>
+      <div class="demo-pop"><details class="due-pop" open><summary class="btn icon-btn" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></summary>
+        <div class="pop"><label for="d3">Due date</label><input id="d3" type="date" value="2026-12-12"><button class="btn" type="button">Clear date</button></div></details></div>
+    </section>
+    <section><h3>Delete with undo</h3>
+      <div class="flash" role="status"><span>Todo deleted: Fix the squeaky hinge</span><button class="btn" type="button">Undo</button></div>
+    </section>
+    <section><h3>Field error</h3>
+      <label for="e" style="font-weight:600">Title</label>
+      <input id="e" class="invalid" type="text" value="" aria-invalid="true" aria-describedby="e-err">
+      <div class="err" id="e-err">Enter 1–200 characters.</div>
+    </section>
+    <section><h3>Stale version</h3>
+      <div class="stale" role="alert"><strong>This changed elsewhere. Review and try again.</strong>
+        <label for="s" style="font-weight:600">Title</label>
+        <input id="s" type="text" value="Return library books and pay the fine">
+        <div class="meta" style="margin-top:4px">Current value: Return library books</div>
+      </div>
+    </section>
+    <section><h3>Confirm step</h3>
+      <div class="confirm"><p>Mark 5 todos as done?</p><div class="bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Mark 5 done</button></div></div>
+    </section>
+    <section><h3>All lists</h3>
+      <div class="notes">
+        <a class="mini" href="#" style="background:var(--lavender)"><b>Home</b>5 open<br><span class="overdue-count">1 overdue</span></a>
+        <a class="mini" href="#" style="background:var(--mint)"><b>Work</b>12 open</a>
+        <a class="mini" href="#" style="background:var(--sky)"><b>Groceries</b>8 open</a>
+        <a class="mini" href="#" style="background:var(--peach)"><b>Trip to Lisbon</b>4 open<br><span class="overdue-count">2 overdue</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

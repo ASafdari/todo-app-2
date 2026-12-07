@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C: Card board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #000000;
+  --ink-2: #3D3D3D;
+  --lavender: #D5C2FF;
+  --mint: #B9F5AC;
+  --sky: #C9E8FB;
+  --peach: #FFDDB0;
+  --lime: #DCFF4A;
+  --alarm: #9E1A14;
+  --alarm-bg: #FFE8E5;
+  --line: 1px solid var(--ink);
+  --r-card: 22px;
+  --r-chip: 12px;
+  --font-display: "Antonio", "Arial Narrow", sans-serif;
+  --font-ui: "Onest", system-ui, sans-serif;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --shadow: 0 12px 24px -14px rgba(40, 40, 90, .45);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--font-ui); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.wrap { max-width: 76rem; margin: 0 auto; padding: 0 var(--s5); }
+.top { display: flex; align-items: center; gap: var(--s4); padding: var(--s4) 0; }
+.hello { flex: 1; color: var(--ink-2); font-size: .9375rem; }
+.hello b { color: var(--ink); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s4);
+  font: 600 1rem/1 var(--font-ui); color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--r-chip); cursor: pointer; text-decoration: none; }
+.btn:hover { background: #F3F3F3; }
+.btn-primary { background: var(--lime); }
+.btn-primary:hover { background: #CCF22E; }
+.btn-plain { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 3px; }
+.btn-danger { color: var(--alarm); border-color: var(--alarm); }
+.btn[disabled] { background: #EDEDED; color: #4A4A4A; border-style: dashed; cursor: progress; }
+.icon-btn { width: 34px; min-height: 34px; padding: 0; border-radius: 10px; }
+.head { display: flex; align-items: end; gap: var(--s4); margin: var(--s4) 0 var(--s5); }
+.head h1 { flex: 1; margin: 0; font: 700 4rem/0.95 var(--font-display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.head .count { font-size: 1.125rem; }
+.od { color: var(--alarm); font-weight: 600; }
+.chips { display: flex; gap: var(--s2); overflow-x: auto; padding: 2px 2px var(--s3); margin-bottom: var(--s4); scrollbar-width: thin; }
+.chip { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s4); border: var(--line); border-radius: var(--r-chip); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.chip:hover { background: #F3F3F3; }
+.chip[aria-current] { background: var(--lime); }
+.chip .k { font-weight: 400; margin-left: var(--s2); color: var(--ink-2); }
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
+.flash { padding: var(--s3) var(--s4); border: var(--line); border-radius: var(--r-chip); background: var(--mint); margin-bottom: var(--s4); font-weight: 600; }
+.add { display: grid; grid-template-columns: 1fr 12rem auto; gap: var(--s2); margin-bottom: var(--s6); max-width: 52rem; }
+label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+input[type=text], input[type=date] { min-height: 44px; padding: 0 var(--s3); font: 400 1rem var(--font-ui); color: var(--ink); background: var(--paper); border: var(--line); border-radius: var(--r-chip); width: 100%; }
+.board { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
+.card { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s3); padding: var(--s4) var(--s4) var(--s3); border: var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); min-height: 10.5rem; }
+.card:nth-child(4n+1) { background: var(--lavender); transform: rotate(-1deg); }
+.card:nth-child(4n+2) { background: var(--mint); transform: rotate(.8deg); }
+.card:nth-child(4n+3) { background: var(--sky); transform: rotate(-.6deg); }
+.card:nth-child(4n+4) { background: var(--peach); transform: rotate(1deg); }
+.card.is-overdue { border: 2px solid var(--alarm); }
+.card-top { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: start; }
+.check { width: 28px; height: 28px; border: var(--line); border-radius: 50%; background: var(--paper); padding: 0; cursor: pointer; }
+.check:hover { background: var(--lime); }
+.title { font-size: 1.25rem; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+.meta { font-size: .9375rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.badge { padding: 0 var(--s2); font: 600 .8125rem/1.6 var(--font-ui); color: var(--paper); background: var(--alarm); border-radius: 6px; }
+.ctl { display: flex; gap: var(--s1); justify-content: flex-end; }
+.more { display: inline-block; margin-top: var(--s6); font-weight: 600; }
+h2 { font: 700 2.5rem/1 var(--font-display); margin: var(--s7) 0 var(--s4); }
+.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--s5); padding-bottom: var(--s7); }
+.kit section { border-top: var(--line); padding-top: var(--s4); }
+.kit h3 { margin: 0 0 var(--s3); font-size: 1rem; }
+.err { color: var(--alarm); font-size: .9375rem; font-weight: 600; margin-top: var(--s1); }
+input.invalid { border-color: var(--alarm); box-shadow: inset 0 0 0 1px var(--alarm); }
+.stale { padding: var(--s4); border: 1px solid var(--alarm); border-radius: var(--r-chip); background: var(--alarm-bg); }
+.stale strong { display: block; margin-bottom: var(--s2); }
+.confirm { border: var(--line); border-radius: var(--r-card); padding: var(--s5); }
+.confirm p { font: 700 2.25rem/1 var(--font-display); margin: 0 0 var(--s5); }
+.confirm .bar { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); }
+.row-wrap { display: flex; flex-wrap: wrap; gap: var(--s2); }
+@media (max-width: 1000px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .wrap { padding: 0 var(--s4); }
+  .head h1 { font-size: 3rem; }
+  .board { grid-template-columns: 1fr; gap: var(--s4); }
+  .card { min-height: 0; }
+  .add { grid-template-columns: 1fr auto; } .add .date { grid-column: 1 / -1; grid-row: 2; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="hello">Signed in as <b>Ana Marsh</b></span>
+    <form><button class="btn" type="button">Sign out</button></form>
+  </header>
+  <main>
+    <nav class="chips" aria-label="Lists">
+      <a class="chip" href="#">All lists</a>
+      <a class="chip" href="#" aria-current="page">Home<span class="k">5</span></a>
+      <a class="chip" href="#">Work<span class="k">12</span></a>
+      <a class="chip" href="#">Groceries<span class="k">8</span></a>
+      <a class="chip" href="#">Trip to Lisbon<span class="k">4</span></a>
+      <a class="chip" href="#">Reading<span class="k">3</span></a>
+    </nav>
+    <div class="head">
+      <h1>Home</h1>
+      <span class="count">5 open, <span class="od">1 overdue</span></span>
+    </div>
+    <div class="flash" role="status">Todo added: Buy oat milk</div>
+    <div class="toolbar">
+      <button class="btn" type="button">Rename</button>
+      <button class="btn" type="button">Mark all done</button>
+      <button class="btn" type="button">Clear completed</button>
+      <button class="btn btn-danger" type="button">Delete list</button>
+    </div>
+    <form class="add">
+      <label class="sr" for="t">New todo</label>
+      <input id="t" type="text" placeholder="Add a todo">
+      <span class="date"><label class="sr" for="d">Due date</label><input id="d" type="date"></span>
+      <button class="btn btn-primary" type="button">Add</button>
+    </form>
+    <ul class="board">
+      <li class="card is-overdue"><div class="card-top"><button class="check" type="button" aria-label="Mark 'Book the boiler service' done"></button><div class="title">Book the boiler service</div></div>
+        <div class="meta">Due 5 Dec <span class="badge">Overdue</span></div>
+        <div class="ctl"><button class="btn icon-btn" type="button" aria-label="Move later">→</button><button class="btn icon-btn" type="button" aria-label="Edit">✎</button></div></li>
+      <li class="card"><div class="card-top"><button class="check" type="button" aria-label="Mark 'Return library books' done"></button><div class="title">Return library books</div></div>
+        <div class="meta">Due today</div>
+        <div class="ctl"><button class="btn icon-btn" type="button" aria-label="Move earlier">←</button><button class="btn icon-btn" type="button" aria-label="Move later">→</button><button class="btn icon-btn" type="button" aria-label="Edit">✎</button></div></li>
+      <li class="card"><div class="card-top"><button class="check" type="button" aria-label="Mark 'Buy a birthday card for Sam' done"></button><div class="title">Buy a birthday card for Sam</div></div>
+        <div class="meta">Due 12 Dec</div>
+        <div class="ctl"><button class="btn icon-btn" type="button" aria-label="Move earlier">←</button><button class="btn icon-btn" type="button" aria-label="Move later">→</button><button class="btn icon-btn" type="button" aria-label="Edit">✎</button></div></li>
+      <li class="card"><div class="card-top"><button class="check" type="button" aria-label="Mark 'Fix the squeaky hinge' done"></button><div class="title">Fix the squeaky hinge on the back door</div></div>
+        <div class="meta">No due date</div>
+        <div class="ctl"><button class="btn icon-btn" type="button" aria-label="Move earlier">←</button><button class="btn icon-btn" type="button" aria-label="Move later">→</button><button class="btn icon-btn" type="button" aria-label="Edit">✎</button></div></li>
+      <li class="card"><div class="card-top"><button class="check" type="button" aria-label="Mark 'Sort winter clothes' done"></button><div class="title">Sort winter clothes into keep and donate piles, and take the donate bag to the shop on Saturday morning before it closes</div></div>
+        <div class="meta">No due date</div>
+        <div class="ctl"><button class="btn icon-btn" type="button" aria-label="Move earlier">←</button><button class="btn icon-btn" type="button" aria-label="Edit">✎</button></div></li>
+    </ul>
+    <a class="more" href="#">Show 3 completed</a>
+
+    <h2>Components</h2>
+    <div class="kit">
+      <section><h3>Buttons</h3><div class="row-wrap"><button class="btn btn-primary" type="button">Save</button><button class="btn" type="button">Cancel</button><button class="btn btn-danger" type="button">Delete</button><button class="btn btn-primary" type="button" disabled>Adding…</button></div></section>
+      <section><h3>Field error</h3><label for="e" style="font-weight:600">Title</label><input id="e" class="invalid" type="text" aria-invalid="true" aria-describedby="e-err"><div class="err" id="e-err">Enter 1–200 characters.</div></section>
+      <section><h3>Stale version</h3><div class="stale" role="alert"><strong>This changed elsewhere. Review and try again.</strong><label for="s" style="font-weight:600">Title</label><input id="s" type="text" value="Return library books and pay the fine"><div class="meta" style="margin-top:4px">Current value: Return library books</div></div></section>
+      <section><h3>Confirm step</h3><div class="confirm"><p>Mark 5 todos as done?</p><div class="bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Mark 5 done</button></div></div></section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

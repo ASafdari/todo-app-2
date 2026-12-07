@@ -1,0 +1,768 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Design review: todo-app-2</title>
+<meta name="generator" content="capture.cjs review">
+<style>
+:root{font:15px/1.45 system-ui,sans-serif;color:#1d1d22;background:#f4f4f6}
+body{margin:0;display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:16px;background:#fff;border-right:1px solid #ddd;box-sizing:border-box}
+nav h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#666}
+nav a{display:flex;justify-content:space-between;padding:4px 8px;border-radius:6px;color:inherit;text-decoration:none}
+nav a:hover{background:#eee}.state.approve::after{content:"✓";color:#167a3e}.state.changes::after{content:"✎";color:#b3261e}
+header{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;padding:10px 24px;background:#fffffff0;border-bottom:1px solid #ddd}
+header button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid #bbb;background:#fff;cursor:pointer}
+header button[aria-pressed=true]{background:#1d1d22;color:#fff}
+main{min-width:0}section{padding:24px;border-bottom:1px solid #ddd;scroll-margin-top:56px}h2{margin:0 0 8px}
+.meta{color:#555;margin:4px 0}.ok{color:#167a3e}.bad{color:#b3261e}
+.frames{display:flex;gap:16px;align-items:flex-start;margin:12px 0;overflow-x:auto}.frame{min-width:0}
+.label{font-size:12px;color:#555;margin-bottom:4px}.clip{overflow:hidden;border:1px solid #ccc;background:#fff}
+.clip iframe{border:0;transform-origin:0 0;display:block}
+.refs,.steps{display:flex;flex-wrap:wrap;gap:12px}.refs figure,.steps figure{margin:0;width:220px}
+.refs img,.refs video,.steps img{width:100%;border:1px solid #ccc;background:#fff}
+figcaption{font-size:12px;color:#555}
+.fb{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin-top:12px}
+.fb textarea{flex:1 1 100%;min-height:56px;font:inherit;padding:8px}
+details{margin:6px 0}pre{white-space:pre-wrap;margin:0}pre.row{font-size:12px}
+#toast{margin-left:auto;color:#167a3e}
+</style></head><body>
+<nav><h4>Gate 1</h4><a href="#references" data-nav="references">References<span class="state"></span></a><a href="#direction-a-sticky-desk" data-nav="direction-a-sticky-desk">Direction a-sticky-desk<span class="state"></span></a><a href="#direction-b-index-tabs" data-nav="direction-b-index-tabs">Direction b-index-tabs<span class="state"></span></a><a href="#direction-c-card-board" data-nav="direction-c-card-board">Direction c-card-board<span class="state"></span></a><a href="#direction-notes" data-nav="direction-notes">Direction notes<span class="state"></span></a><a href="#flows" data-nav="flows">Flows<span class="state"></span></a></nav>
+<main><header><b>Design review</b>
+<button id="theme" aria-pressed="false">Dark</button>
+<button id="zoom" aria-pressed="false">Actual size</button>
+<button id="copy">Copy feedback</button><span id="toast"></span></header>
+<section id="references"><h2>References</h2><div class="refs"><figure><img loading="lazy" src="references/dribble-1.webp"><figcaption>dribble-1.webp</figcaption></figure><figure><img loading="lazy" src="references/dribble-2.webp"><figcaption>dribble-2.webp</figcaption></figure><figure><img loading="lazy" src="references/dribble-3.webp"><figcaption>dribble-3.webp</figcaption></figure><figure><img loading="lazy" src="references/dribble-4.webp"><figcaption>dribble-4.webp</figcaption></figure><figure><video controls muted loop src="references/dribble-5.mp4"></video><figcaption>dribble-5.mp4</figcaption></figure></div><details open><summary>sources.md</summary><h5>References</h5>
+<p>Media files in this folder are gitignored (third-party work in a public repo);</p>
+<p>only this file is committed. Borrow structure, rhythm, density, type scale and</p>
+<p>motion timing. Never copy branding, copy, illustrations or code.</p>
+<pre class="row">| File | URL | What it's for | Mine / gathered |</pre>
+<pre class="row">|---|---|---|---|</pre>
+<pre class="row">| dribble-1.webp, dribble-2.webp, dribble-3.webp, dribble-4.webp, dribble-5.mp4 | https://dribbble.com/shots/20940062-Task-app-design-mobile-app | Colour, type, density, card shape and motion (owner: &quot;very playful and nice to look at&quot;) | mine |</pre>
+<h5>What the shot contributes (read 2026-12-08)</h5>
+<ul>
+<li><b>Palette:</b> a white canvas with black ink. Items are pastel cards in four</li>
+</ul>
+<p>  hues (lavender, mint green, sky blue, peach). One acid-lime accent marks the</p>
+<p>  active chip and the primary button, and nothing else.</p>
+<ul>
+<li><b>Type:</b> a tall, condensed grotesque for the page title (&quot;Your Notes&quot;</li>
+</ul>
+<p>  scale, about 3× body). Card titles and body use a round geometric sans. The</p>
+<p>  metadata line (date) is a lighter tint of the card colour.</p>
+<ul>
+<li><b>Shape language:</b> every surface has a 1 px black outline. Cards have</li>
+</ul>
+<p>  generous radii of about 20 px at phone scale. Chips are outlined rounded</p>
+<p>  rectangles, and the active one is filled lime. There is a square outlined</p>
+<p>  &quot;+&quot; icon button. The primary button is lime with a black outline, and the</p>
+<p>  secondary is plain text (&quot;Cancel&quot;) beside it.</p>
+<ul>
+<li><b>Density:</b> airy. A two-column card grid on the phone, with a lot of white</li>
+</ul>
+<p>  around the title block. Each card holds title, date, two or three lines of</p>
+<p>  text and one small glyph.</p>
+<ul>
+<li><b>Signature:</b> cards sit slightly rotated and overlap a little, like sticky</li>
+</ul>
+<p>  notes dropped on a table, with soft drop shadows.</p>
+<ul>
+<li><b>Motion (dribble-5.mp4, frames in <code>frames/dribble-5/</code>):</b> the header</li>
+</ul>
+<p>  elements fade and rise in sequence: greeting, then title, then chips, then</p>
+<p>  cards with a short stagger. The chip row scrolls sideways, and the active</p>
+<p>  chip swaps fill. Switching a filter fades the grid out and back in. Each</p>
+<p>  step is quick, about 300–500 ms.</p>
+<ul>
+<li><b>Not taken:</b> the placeholder copy, the avatar, the phone-frame</li>
+</ul>
+<p>  presentation, and the bell and search icons (no notifications or search in</p>
+<p>  the spec).</p>
+<h5>Gathered (Inspo, 2026-12-08), supporting the one cluster</h5>
+<p>Only the marketing pages are captured, and their images aren't stored here.</p>
+<p>They inform palette and type only. Interaction comes from the products named</p>
+<p>in <code>flows.md</code>.</p>
+<pre class="row">| Slug / product | URL | What it's for | Mine / gathered |</pre>
+<pre class="row">|---|---|---|---|</pre>
+<pre class="row">| linktr-ee--s-pricing | https://linktr.ee/s/pricing | Playful violet and lime on white, with bold rounded sans and pill controls. It supports a lime-accent variant with a round-sans body | gathered |</pre>
+<pre class="row">| tokens-studio | https://tokens.studio | Candy-coloured blocks floating on white under a heavy condensed caps headline. It supports a bolder, denser variant | gathered |</pre>
+<pre class="row">| todoist-com | https://todoist.com | A real product doing the same job: list rows with a circle checkbox and the date under the title, collapsed completed, inline add | gathered |</pre>
+<pre class="row">| superlist-com | https://www.superlist.com | A real product doing the same job: tasks and lists in one calm workspace, a desktop sidebar of lists | gathered |</pre>
+<pre class="row">| Microsoft To Do (product knowledge) | https://to-do.office.com | Add field at the top of the list, collapsed &quot;Completed N&quot; group, list sidebar with counts | gathered |</pre>
+<h5>Clusters</h5>
+<p>There's one cluster, the Dribbble shot. The owner chose to vary it three ways</p>
+<p>(2026-12-08).</p>
+<h5>The bar, per screen</h5>
+<ul>
+<li><b>Overview and List:</b> <code>dribble-3/4</code> for the look (outlined pastel cards,</li>
+</ul>
+<p>  condensed title, lime accent), and Todoist for row density and the</p>
+<p>  checkbox/date pattern.</p>
+<ul>
+<li><b>Confirm steps:</b> <code>dribble-4</code>, third phone: an outlined content card above</li>
+</ul>
+<p>  a lime Confirm and a plain Cancel.</p>
+<ul>
+<li><b>Settings, signed out, error:</b> <code>dribble-4</code>, the first phone's big</li>
+</ul>
+<p>  condensed headline as the single focal element.</p>
+<p>Not captured live at 390 and 1440: every candidate's capturable page is</p>
+<p>marketing, not the app (a gap for <code>/retro</code>).</p></details></section>
+<section id="direction-a-sticky-desk"><h2>Direction a-sticky-desk</h2><div class="frames" data-widths="390,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="directions/a-sticky-desk.html" href="directions/a-sticky-desk.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="directions/a-sticky-desk.html" src="directions/a-sticky-desk.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="directions/a-sticky-desk.html" href="directions/a-sticky-desk.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="directions/a-sticky-desk.html" src="directions/a-sticky-desk.html"></iframe></div></div></div><div class="fb" data-item="direction-a-sticky-desk" data-title="Direction a-sticky-desk"><label><input type="radio" name="pick" value="Direction a-sticky-desk"> choose this direction</label><label><input type="radio" name="d-direction-a-sticky-desk" value="approve"> approve</label><label><input type="radio" name="d-direction-a-sticky-desk" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="direction-b-index-tabs"><h2>Direction b-index-tabs</h2><div class="frames" data-widths="390,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="directions/b-index-tabs.html" href="directions/b-index-tabs.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="directions/b-index-tabs.html" src="directions/b-index-tabs.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="directions/b-index-tabs.html" href="directions/b-index-tabs.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="directions/b-index-tabs.html" src="directions/b-index-tabs.html"></iframe></div></div></div><div class="fb" data-item="direction-b-index-tabs" data-title="Direction b-index-tabs"><label><input type="radio" name="pick" value="Direction b-index-tabs"> choose this direction</label><label><input type="radio" name="d-direction-b-index-tabs" value="approve"> approve</label><label><input type="radio" name="d-direction-b-index-tabs" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="direction-c-card-board"><h2>Direction c-card-board</h2><div class="frames" data-widths="390,1440"><div class="frame" data-w="390"><div class="label">390px <a target="_blank" data-src="directions/c-card-board.html" href="directions/c-card-board.html">open</a></div><div class="clip"><iframe loading="lazy" width="390" height="1000" data-src="directions/c-card-board.html" src="directions/c-card-board.html"></iframe></div></div><div class="frame" data-w="1440"><div class="label">1440px <a target="_blank" data-src="directions/c-card-board.html" href="directions/c-card-board.html">open</a></div><div class="clip"><iframe loading="lazy" width="1440" height="1000" data-src="directions/c-card-board.html" src="directions/c-card-board.html"></iframe></div></div></div><div class="fb" data-item="direction-c-card-board" data-title="Direction c-card-board"><label><input type="radio" name="pick" value="Direction c-card-board"> choose this direction</label><label><input type="radio" name="d-direction-c-card-board" value="approve"> approve</label><label><input type="radio" name="d-direction-c-card-board" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+<section id="direction-notes"><h2>Direction notes</h2><h5>Directions: Todo pilot</h5>
+<p>All three are anchored to the only cluster, the Dribbble &quot;Task app&quot; shot</p>
+<p>(<code>dribble-1</code>…<code>5</code>). At the owner's request it is varied three ways. They</p>
+<p>share the cluster's materials:</p>
+<ul>
+<li>white paper and black 1 px ink outlines</li>
+<li>pastel item colours</li>
+<li>a condensed display title over a round sans</li>
+<li>one lime accent, for the primary action and the current selection only</li>
+</ul>
+<p>They differ in how the product is organised: navigation model, how the work</p>
+<p>area divides, which data leads, and density. Each file shows the same real</p>
+<p>content: the <b>List</b> screen for &quot;Home&quot; (5 open todos, 1 overdue, 3 done</p>
+<p>collapsed) with a stale-version message, plus the core components. They're</p>
+<p>static, with no motion and light mode only (dark comes with tokens at</p>
+<p>step 8).</p>
+<p>Fonts are linked from Google Fonts for the mockups only. All are OFL, and the</p>
+<p>build self-hosts them.</p>
+<p>---</p>
+<h5>A · Sticky desk</h5>
+<p><b>Principle:</b> each list is a sticky note. Its colour and its tilt follow it</p>
+<p>everywhere, and the work underneath stays straight and quiet.</p>
+<ul>
+<li><b>Anchor:</b></li>
+<li><code>dribble-2</code>: the tilted, overlapping pastel cards</li>
+<li><code>dribble-4</code>: the first phone's condensed headline</li>
+<li><b>Organisation:</b></li>
+<li>one centred column, max 46 rem</li>
+<li>a top bar with the app name, the user's name and Sign out</li>
+<li>lists are a chip row as in C (revised at gate 1 review, 2026-12-08):</li>
+</ul>
+<p>    &quot;All lists&quot; first, the current list in lime, scrolling sideways on phone</p>
+<ul>
+<li>on the list screen, the list's own sticky note leads: name, open and</li>
+</ul>
+<p>    overdue counts</p>
+<ul>
+<li>below it, plain rows; each ends with delete, edit and a move handle</li>
+</ul>
+<p>    (a disclosure with Move up/down; drag with JS). The add form follows the</p>
+<p>    last open todo (revised at gate 1 review). The overview is a grid of notes</p>
+<ul>
+<li>the delete flash carries Undo, pending the spec (see STATUS)</li>
+<li><b>Palette</b> (<code>dribble-1/3</code>, pastels sampled by eye and nudged for AA with</li>
+</ul>
+<p>  black text):</p>
+<pre class="row">  | Name | Hex | Role |</pre>
+<pre class="row">  |---|---|---|</pre>
+<pre class="row">  | paper | `#FFFFFF` | ground |</pre>
+<pre class="row">  | ink | `#000000` | text and outlines |</pre>
+<pre class="row">  | lavender | `#D2BDFF` | list colour |</pre>
+<pre class="row">  | mint | `#B4F2A6` | list colour |</pre>
+<pre class="row">  | sky | `#C3E4FA` | list colour |</pre>
+<pre class="row">  | peach | `#FFD6A3` | list colour |</pre>
+<pre class="row">  | lime | `#D8FF3E` | primary action and selection |</pre>
+<pre class="row">  | alarm | `#A3150F` | overdue badge text and outline |</pre>
+<ul>
+<li><b>Type:</b></li>
+<li>One family, Bricolage Grotesque (OFL, variable: opsz, wdth, wght),</li>
+</ul>
+<p>    replacing Big Shoulders Display + Figtree at gate 1 review (2026-12-08,</p>
+<p>    &quot;a bit basic&quot;). Its ink traps and quirky terminals carry the playfulness.</p>
+<ul>
+<li>Titles: width 75 %, weight 800, optical size auto: 3.5 rem on desktop,</li>
+</ul>
+<p>    2.75 rem on phone. The condensed cut echoes &quot;Your Notes&quot; (<code>dribble-4</code>)</p>
+<ul>
+<li>UI text: width 100 %, 400/600</li>
+<li>header (gate 1 review): the app name beside a lime check mark tilted −8°,</li>
+</ul>
+<p>    the user's initials in a peach circle (no name, on every width;</p>
+<p>    its accessible name is &quot;Signed in as &lt;name&gt;&quot;), no rule under it</p>
+<ul>
+<li>scale: 0.875, 1, 1.125, 1.375, then the display sizes</li>
+<li><b>Signature move:</b> the list's note is rotated −1.5°, with a soft drop</li>
+</ul>
+<p>  shadow (<code>dribble-2</code>). It's the only tilted thing on the screen. Rows,</p>
+<p>  inputs and buttons are square to the grid.</p>
+<ul>
+<li><b>Shape:</b></li>
+<li>1 px black outlines</li>
+<li>20 px radius on notes, 12 px on rows and inputs</li>
+<li>the primary button is lime with a black outline, as <code>dribble-4</code>'s</li>
+</ul>
+<p>    Confirm</p>
+<ul>
+<li><b>Bar:</b> <code>dribble-3/4</code> for the look, Todoist for row density.</li>
+<li>Must equal: the outline weight and radius of the reference cards</li>
+<li>Must beat it: real data density (5–30 rows readable without scrolling</li>
+</ul>
+<p>    past a hero)</p>
+<ul>
+<li><b>AI-default check:</b> a white ground with a single pastel hero could read</li>
+</ul>
+<p>  as the SaaS-card kit. The tilt, the outline and the per-list colour come</p>
+<p>  from the reference, not from a kit. No grey shadows on rows, and no</p>
+<p>  gradients.</p>
+<h5>B · Index tabs</h5>
+<p><b>Principle:</b> lists are tabbed index cards in a box. You always see every</p>
+<p>list, and the open one is pulled forward in its own colour.</p>
+<ul>
+<li><b>Anchor:</b></li>
+<li><code>dribble-1/3</code>: the pastel card colours, used as fills of large areas</li>
+<li><code>dribble-4</code>: the outlined chip row, reinterpreted as tabs</li>
+<li><b>Organisation:</b></li>
+<li>desktop is two panes: a left rail with every list as an outlined pastel</li>
+</ul>
+<p>    tab, showing name and counts</p>
+<ul>
+<li>the work area has the open list's pastel as its ground, and its todos</li>
+</ul>
+<p>    are white outlined slips on it</p>
+<ul>
+<li>phone: the rail becomes the overview page, and the list page gets a</li>
+</ul>
+<p>    &quot;Lists&quot; back link</p>
+<ul>
+<li>list counts lead in the rail; the work area leads with the add field</li>
+<li><b>Palette:</b></li>
+</ul>
+<pre class="row">  | Name | Hex | Role |</pre>
+<pre class="row">  |---|---|---|</pre>
+<pre class="row">  | paper | `#FFFFFF` | ground |</pre>
+<pre class="row">  | ink | `#000000` | text and outlines |</pre>
+<pre class="row">  | lavender | `#CBB2FF` | list colour |</pre>
+<pre class="row">  | mint | `#A8EE98` | list colour |</pre>
+<pre class="row">  | sky | `#B6DDF8` | list colour |</pre>
+<pre class="row">  | peach | `#FFCF96` | list colour |</pre>
+<pre class="row">  | lime | `#D4FF2E` | primary action |</pre>
+<pre class="row">  | alarm | `#941712` | overdue |</pre>
+<p>  Slightly more saturated than A, because the pastels fill whole panes.</p>
+<ul>
+<li><b>Type:</b></li>
+<li>one family, Sofia Sans: Extra Condensed 700 for titles, Sofia Sans</li>
+</ul>
+<p>    400/600 for UI. One family per the operate rule, condensed for the</p>
+<p>    reference's title voice</p>
+<ul>
+<li>scale: 0.875, 1, 1.125, 1.5, 3</li>
+<li><b>Signature move:</b> the open list's tab is joined to the work area. They</li>
+</ul>
+<p>  share the pastel ground, and the outline breaks where they meet, like a</p>
+<p>  card pulled from a box. The other tabs sit behind, outlined and pale.</p>
+<ul>
+<li><b>Shape:</b> 1 px outlines, 16 px radius on the work area, 10 px on slips,</li>
+</ul>
+<p>  and tabs rounded on one side only.</p>
+<ul>
+<li><b>Bar:</b> Superlist / Microsoft To Do for the sidebar-of-lists model, and</li>
+</ul>
+<p>  <code>dribble-1</code> for colour. It must equal To Do's list switching (1 input)</p>
+<p>  with the reference's colour.</p>
+<ul>
+<li><b>AI-default check:</b> sidebar plus content is the standard product shell,</li>
+</ul>
+<p>  which is right for operate mode. The colour-flooded work area and the</p>
+<p>  joined tab keep it from being the grey SaaS default.</p>
+<h5>C · Card board</h5>
+<p><b>Principle:</b> todos are the cards. The reference's note grid becomes the</p>
+<p>list itself, and the lists are the chips you filter by.</p>
+<ul>
+<li><b>Anchor:</b></li>
+<li><code>dribble-3/4</code>: the two-column grid of pastel cards and the chip row with</li>
+</ul>
+<p>    the lime active chip, nearly literal</p>
+<ul>
+<li><b>Organisation:</b></li>
+<li>top: the page title and a horizontal row of outlined chips, one per list</li>
+</ul>
+<p>    (the current one is lime), scrolling sideways on phone as in the video</p>
+<ul>
+<li>the work area is a grid of todo cards in manual order, read left to</li>
+</ul>
+<p>    right: 1 column on phone, 3 at 1440</p>
+<ul>
+<li>each card holds its checkbox, title, due date and its Move/Edit</li>
+</ul>
+<p>    controls</p>
+<ul>
+<li>the overview is the same page with an &quot;All lists&quot; chip that shows list</li>
+</ul>
+<p>    cards. This is the densest look per item but the least rows per screen</p>
+<ul>
+<li><b>Palette:</b></li>
+</ul>
+<pre class="row">  | Name | Hex | Role |</pre>
+<pre class="row">  |---|---|---|</pre>
+<pre class="row">  | paper | `#FFFFFF` | ground |</pre>
+<pre class="row">  | ink | `#000000` | text and outlines |</pre>
+<pre class="row">  | lavender | `#D5C2FF` | card colour |</pre>
+<pre class="row">  | mint | `#B9F5AC` | card colour |</pre>
+<pre class="row">  | sky | `#C9E8FB` | card colour |</pre>
+<pre class="row">  | peach | `#FFDDB0` | card colour |</pre>
+<pre class="row">  | lime | `#DCFF4A` | primary action and current chip |</pre>
+<pre class="row">  | alarm | `#9E1A14` | overdue |</pre>
+<p>  The card colour cycles by position, as in the reference.</p>
+<ul>
+<li><b>Type:</b></li>
+<li>Antonio 700 for the title: a tall, narrow condensed face, closest to</li>
+</ul>
+<p>    the reference's &quot;Your Notes&quot; weight contrast</p>
+<ul>
+<li>Onest 400/600 for UI, a round grotesque with open apertures for small</li>
+</ul>
+<p>    sizes</p>
+<ul>
+<li>scale: 0.875, 1, 1.25, 1.5, 3.5</li>
+<li><b>Signature move:</b> cards keep the reference's slight alternating tilt</li>
+</ul>
+<p>  (±1°), and the overdue card's outline is drawn in alarm red with an</p>
+<p>  &quot;Overdue&quot; tag.</p>
+<ul>
+<li><b>Shape:</b> 1 px outlines, 22 px radius on cards, and outlined chips with a</li>
+</ul>
+<p>  12 px radius (<code>dribble-4</code>).</p>
+<ul>
+<li><b>Bar:</b> <code>dribble-3</code> itself. It must equal its card proportions and chip</li>
+</ul>
+<p>  row, and must stay usable at 30 todos: cards are compact (no body text),</p>
+<p>  one line of controls.</p>
+<ul>
+<li><b>Risk, stated:</b> a grid order is harder to read than a column for Move</li>
+</ul>
+<p>  up/down (AC-040 swaps visible neighbours). The arrows still read &quot;earlier&quot;</p>
+<p>  and &quot;later&quot; in reading order.</p>
+<ul>
+<li><b>AI-default check:</b> content chopped into identical rounded cards is the</li>
+</ul>
+<p>  kit's tell. It's mitigated by the reference's own varied hues and tilt,</p>
+<p>  but this is the direction most at risk of it.</p></section>
+<section id="flows"><h2>Flows</h2><h5>Flows: Todo pilot</h5>
+<p>Status: Draft</p>
+<p>Source: <code>docs/spec.md</code> (approved 2026-12-07), <code>docs/ui/brief.md</code>, <code>docs/PRODUCT.md</code>.</p>
+<p>Settled in the shape interview on 2026-12-08:</p>
+<ul>
+<li>typical data is 3–8 lists with 5–30 todos each</li>
+<li>editing is an inline disclosure</li>
+<li>the add-todo form sits at the top of the list (changed at gate 1 review,</li>
+</ul>
+<p>  2026-12-08: it now sits at the bottom, after the last open todo)</p>
+<p>Gate 1 review (2026-12-08) also set the row actions: delete, edit, move</p>
+<p>handle, in that order, at the end of every row. Lists are chips, as in</p>
+<p>direction C.</p>
+<p><b>Counting inputs:</b> a click, a key that submits, or a field focus counts as</p>
+<p>one input. Typing text doesn't. Every action is a full POST and a page load</p>
+<p>(R4), so each submit costs one page load, listed separately.</p>
+<p><b>Product references used below:</b> Todoist (todoist.com), Microsoft To Do</p>
+<p>and Things 3. These come from product knowledge of their shipped apps, not</p>
+<p>from captures. Inspo only holds their marketing pages (<code>references/sources.md</code>).</p>
+<h5>J1 Add a todo</h5>
+<ul>
+<li><b>Who, device, frequency:</b> a pilot user, on desktop mostly, also on a</li>
+</ul>
+<p>  phone. Many times a session. Frequent, so it gets a storyboard.</p>
+<ul>
+<li><b>Data:</b></li>
+<li>title: min 1 char, typical 15–40, max 200 code points (R1)</li>
+<li>due date: absent on about half of the todos, otherwise near-future</li>
+<li>the list holds 0–30 todos typically, 500 at most (open and done)</li>
+<li><b>Plan:</b></li>
+<li>The title field sits at the bottom of the open todos, right after the</li>
+</ul>
+<p>    last one, and above &quot;Show N completed&quot;. It's empty, and it gets autofocus</p>
+<p>    only when the list is empty.</p>
+<ul>
+<li>The optional date is a native <code>&lt;input type=date&gt;</code>. On desktop it sits</li>
+</ul>
+<p>    beside the title. On phone it's a calendar icon button between the title</p>
+<p>    and Add (gate 1 review, 2026-12-08): a <code>&lt;details&gt;</code> disclosure whose popup</p>
+<p>    holds the date field and a Clear date button. With JS the icon opens the</p>
+<p>    browser's picker directly (<code>showPicker()</code>), and the chosen date shows</p>
+<p>    beside the icon.</p>
+<ul>
+<li>Enter submits. The page reloads, the field is empty, and the flash says</li>
+</ul>
+<p>    &quot;Todo added&quot;. The new todo is at the bottom (AC-021), directly above the</p>
+<p>    form. The response returns to the form's anchor (<code>#add</code>), so the new row,</p>
+<p>    the flash (just above the form) and the empty field are all in view, and</p>
+<p>    the next todo can be typed straight away.</p>
+<ul>
+<li><b>Budget:</b></li>
+<li>typical, title only: 2 inputs (focus the field, press Enter), 1 page load.</li>
+</ul>
+<p>    On a long list, reaching the form adds a scroll, which isn't counted. A</p>
+<p>    form at the top would avoid it, but the new todo lands at the bottom anyway</p>
+<ul>
+<li>adding several in a row: still 2 inputs each without JS (the reload</li>
+</ul>
+<p>    drops focus), but no scrolling, since <code>#add</code> keeps the form in view</p>
+<ul>
+<li>with a date: 4 inputs on desktop (field, date picker, pick a date,</li>
+</ul>
+<p>    submit). On phone 5 without JS (field, calendar icon, date field, pick,</p>
+<p>    submit), 4 with JS</p>
+<ul>
+<li><b>Error path:</b></li>
+<li>R1 error or AC-023 date error: re-render in place with the input kept and</li>
+</ul>
+<p>    the error under the field</p>
+<ul>
+<li>at 500 todos, AC-022: the form shows &quot;A list can hold at most 500 todos.&quot;</li>
+<li>a double submit creates two (AC-028). With JS the button is disabled while</li>
+</ul>
+<p>    the request is in flight</p>
+<ul>
+<li>undo: delete the todo (J5)</li>
+<li><b>Others:</b></li>
+<li>Microsoft To Do: an &quot;Add a task&quot; row at the top of the list, with Enter</li>
+</ul>
+<p>    to add. It adds at the top, where we add at the bottom.</p>
+<ul>
+<li>Todoist: &quot;+ Add task&quot; inline at the end of a section, which expands a</li>
+</ul>
+<p>    title field with date and priority chips.</p>
+<h5>J2 Complete or uncomplete a todo</h5>
+<ul>
+<li><b>Frequency:</b> many times a session. Frequent, so it gets a storyboard.</li>
+<li><b>Data:</b></li>
+<li>5–30 visible open todos</li>
+<li>done todos are collapsed (AC-027)</li>
+<li>0–3 overdue typically</li>
+<li><b>Plan:</b></li>
+<li>A round checkbox-like button at the start of each row. It's a one-field</li>
+</ul>
+<p>    form that posts the target state and the version (AC-025).</p>
+<ul>
+<li>After the reload the row is in the same position. Open todos stay</li>
+</ul>
+<p>    visible. A completed todo disappears into &quot;Show N completed&quot;, and the flash</p>
+<p>    names it (&quot;'Buy milk' marked done&quot;).</p>
+<ul>
+<li>With <code>?showDone=1</code> the row stays in place, struck through, and shows an</li>
+</ul>
+<p>    &quot;undo&quot; target state.</p>
+<ul>
+<li><b>Completed shown</b> (gate 1 review, 2026-12-08): &quot;Show N completed&quot; opens a</li>
+</ul>
+<p>  separate &quot;Completed&quot; group below the add form, holding only the done todos</p>
+<p>  in their manual order among themselves, with &quot;Hide N completed&quot; under it.</p>
+<p>  Done rows keep delete and edit but have no move handle. This reading of</p>
+<p>  AC-027 is pending in STATUS (late questions).</p>
+<ul>
+<li><b>Budget:</b> 1 input, 1 page load.</li>
+<li><b>Error path:</b></li>
+<li>stale version (R6): the page re-renders with the current data and &quot;This</li>
+</ul>
+<p>    changed elsewhere. Review and try again.&quot;</p>
+<ul>
+<li>deleted elsewhere: redirect with &quot;That item no longer exists.&quot;</li>
+<li>undo: show completed, then uncomplete. That's 2 inputs, plus 1 if the</li>
+</ul>
+<p>    done list is collapsed.</p>
+<ul>
+<li><b>Others:</b></li>
+<li>Todoist: a circle checkbox. The completed task leaves the list, with a</li>
+</ul>
+<p>    toast offering undo.</p>
+<ul>
+<li>Microsoft To Do: a circle checkbox. The task moves to a collapsed</li>
+</ul>
+<p>    &quot;Completed N&quot; group below the list.</p>
+<h5>J3 Reorder todos (and lists)</h5>
+<ul>
+<li><b>Frequency:</b> a few times a week. Frequent enough to get a storyboard</li>
+</ul>
+<p>  (no-JS path).</p>
+<ul>
+<li><b>Data:</b> a move of typically 1–3 slots, occasionally 10 or more.</li>
+<li><b>Plan:</b></li>
+<li>A move handle (grip icon), the last of the row's three action icons.</li>
+</ul>
+<p>    It's a <code>&lt;details&gt;</code> disclosure: opening it shows Move up and Move down</p>
+<p>    (AC-040), each one form with the list's contents version. This works</p>
+<p>    without JS, by keyboard, and for anyone who can't drag (WCAG 2.2 SC 2.5.7).</p>
+<ul>
+<li>With JS: drag the row by the same handle. Drop does one POST (AC-041).</li>
+<li>Move up is hidden on the first visible row, and Move down on the last.</li>
+<li>After a move, the response returns to the moved row's anchor with its</li>
+</ul>
+<p>    handle open, so the next slot is 1 input, not 2.</p>
+<ul>
+<li><b>Budget:</b></li>
+<li>no JS: 2 inputs for the first slot (open the handle, Move), then 1 per</li>
+</ul>
+<p>    slot; typically 4 inputs and 3 page loads for 3 slots</p>
+<ul>
+<li>JS: 1 drag and 1 page load</li>
+<li>A 10-slot move without JS costs 11 inputs, over budget. The written</li>
+</ul>
+<p>    reason: the spec decides that order is changed by swaps (AC-040), and drag</p>
+<p>    is the bulk path.</p>
+<ul>
+<li><b>Error path:</b> a stale contents version re-renders with &quot;This changed</li>
+</ul>
+<p>  elsewhere.&quot; Undo: move it back.</p>
+<ul>
+<li><b>Others:</b></li>
+<li>Todoist: drag with a handle on hover, plus &quot;Move to…&quot; in the overflow menu</li>
+<li>Things 3: drag only</li>
+</ul>
+<h5>J4 Edit a todo / rename a list</h5>
+<ul>
+<li><b>Frequency:</b> weekly. Rare, no storyboard.</li>
+<li><b>Data:</b> the same as J1.</li>
+<li><b>Plan:</b></li>
+<li>An &quot;Edit&quot; control per row is a <code>&lt;details&gt;</code> disclosure. Opening it</li>
+</ul>
+<p>    reveals the title and date fields, prefilled, with Save and Cancel.</p>
+<p>    Cancel closes the disclosure.</p>
+<ul>
+<li>Save does a POST and a reload. The row shows the new values, and the</li>
+</ul>
+<p>    flash says &quot;Todo updated&quot;.</p>
+<ul>
+<li>Rename list works the same way, from the list's header on the list</li>
+</ul>
+<p>    screen and from the row on the overview.</p>
+<ul>
+<li><b>Budget:</b> 3 inputs (open, focus a field, Save), 1 page load.</li>
+<li><b>Error path:</b></li>
+<li>field errors re-render with the disclosure open</li>
+<li>stale version: the disclosure is open, the user's input is kept, and</li>
+</ul>
+<p>    &quot;Current value: …&quot; shows beside the field (R6)</p>
+<ul>
+<li>undo: edit again</li>
+<li><b>Others:</b></li>
+<li>Todoist: click the task to open an edit panel in place</li>
+<li>Microsoft To Do: a side detail pane</li>
+</ul>
+<h5>J5 Delete a todo</h5>
+<ul>
+<li><b>Frequency:</b> weekly. Rare.</li>
+<li><b>Plan:</b> a delete icon (bin, alarm red) is the first of the row's three</li>
+</ul>
+<p>  action icons, at the far end of the row from the checkbox. Its accessible</p>
+<p>  name names the todo. It posts immediately with no confirmation (AC-026).</p>
+<p>  Because it's now one click away, the flash after a delete offers <b>Undo</b></p>
+<p>  (&quot;Todo deleted: &lt;title&gt;&quot; + Undo). Undo contradicts AC-026 (&quot;no undo&quot;), so</p>
+<p>  it's a late spec question in <code>docs/STATUS.md</code> until the spec decides it.</p>
+<ul>
+<li><b>Budget:</b> 1 input, 1 page load. Undo: 1 input.</li>
+<li><b>Error path:</b> a stale version follows R6. The flash names what was</li>
+</ul>
+<p>  deleted.</p>
+<ul>
+<li><b>Others:</b></li>
+<li>Todoist: Delete in the overflow menu, with a confirm dialog</li>
+<li>Things 3: Delete key, with undo</li>
+</ul>
+<h5>J6 Bulk: mark all done, clear completed</h5>
+<ul>
+<li><b>Frequency:</b> weekly. Rare. These are the spec's bulk paths.</li>
+<li><b>Data:</b></li>
+<li>Mark all done: N open todos, typically 5–30</li>
+<li>Clear completed: N done, often 10–100 or more over time</li>
+<li><b>Plan:</b></li>
+<li>Both actions sit in the list's action area. Each is shown only when N is</li>
+</ul>
+<p>    at least 1 (AC-031, AC-033).</p>
+<ul>
+<li>Each opens a confirmation page, &quot;Mark N todos as done?&quot; or &quot;Delete N</li>
+</ul>
+<p>    completed todos?&quot;, with Confirm (primary) and Cancel. The primary</p>
+<p>    button's style follows the reference's lime confirm and plain-text cancel.</p>
+<ul>
+<li><b>Budget:</b> 2 inputs, 2 page loads.</li>
+<li><b>Error path:</b></li>
+<li>stale: the confirmation page re-renders with the new N and &quot;This list</li>
+</ul>
+<p>    changed. Review and confirm again.&quot;</p>
+<ul>
+<li>if N is now 0: redirect with &quot;Nothing left to …&quot;</li>
+<li>undo: none for Clear completed. For Mark all done, uncomplete one by one.</li>
+<li><b>Others:</b></li>
+<li>Todoist: &quot;Delete completed tasks&quot; in the project menu, with a confirm</li>
+<li>Microsoft To Do: no bulk complete; multi-select instead</li>
+</ul>
+<h5>J7 Open a list and scan what's overdue</h5>
+<ul>
+<li><b>Frequency:</b> every session, the entry point. Frequent, so it gets a</li>
+</ul>
+<p>  storyboard.</p>
+<ul>
+<li><b>Data:</b></li>
+<li>3–8 lists typically, 50 at most</li>
+<li>per list: an open count of 0–30 and an overdue count of 0–3, shown only</li>
+</ul>
+<p>    when above 0</p>
+<ul>
+<li><b>Plan:</b></li>
+<li>The overview shows lists in manual order. Each list is one card or row</li>
+</ul>
+<p>    with its name, open count and overdue count, and the whole row is the</p>
+<p>    link. Overdue is never shown by colour alone: it always has the word or a</p>
+<p>    count with a label.</p>
+<ul>
+<li>&quot;New list&quot; is a field at the top, like J1.</li>
+<li><b>Budget:</b> 1 input to open a list.</li>
+<li><b>Error path:</b> a missing or foreign list returns 404 (AC-070).</li>
+<li><b>Others:</b></li>
+<li>Todoist: a sidebar of projects with counts</li>
+<li>Microsoft To Do: a sidebar of lists with counts and a &quot;Planned&quot; smart list</li>
+</ul>
+<h5>J8 Manage lists (create, rename, delete, reorder)</h5>
+<ul>
+<li><b>Frequency:</b> at setup, then rare.</li>
+<li><b>Plan:</b></li>
+<li>create: as J1, on the overview (2 inputs)</li>
+<li>rename: as J4</li>
+<li>reorder: as J3</li>
+<li>delete: &quot;Delete list&quot; in the list's action area, then a confirmation page</li>
+</ul>
+<p>    that names the list and says &quot;N todos will be deleted&quot;. 2 inputs.</p>
+<ul>
+<li><b>Error path:</b></li>
+<li>at 50 lists: &quot;You can have at most 50 lists.&quot;</li>
+<li>a stale confirm re-renders with the new count</li>
+</ul>
+<h5>J9 Set the timezone</h5>
+<ul>
+<li><b>Frequency:</b> once at setup. It gets a storyboard.</li>
+<li><b>Data:</b> about 420 canonical IANA zones (AC-060). The default is</li>
+</ul>
+<p>  <code>APP_DEFAULT_TZ</code>, <code>UTC</code> on a fresh install.</p>
+<ul>
+<li><b>Plan:</b></li>
+<li>The Settings page has a native <code>&lt;select&gt;</code> grouped by region</li>
+</ul>
+<p>    (<code>&lt;optgroup&gt;</code>), with the current zone selected.</p>
+<ul>
+<li>Native type-ahead gets to &quot;Europe/Amsterdam&quot; in a few keystrokes. Then</li>
+</ul>
+<p>    Save.</p>
+<ul>
+<li><b>Budget:</b> 3 inputs (open the select, choose, Save), 1 page load.</li>
+<li><b>Error path:</b> an invalid value shows &quot;Choose a timezone from the list.&quot;</li>
+</ul>
+<p>  A stale version follows R6.</p>
+<ul>
+<li><b>Others:</b></li>
+<li>Todoist: a searchable timezone dropdown in settings</li>
+<li>GitHub: a native select of zones in profile settings</li>
+</ul>
+<h5>J10 Delete my data</h5>
+<ul>
+<li><b>Frequency:</b> rare, once at most.</li>
+<li><b>Plan:</b></li>
+<li>&quot;Delete my data&quot; sits at the bottom of Settings, separated and styled as</li>
+</ul>
+<p>    destructive.</p>
+<ul>
+<li>The confirmation page lists what goes: all lists, todos and settings.</li>
+</ul>
+<p>    Cancel returns to Settings, and Confirm signs the user out to the</p>
+<p>    signed-out page with &quot;Your data was deleted.&quot;</p>
+<ul>
+<li><b>Budget:</b> 2 inputs.</li>
+</ul>
+<h5>J11 Sign in and sign out</h5>
+<ul>
+<li><b>Frequency:</b> every session.</li>
+<li><b>Plan:</b></li>
+<li>sign-in uses Keycloak's pages (out of scope)</li>
+<li>&quot;Sign out&quot; sits in the header next to the user's name (AC-004)</li>
+<li>the signed-out page offers &quot;Sign in again&quot;</li>
+<li><b>Budget:</b> sign out takes 1 input.</li>
+</ul>
+<h5>Storyboards (step 9)</h5>
+<ul>
+<li>J1: add a todo, title only (budget 2)</li>
+<li>J2: complete a todo (budget 1)</li>
+<li>J3: move a todo down 3 slots without JS (budget 3)</li>
+<li>J7: from the overview, open the list with overdue todos (budget 1)</li>
+<li>J9: set the timezone (budget 3)</li>
+</ul><div class="fb" data-item="flows" data-title="Flows"><label><input type="radio" name="d-flows" value="approve"> approve</label><label><input type="radio" name="d-flows" value="changes"> changes</label><textarea placeholder="Comments: name the state, width and element"></textarea></div></section>
+</main>
+<script>
+const KEY = 'ui-review:' + location.pathname;
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+const fbs = [...document.querySelectorAll('.fb')];
+function state() {
+  const s = { pick: (document.querySelector('input[name=pick]:checked') || {}).value || '', items: {} };
+  for (const fb of fbs) {
+    const d = fb.querySelector('input[name^="d-"]:checked');
+    s.items[fb.dataset.item] = { title: fb.dataset.title, decision: d ? d.value : '', comment: fb.querySelector('textarea').value };
+  }
+  return s;
+}
+function paint() {
+  const s = state();
+  for (const [id, v] of Object.entries(s.items)) {
+    const mark = document.querySelector('[data-nav="' + id + '"] .state');
+    if (mark) mark.className = 'state ' + v.decision;
+  }
+  localStorage.setItem(KEY, JSON.stringify(s));
+}
+for (const fb of fbs) {
+  const v = (saved.items || {})[fb.dataset.item];
+  if (!v) continue;
+  const r = fb.querySelector('input[value="' + v.decision + '"]');
+  if (r) r.checked = true;
+  fb.querySelector('textarea').value = v.comment || '';
+}
+if (saved.pick) { const r = document.querySelector('input[name=pick][value="' + CSS.escape(saved.pick) + '"]'); if (r) r.checked = true; }
+document.addEventListener('input', paint);
+document.addEventListener('change', paint);
+paint();
+function feedbackMarkdown() {
+  const s = state();
+  const lines = ['## Design review feedback', ''];
+  if (s.pick) lines.push('Chosen direction: ' + s.pick, '');
+  for (const v of Object.values(s.items)) {
+    if (!v.decision && !v.comment.trim()) continue;
+    lines.push('- **' + v.title + '**: ' + (v.decision === 'approve' ? 'approve' : v.decision === 'changes' ? 'changes' : 'comment')
+      + (v.comment.trim() ? '\n  ' + v.comment.trim().replace(/\n/g, '\n  ') : ''));
+  }
+  const open = Object.values(s.items).filter(v => !v.decision).map(v => v.title);
+  if (open.length) lines.push('', 'Not decided: ' + open.join(', '));
+  return lines.join('\n');
+}
+document.getElementById('copy').addEventListener('click', async () => {
+  const text = feedbackMarkdown();
+  try { await navigator.clipboard.writeText(text); document.getElementById('toast').textContent = 'Copied; paste it into Claude'; }
+  catch { window.prompt('Copy this and paste it into Claude:', text); }
+});
+let dark = false;
+document.getElementById('theme').addEventListener('click', e => {
+  dark = !dark;
+  e.target.setAttribute('aria-pressed', String(dark));
+  for (const el of document.querySelectorAll('iframe[data-src], a[data-src]')) {
+    const url = el.dataset.src + (dark ? '#theme=dark' : '#theme=light');
+    if (el.tagName === 'IFRAME') el.src = url; else el.href = url;
+  }
+});
+let actual = false;
+document.getElementById('zoom').addEventListener('click', e => {
+  actual = !actual;
+  e.target.setAttribute('aria-pressed', String(actual));
+  fit();
+});
+function fit() {
+  for (const row of document.querySelectorAll('.frames')) {
+    const frames = [...row.children];
+    const total = frames.reduce((a, f) => a + Number(f.dataset.w), 0);
+    const avail = row.clientWidth - 16 * (frames.length - 1);
+    const k = actual ? 1 : Math.min(1, avail / total);
+    for (const f of frames) {
+      const w = Number(f.dataset.w), ifr = f.querySelector('iframe'), clip = f.querySelector('.clip');
+      ifr.style.transform = 'scale(' + k + ')';
+      clip.style.width = (w * k) + 'px';
+      clip.style.height = (1000 * k) + 'px';
+    }
+  }
+}
+addEventListener('resize', fit);
+fit();
+</script></body></html>
