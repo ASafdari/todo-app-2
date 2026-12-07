@@ -1,2 +1,4 @@
 CLAUDE.local.md
 .claude/settings.local.json
+docs/ui/references/*
+!docs/ui/references/sources.md
