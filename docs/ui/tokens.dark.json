@@ -1,0 +1,22 @@
+{
+  "$description": "Dark overrides. The desk goes dark; notes stay pastel paper with black ink, and lime stays the one accent.",
+  "color": {
+    "surface": { "$value": "#17161A" },
+    "surface-hover": { "$value": "#26252B" },
+    "surface-raised": { "$value": "#211F25" },
+    "text": { "$value": "#F4F2EC" },
+    "text-muted": { "$value": "#BDB9B1" },
+    "border": { "$value": "#A6A29B" },
+    "focus": { "$value": "#F4F2EC" },
+    "highlight": { "$value": "#2A3312" },
+    "danger": { "$value": "#FF9C8F" },
+    "danger-surface": { "$value": "#3D1713" },
+    "disabled-surface": { "$value": "#2C2B30" },
+    "on-disabled": { "$value": "#B5B2AC" }
+  },
+  "shadow": {
+    "note": { "$value": { "offsetX": "0px", "offsetY": "14px", "blur": "28px", "spread": "-12px", "color": "#000000A6" } },
+    "brand": { "$value": { "offsetX": "0px", "offsetY": "6px", "blur": "12px", "spread": "-6px", "color": "#000000A6" } },
+    "menu": { "$value": { "offsetX": "0px", "offsetY": "8px", "blur": "20px", "spread": "-8px", "color": "#000000B3" } }
+  }
+}
