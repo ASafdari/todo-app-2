@@ -292,6 +292,9 @@
       + (f.undo ? '<form method="post" data-act="undo"><button class="btn btn-small" type="submit">Undo</button></form>' : '') + '</div>';
   }
 
+  // Copy provisional (owner decision on AC-020).
+  var ALL_DONE = '<p class="all-done">All done. Nice.</p>';
+
   function page(st) {
     var all = lists(st);
     var n = st.open.length;
@@ -302,6 +305,7 @@
       + note(st, all)
       + actions(st)
       + (!n && !st.done.length ? '<div class="empty"><h4 class="empty-title">No todos yet</h4><p class="empty-text">Type your first todo in the field below, then press Enter.</p></div>' : '')
+      + (!n && st.done.length ? ALL_DONE : '')
       + (n ? '<ul class="rows" aria-label="Open todos">' + st.open.map(function (td, i) { return row(td, i, n, false, st); }).join('') + '</ul>' : '')
       + (st.addFlash ? '<div class="flash add-flash" role="status"><span class="flash-text">' + esc(st.addFlash) + '</span></div>' : '')
       + addForm(st)
@@ -352,7 +356,7 @@
       if (!t) return;
       var open = pg.querySelector('.rows[aria-label="Open todos"]');
       if (!open) { open = document.createElement('ul'); open.className = 'rows'; open.setAttribute('aria-label', 'Open todos'); f.parentNode.insertBefore(open, f); }
-      var empty = pg.querySelector('.empty'); if (empty) empty.remove();
+      var empty = pg.querySelector('.empty, .all-done'); if (empty) empty.remove();
       $$('.row-highlight', pg).forEach(function (r) { r.classList.remove('row-highlight'); });
       var n = open.children.length;
       open.insertAdjacentHTML('beforeend', row({ t: t }, n, n + 1, false, { highlight: t }));
@@ -368,6 +372,7 @@
       li.remove();
       refreshMenus(ul);
       if (!wasDone) setMore(pg, 1);
+      if (!wasDone && !ul.children.length) { ul.insertAdjacentHTML('beforebegin', ALL_DONE); ul.remove(); }
       topFlash(pg, flash({ text: "'" + title + "' marked " + (wasDone ? 'not done' : 'done') }));
       counts(pg);
     } else if (act === 'delete' && li) {

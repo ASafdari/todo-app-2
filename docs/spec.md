@@ -121,8 +121,10 @@ Every AC below follows these rules.
   sign-in.
 - **AC-004** Header identity
   Given a signed-in user / When any page renders / Then the header shows their
-  stored display name, or their stored username if there is no display name,
-  and a "Sign out" action.
+  initials, from the stored display name, or the first two characters of the
+  stored username if there is no display name, with "Signed in as <display
+  name or username>" as its accessible name; the initials link to Settings;
+  and the header has a "Sign out" action.
 - **AC-005** Sign out
   Given a signed-in user / When they choose "Sign out" / Then the app session in
   this browser ends first, then the Keycloak SSO session ends (RP-initiated
@@ -183,6 +185,8 @@ Every AC below follows these rules.
   Given a user's list / When they open it / Then they see its open todos in
   manual order (AC-040). Each shows its title, due date (if set), done state
   and an "overdue" badge when flagged (AC-051). Done todos are collapsed (AC-027).
+  When the list has done todos but no open ones, the open area shows a short
+  message saying everything is done.
 - **AC-021** Create todo
   Given a list with fewer than 500 todos (open and done counted together) /
   When the user submits a title that meets R1, and optionally a due date
@@ -490,3 +494,6 @@ Answered after spec-critic round 2 (2026-12-07):
 - 2026-12-08: gate 1 (UI) answers: delete gets Undo (AC-026, new AC-029, Actions
   row); shown done todos form a separate group that can be reordered (AC-027,
   AC-040, Actions row); retention note for undoable deletes.
+- 2026-12-08: gate 2 (UI) answers: the header shows initials linking to
+  Settings, with the name as the accessible name (AC-004); a list with every
+  todo done shows a message in its open area (AC-020).

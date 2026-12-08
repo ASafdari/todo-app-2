@@ -56,6 +56,16 @@
 }
 .note-edit .edit-form { margin: 0 var(--spacing-2) var(--spacing-6); }
 
+/* ---------- Everything done (AC-020): the empty state, quieter ----------
+   Same dashed outline, but straight, smaller and in muted ink, with no title. */
+.all-done {
+  margin: var(--spacing-2) 0 0;
+  padding: var(--spacing-4) var(--spacing-5);
+  border: var(--border-width-line) dashed var(--color-border);
+  border-radius: var(--radius-note);
+  color: var(--color-text-muted);
+}
+
 /* ---------- Overview card with rename and move under it ---------- */
 .list-item {
   display: grid;

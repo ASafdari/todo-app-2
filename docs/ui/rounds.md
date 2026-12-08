@@ -16,5 +16,8 @@ Packets live in `packets/`, not `build/`: a permission rule denies every
 - Command: `capture.cjs round docs/ui docs/ui/shots/r1 --tokens-css docs/ui/tokens.css --dark` → exit 1.
 - Checks: 48 findings, all `font-fallback` (fonts.googleapis.com denied by the sandbox). No overflow, contrast, target or token findings. Detect: no findings reported.
 - Stories: J1 2/2, J2 1/1, J3 4/4, J7 1/1, J9 2/3.
-- Not reviewed: shots render a fallback font, so judging them would spend a review round on the wrong type. Waits on the font blocker in STATUS.
+- First run not reviewed (fallback font). Ali allowed Google Fonts; rerun with `allowed_domains` fonts.googleapis.com, fonts.gstatic.com: checks ok on all 8 pages, detect ok, stories J1 2/2, J2 1/1, J3 4/4, J7 1/1, J9 2/3. J7 failed once on a run (heading not found after the click) and passed on two reruns: possibly timing; watch it.
+- Note: `round --only` empties the round folder, so a partial rerun wipes the full round (gap for `/retro`).
+- Added before review: the all-done message (AC-020 amended).
+- Reviewers: ui-judge per screen + components + consistency; ux-critic per screen. Verdicts: pending.
 - Gaps for `/retro`: packets live in `docs/ui/packets/` (build/ is read-denied); `crop` reported shooting the wrong element (account builder).

@@ -216,6 +216,7 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
 - **Data:** about 420 canonical IANA zones (AC-060). The default is
   `APP_DEFAULT_TZ`, `UTC` on a fresh install.
 - **Plan:**
+  - Settings opens from the initials in the header (AC-004).
   - The Settings page has a native `<select>` grouped by region
     (`<optgroup>`), with the current zone selected.
   - Native type-ahead gets to "Europe/Amsterdam" in a few keystrokes. Then
@@ -241,7 +242,7 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
 - **Frequency:** every session.
 - **Plan:**
   - sign-in uses Keycloak's pages (out of scope)
-  - "Sign out" sits in the header next to the user's name (AC-004)
+  - "Sign out" sits in the header next to the user's initials (AC-004)
   - the signed-out page offers "Sign in again"
 - **Budget:** sign out takes 1 input.
 
