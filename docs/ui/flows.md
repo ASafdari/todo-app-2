@@ -31,7 +31,9 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
 - **Plan:**
   - The title field sits at the bottom of the open todos, right after the
     last one, and above "Show N completed". It's empty, and it gets autofocus
-    only when the list is empty.
+    when the list is empty and right after a successful add (server-rendered,
+    no JS; review round 1, 2026-12-08). At 500 todos the form is disabled and
+    shows the AC-022 message before anything is typed.
   - The optional date is a native `<input type=date>`. On desktop it sits
     beside the title. On phone it's a calendar icon button between the title
     and Add (gate 1 review, 2026-12-08): a `<details>` disclosure whose popup
@@ -47,15 +49,19 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
   - typical, title only: 2 inputs (focus the field, press Enter), 1 page load.
     On a long list, reaching the form adds a scroll, which isn't counted. A
     form at the top would avoid it, but the new todo lands at the bottom anyway
-  - adding several in a row: still 2 inputs each without JS (the reload
-    drops focus), but no scrolling, since `#add` keeps the form in view
+  - adding several in a row: 1 input each after the first (type, press
+    Enter), since the field is autofocused after an add and `#add` keeps the
+    form in view
   - with a date: 4 inputs on desktop (field, date picker, pick a date,
     submit). On phone 5 without JS (field, calendar icon, date field, pick,
     submit), 4 with JS
 - **Error path:**
   - R1 error or AC-023 date error: re-render in place with the input kept and
     the error under the field
-  - at 500 todos, AC-022: the form shows "A list can hold at most 500 todos."
+  - at 500 todos, AC-022: the form is disabled and shows "A list can hold at
+    most 500 todos." before anything is typed
+  - save fails (R7): the list re-renders with the form, the input kept and
+    "Couldn't save. Try again."
   - a double submit creates two (AC-028). With JS the button is disabled while
     the request is in flight
   - undo: delete the todo (J5)
@@ -89,8 +95,8 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
   - stale version (R6): the page re-renders with the current data and "This
     changed elsewhere. Review and try again."
   - deleted elsewhere: redirect with "That item no longer exists."
-  - undo: show completed, then uncomplete. That's 2 inputs, plus 1 if the
-    done list is collapsed.
+  - undo: the flash "'<title>' marked done" offers Undo (AC-029): 1 input.
+    Later, show completed and uncomplete: 2 inputs, plus 1 if collapsed.
 - **Others:**
   - Todoist: a circle checkbox. The completed task leaves the list, with a
     toast offering undo.
@@ -129,14 +135,19 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
 - **Plan:**
   - An "Edit" control per row is a `<details>` disclosure. Opening it
     reveals the title and date fields, prefilled, with Save and Cancel.
-    Cancel closes the disclosure.
+    With JS, opening it moves focus into Title (review round 1). The date
+    field has a "Clear date" button. Cancel is a link back to the row's
+    anchor, so the reload resets the form.
   - Save does a POST and a reload. The row shows the new values, and the
-    flash says "Todo updated".
+    flash says "Todo updated: <title>".
   - Rename list works the same way, from the list's header on the list
     screen and from the row on the overview.
-- **Budget:** 3 inputs (open, focus a field, Save), 1 page load.
+- **Budget:** 3 inputs without JS (open, focus a field, Save); 2 with JS
+  (open, then type and press Enter), 1 page load.
 - **Error path:**
   - field errors re-render with the disclosure open
+  - save fails (R7): the disclosure re-renders open with the input kept and
+    "Couldn't save. Try again."
   - stale version: the disclosure is open, the user's input is kept, and
     "Current value: …" shows beside the field (R6)
   - undo: edit again
@@ -168,8 +179,10 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
   - Both actions sit in the list's action area. Each is shown only when N is
     at least 1 (AC-031, AC-033).
   - Each opens a confirmation page, "Mark N todos as done?" or "Delete N
-    completed todos?", with Confirm (primary) and Cancel. The primary
-    button's style follows the reference's lime confirm and plain-text cancel.
+    completed todos?", with Confirm (primary) and Cancel (plain text). Mark
+    all done's primary is lime; the irreversible confirms (Clear completed,
+    Delete list, Delete my data) use the danger button (review round 1,
+    2026-12-08).
 - **Budget:** 2 inputs, 2 page loads.
 - **Error path:**
   - stale: the confirmation page re-renders with the new N and "This list
@@ -192,7 +205,7 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
     with its name, open count and overdue count, and the whole row is the
     link. Overdue is never shown by colour alone: it always has the word or a
     count with a label.
-  - "New list" is a field at the top, like J1.
+  - "New list" is a field at the bottom of the overview, like J1 (J8).
 - **Budget:** 1 input to open a list.
 - **Error path:** a missing or foreign list returns 404 (AC-070).
 - **Others:**
@@ -202,13 +215,16 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
 ## J8 Manage lists (create, rename, delete, reorder)
 - **Frequency:** at setup, then rare.
 - **Plan:**
-  - create: as J1, on the overview (2 inputs)
+  - create: as J1, on the overview (2 inputs). The "New list" field sits at
+    the bottom, under the last list, where the new list lands; the user stays
+    on the overview and the flash says "List created: <name>" (AC-011)
   - rename: as J4
   - reorder: as J3
   - delete: "Delete list" in the list's action area, then a confirmation page
     that names the list and says "N todos will be deleted". 2 inputs.
 - **Error path:**
-  - at 50 lists: "You can have at most 50 lists."
+  - at 50 lists: the form is disabled and shows "You can have at most 50
+    lists." before anything is typed (AC-012)
   - a stale confirm re-renders with the new count
 
 ## J9 Set the timezone
@@ -221,7 +237,10 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
     (`<optgroup>`), with the current zone selected.
   - Native type-ahead gets to "Europe/Amsterdam" in a few keystrokes. Then
     Save.
-- **Budget:** 3 inputs (open the select, choose, Save), 1 page load.
+  - With JS, a "Use <zone>" button above the select picks the browser's zone
+    (AC-060); it fills the select, and Save stores it.
+- **Budget:** 3 inputs (open the select, choose, Save), 1 page load; 2 with JS
+  when the browser's zone is right (Use, Save).
 - **Error path:** an invalid value shows "Choose a timezone from the list."
   A stale version follows R6.
 - **Others:**
@@ -245,6 +264,8 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
   - "Sign out" sits in the header next to the user's initials (AC-004)
   - the signed-out page offers "Sign in again"
 - **Budget:** sign out takes 1 input.
+- **Error path:** Keycloak unreachable: the signed-out page shows "You may
+  still be signed in to Keycloak." with "Try signing out again" (AC-005).
 
 ## Storyboards (step 9)
 - J1: add a todo, title only (budget 2)

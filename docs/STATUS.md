@@ -6,13 +6,13 @@
 
 - **Phase:** ui-design
 - **State:** review round 1 (step 10) done: all 16 verdicts "changes
-  required"; builders fixing. 10 late questions open for Ali. Branch
+  required"; builders fixing, with the 10 accepted answers. Branch
   `worktree-docs+ui-screens-todo-pilot`
 - **Feature:** Todo pilot · spec `docs/spec.md` · design `docs/design.md` (not written)
 - **Approvals:** Spec approved 2026-12-07 · UI gate 1 approved 2026-12-08 (direction A, Sticky desk; flows); gate 2 pending · Design pending · Test report pending
 - **Slice PRs:** none
 - **Next command:** `/ui-design`
-- **Next step:** Ali answers late questions 1–10; when builders report, run
+- **Next step:** when builders report, run
   round 2 (`shots/r2`, fonts allowed) and re-review the changed screens (max 3 rounds).
 
 ## Open decisions
@@ -38,45 +38,14 @@
   "List renamed", "All done. Nice."): Ali approved as written 2026-12-08.
   Resolved. Phase that should have caught it: spec.
 
-- Round 1 review (2026-12-08) raised behaviour that the spec and flows
-  don't decide, or that would change what gate 1 approved. Open, owner: Ali.
-  Each item ends with my recommendation. Phase that should have caught it:
-  spec (1–6, 9) / ui-design flows (7, 8, 10).
-  1. Destructive confirm buttons (Delete list, Clear completed, Delete my
-     data) are lime, like the harmless "Mark N done" (flows J6). Use the
-     danger style for irreversible confirms? Rec: yes; lime stays for Mark
-     all done.
-  2. Undo in the "'X' marked done" flash, reusing AC-029? Today, undoing a
-     mistaken complete costs 2–3 inputs. Rec: yes for a single complete;
-     no for Mark all done.
-  3. Autofocus the add field after a successful add? It's server-rendered,
-     so no JS is needed. Each further todo then costs 1 input, not 2
-     (flows J1). Rec: yes.
-  4. R7 save failed: re-render the form the user came from, with their
-     input kept and "Couldn't save. Try again.", instead of the error page
-     that discards it. Rec: yes for form submits; the error page stays for
-     everything else.
-  5. Signed-out with Keycloak unreachable (AC-005): add a "Try signing out
-     again" action under the notice? Rec: yes.
-  6. Settings: with JS, add a "Use <browser zone>" button filled from
-     `Intl`? Without JS, the select works as now. Rec: yes.
-  7. Edit disclosure: with JS, move focus into Title when it opens? That
-     makes J4 2 inputs. Rec: yes.
-  8. Overview: move "New list" to the bottom like J1, since the new list
-     lands there? Or open the new list after it's created? Rec: move the
-     field to the bottom, stay on the overview, and name the list in the
-     flash.
-  9. At 50 lists or 500 todos, show the limit message and disable the
-     field before the user types (the server check stays)? Rec: yes.
-  10. Reviewers' copy tweaks to approved text:
-      - "Save timezone" / "Timezone saved"
-      - "Delete N completed todos from 'Home'?"
-      - flashes that name the item ("List created: X", "Todo updated: X")
-      - "Back to the list 'Home'"
-      - "your sign-in account" for "Keycloak account"
-      - the error page naming the action and the item
-
-      Rec: apply them all.
+- Round 1 review (2026-12-08): 10 questions on behaviour the spec and flows
+  didn't decide (danger confirms, Undo after complete, autofocus after add,
+  R7 form re-render, sign-out retry, browser-zone button, edit focus,
+  overview field at the bottom, limits shown up front, copy naming the
+  item). Ali accepted all ten recommendations 2026-12-08; spec (R7, AC-005,
+  AC-011/012, AC-022, AC-025, AC-029, AC-060, Actions, Changelog), flows and
+  DESIGN.md updated. Resolved. Phase that should have caught it: spec (1–6,
+  9) / ui-design flows (7, 8, 10).
 
 ## Blockers
 - Fonts: resolved 2026-12-08. Ali allowed Google Fonts

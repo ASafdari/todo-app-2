@@ -154,9 +154,12 @@ width for the UI. Density is Todoist-like in the rows, airy around the note.
 White paper, black ink, four pastel notes and one acid lime.
 
 ### Primary
-- **Acid Lime** (`lime`): the primary button (Add, Save, Confirm), the current
-  chip, the brand mark. Pressed/hover is `lime-pressed`. A just-added or
-  just-moved row gets the faint `lime-wash` behind it.
+- **Acid Lime** (`lime`): the primary button (Add, Save, Mark all done's
+  Confirm), the current chip, the brand mark. Pressed/hover is
+  `lime-pressed`. Irreversible confirms (Clear completed, Delete list, Delete
+  my data) use the destructive button, not lime. A just-added or just-moved
+  row gets the hover surface with a 4 px bar in its list's pastel; lime
+  marks nothing else.
 
 ### Secondary
 - **Note Pastels** (`note-lavender`, `note-mint`, `note-sky`, `note-peach`):
@@ -299,7 +302,9 @@ soft ink, a filled ink checkbox with a paper tick.
 
 ### Flash
 Mint, ink outline, 12 px radius, at least 52 px tall; the message, then an
-optional action (Undo) as a secondary button.
+optional action (Undo) as a secondary button. In dark mode it uses the raised
+surface with a mint outline and side bar (peach for notices) and ink-on-dark
+text, not a light mint slab.
 
 ## Do's and Don'ts
 

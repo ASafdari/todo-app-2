@@ -97,8 +97,12 @@ Every AC below follows these rules.
   page it was on. Only same-origin paths starting with a single `/` are
   accepted, and any other value falls back to the overview.
 - **R7 Failure.** If saving fails (for example the database is unreachable),
-  nothing of that action is saved, and the user sees an error page with a link
-  back to the page they came from.
+  nothing of that action is saved. If the action was a form with user input
+  (create or rename a list, create or edit a todo, change the timezone), the
+  page the user came from re-renders with that form open, their input kept,
+  and "Couldn't save. Try again." Otherwise the user sees an error page that
+  names the action and the item that weren't saved, with a link back to the
+  page they came from.
 - **R8 Public routes.** Only these work without signing in: `/health/live`,
   `/health/ready`, the signed-out page, and the OIDC callback and back-channel
   logout endpoints. Every other route requires a session.
@@ -131,7 +135,8 @@ Every AC below follows these rules.
   logout), and they land on the signed-out page. App sessions in other browsers
   are not ended by this action, except through AC-006 for sessions tied to the
   same Keycloak session. If Keycloak is unreachable, the user still lands on the
-  signed-out page with "You may still be signed in to Keycloak."
+  signed-out page with "You may still be signed in to Keycloak." and a "Try
+  signing out again" action that retries the Keycloak logout.
 - **AC-006** Back-channel logout
   Given a user signed in to the app / When their Keycloak session ends outside
   the app (admin logout, or sign-out from another client of the realm) and
@@ -159,10 +164,12 @@ Every AC below follows these rules.
 - **AC-011** Create list
   Given a signed-in user with fewer than 50 lists / When they submit a name that
   meets R1 / Then the list is created at the bottom of their lists, and they stay
-  on the overview with "List created".
+  on the overview with "List created: <name>".
 - **AC-012** List count limit
   Given a user with 50 lists / When they submit a new list / Then nothing is
-  created, and the form shows "You can have at most 50 lists." The limit is
+  created, and the form shows "You can have at most 50 lists." While the user
+  has 50 lists, the overview shows that message with the form disabled before
+  anything is typed; the server check still applies. The limit is
   enforced atomically, so concurrent creates can never exceed it.
 - **AC-013** Invalid list name
   Given a signed-in user / When they submit a list name that breaks R1 / Then
@@ -176,7 +183,7 @@ Every AC below follows these rules.
   confirmation step shows the list name and "N todos will be deleted", and
   Cancel leaves everything unchanged. On Confirm with a current list contents version,
   the list and all its todos are deleted in one transaction (all or nothing),
-  and the user lands on the overview with "List deleted". If the version is
+  and the user lands on the overview with "List deleted: <name>". If the version is
   stale, the confirmation step re-renders with the new count and "This list
   changed. Review and confirm again." This can't be undone.
 
@@ -195,7 +202,9 @@ Every AC below follows these rules.
 - **AC-022** Todo count limit
   Given a list with 500 todos (open and done) / When the user submits a new todo
   / Then nothing is created, and the form shows "A list can hold at most 500
-  todos." The limit is enforced atomically, so concurrent creates can never
+  todos." While the list holds 500 todos, the list page shows that message
+  with the form disabled before anything is typed; the server check still
+  applies. The limit is enforced atomically, so concurrent creates can never
   exceed it.
 - **AC-023** Due date rule
   Given the create or edit todo form / When the due date is not a calendar date
@@ -212,23 +221,27 @@ Every AC below follows these rules.
   Given a user's todo / When they submit the done form, which posts the target
   state (done = true or false) and the todo's version / Then the todo takes that
   state, its overdue flag is re-evaluated by AC-050 in the same transaction, and
-  its position doesn't change. Resubmitting the same target state with the
+  its position doesn't change. After completing a single todo, the flash
+  offers "Undo" (AC-029); uncompleting and Mark all done offer none.
+  Resubmitting the same target state with the
   updated version changes nothing; resubmitting with the old version behaves as
   in R6.
 - **AC-026** Delete todo
   Given a user's todo / When they choose "Delete" with a current version / Then
   it is deleted immediately, with no confirmation, and the flash offers "Undo"
   (AC-029). A stale version behaves as in R6.
-- **AC-029** Undo delete
-  Given the flash right after deleting a todo / When the user chooses "Undo"
-  before any other action / Then the todo comes back with its title, due date,
-  done state and old position, its overdue flag re-evaluated by AC-050, and a
-  new version. Undo has no timer: it is offered only in that flash, and it
+- **AC-029** Undo delete or complete
+  Given the flash right after deleting a todo, or after completing a single
+  todo (AC-025) / When the user chooses "Undo" before any other action / Then
+  a deleted todo comes back with its title, due date, done state and old
+  position, and a completed todo becomes open again in the same position; in
+  both cases its overdue flag is re-evaluated by AC-050 and it gets a new
+  version. Undo has no timer: it is offered only in that flash, and it
   expires as soon as the user makes any other change (in any tab) or loads
   another page, so the flash is never shown again. A late or repeated Undo
   changes nothing and shows "This can no longer be undone." If the list
-  meanwhile holds 500 todos, nothing is restored and the flash shows the AC-022
-  message. Works without JS (a form post, R4).
+  meanwhile holds 500 todos, a deleted todo is not restored and the flash shows
+  the AC-022 message. Works without JS (a form post, R4).
 - **AC-027** Collapsed done todos
   Given a list with N > 0 done todos / When the user opens it / Then the done
   todos are hidden behind a "Show N completed" link. Following the link
@@ -258,7 +271,7 @@ Every AC below follows these rules.
   all done" is not offered.
 - **AC-032** Clear completed
   Given a list with N ≥ 1 done todos / When the user chooses "Clear completed" /
-  Then a confirmation step shows "Delete N completed todos?", and Cancel changes
+  Then a confirmation step shows "Delete N completed todos from '<list>'?", and Cancel changes
   nothing. On Confirm with a current list contents version, every done todo in the list
   is deleted in one transaction (all or nothing). If the version is stale, the
   confirmation step re-renders with the new N and "This list changed. Review and
@@ -311,7 +324,11 @@ Every AC below follows these rules.
 - **AC-060** Timezone setting
   Given a signed-in user on Settings / When they pick a timezone and save with a
   current settings version / Then their timezone is stored, and their todos'
-  overdue flags are recomputed in the same transaction (AC-050).
+  overdue flags are recomputed in the same transaction (AC-050). With JS, a
+  "Use <zone>" button selects the browser's timezone
+  (`Intl.DateTimeFormat().resolvedOptions().timeZone`) when it is one of the
+  options; it only fills the select, and Save still stores it. Without JS
+  there is only the select.
   Options: the canonical zone names the Node runtime reports
   (`Intl.supportedValuesOf('timeZone')`). Default for a new user:
   `APP_DEFAULT_TZ`. Value on a fresh install: `UTC`.
@@ -374,16 +391,16 @@ Every AC below follows these rules.
 |---|---|---|---|---|---|---|---|
 | Register | Keycloak account; the app user on first sign-in | Not in the app (account stays) | none | Keycloak shows the error; no app user | none | nobody | AC-002, AC-003 |
 | Sign in | App session; name and email updated | Sign out | none | Stays signed out; Keycloak shows the error | First sign-in creates the app user | nobody | AC-001, AC-003 |
-| Sign out | Ends this browser's app session, then the Keycloak session | Sign in again | none | App session still cleared; "You may still be signed in to Keycloak." | Other browsers' sessions: only via back-channel | nobody | AC-005 |
+| Sign out | Ends this browser's app session, then the Keycloak session | Sign in again | none | App session still cleared; "You may still be signed in to Keycloak." with "Try signing out again" | Other browsers' sessions: only via back-channel | nobody | AC-005 |
 | Back-channel logout (system) | Ends the app session tied to that Keycloak session | Sign in again | none | Logged as an error; nothing changes | none | nobody | AC-006 |
 | Token refresh (system) | Session tokens | n/a | none | Treated as expired → sign-in | none | nobody | AC-007, AC-008 |
-| Create list | New list at the bottom | Delete the list | none | Nothing saved (R7) | none | nobody; lists are personal | AC-011–013, AC-028 |
+| Create list | New list at the bottom | Delete the list | none | Nothing saved; form re-renders with input kept (R7) | none | nobody; lists are personal | AC-011–013, AC-028 |
 | Rename list | List name | Rename again | none | Nothing saved; stale version → R6 | Todos unchanged | nobody | AC-014 |
 | Delete list | Removes the list and its todos | Confirm first; not reversible | none | All or nothing; stale → re-confirm | All its todos deleted | nobody | AC-015 |
 | Reorder list | List position | Move back | none | Order unchanged; stale → R6 | none | nobody | AC-040, AC-041 |
-| Create todo | New todo at the bottom; overdue flag if past | Delete it | none | Nothing saved (R7) | Overview counts | nobody | AC-021–023, AC-028 |
+| Create todo | New todo at the bottom; overdue flag if past | Delete it | none | Nothing saved; form re-renders with input kept (R7) | Overview counts | nobody | AC-021–023, AC-028 |
 | Edit todo | Title and/or due date; overdue re-evaluated | Edit again | none | Nothing saved; stale → R6 | Overview counts | nobody | AC-024 |
-| Complete / uncomplete | Done state (target state); overdue re-evaluated | Toggle again | Mark all done (complete only) | Unchanged; stale → R6 | Overview counts | nobody | AC-025 |
+| Complete / uncomplete | Done state (target state); overdue re-evaluated | Complete: Undo in the next flash (AC-029); otherwise toggle again | Mark all done (complete only) | Unchanged; stale → R6 | Overview counts | nobody | AC-025 |
 | Delete todo | Removes the todo | Undo in the next flash, until any other action or page load (AC-029); no confirmation | Clear completed (done only) | Nothing deleted; stale → R6 | Overview counts | nobody | AC-026, AC-029 |
 | Reorder todo | Todo position within its group (open, or shown completed) | Move back | none | Order unchanged; stale → R6 | The other group keeps its positions | nobody | AC-040, AC-041 |
 | Show/hide completed | Nothing stored (URL only) | Reload without the parameter | none | n/a | none | nobody | AC-027 |
@@ -497,3 +514,9 @@ Answered after spec-critic round 2 (2026-12-07):
 - 2026-12-08: gate 2 (UI) answers: the header shows initials linking to
   Settings, with the name as the accessible name (AC-004); a list with every
   todo done shows a message in its open area (AC-020).
+- 2026-12-08: UI review round 1 answers (Ali accepted all ten): a failed form
+  save re-renders the form with the input kept (R7); "Try signing out again"
+  when Keycloak is unreachable (AC-005); Undo after completing a single todo
+  (AC-025, AC-029); limits shown with the form disabled before typing
+  (AC-012, AC-022); "Use <zone>" browser-timezone button with JS (AC-060);
+  "List created: <name>" (AC-011); Actions rows updated.
