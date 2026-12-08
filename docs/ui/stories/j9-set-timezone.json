@@ -22,10 +22,10 @@
     {
       "name": "save",
       "do": [
-        { "click": "role=region[name=\"Settings: default\"] >> role=button[name=\"Save\"]" }
+        { "click": "role=region[name=\"Settings: default\"] >> role=button[name=\"Save timezone\"]" }
       ],
       "expect": [
-        { "selector": "role=region[name=\"Settings: default\"] >> role=status", "text": "Settings saved" },
+        { "selector": "role=region[name=\"Settings: default\"] >> role=status", "text": "Timezone saved" },
         { "selector": "role=region[name=\"Settings: default\"] >> role=combobox[name=\"Timezone\"]", "value": "Europe/Amsterdam" }
       ]
     }

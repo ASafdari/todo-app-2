@@ -178,6 +178,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 .btn-danger { color: var(--color-danger); border-color: var(--color-danger); }
 .btn-danger:is(:hover, [data-demo="hover"]) { background: var(--color-danger-surface); }
+/* Danger (DESIGN.md): alarm text and outline on paper, alarm wash on hover, everywhere,
+   including the Confirm of irreversible actions. Lime is only Mark all done's Confirm. */
 
 /* In flight (AC-028): JS disables the submit until the page loads. */
 .btn:disabled,
@@ -202,8 +204,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   border-radius: var(--radius-icon);
 }
 .icon-btn svg { width: var(--size-icon); height: var(--size-icon); }
-.icon-btn-danger { color: var(--color-danger); border-color: var(--color-danger); }
-.icon-btn-danger:is(:hover, [data-demo="hover"]) { background: var(--color-danger-surface); }
+.icon-btn-danger:is(:hover, :focus-visible, [data-demo]) { color: var(--color-danger); border-color: var(--color-danger); background: var(--color-danger-surface); }
 
 summary.icon-btn { list-style: none; }
 summary.icon-btn::-webkit-details-marker { display: none; }
@@ -249,7 +250,7 @@ details[open] > summary.icon-btn:hover {
 
 /* ---------- Fields ---------- */
 .field { display: grid; gap: var(--spacing-1); }
-.field-label { font-weight: var(--font-weight-semibold); }
+.field-label { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); }
 .input {
   width: 100%;
   min-height: var(--size-control);
@@ -259,8 +260,10 @@ details[open] > summary.icon-btn:hover {
   border: var(--border-width-line) solid var(--color-border);
   border-radius: var(--radius-control);
   font: inherit;
+  font-size: var(--text-base);   /* 16 px at every width: no zoom on iOS */
 }
 .input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.input:disabled { color: var(--color-on-disabled); background: var(--color-disabled-surface); border-color: var(--color-on-disabled); cursor: not-allowed; }
 .input[aria-invalid="true"] {
   border-color: var(--color-danger);
   box-shadow: inset 0 0 0 var(--border-width-line) var(--color-danger);
@@ -276,9 +279,8 @@ details[open] > summary.icon-btn:hover {
 .form-error .icon { width: var(--spacing-4); height: var(--spacing-4); }
 
 /* Stale (R6): the user's input, with the current value beside it */
-.field-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2) var(--spacing-3); }
-.field-row .input { flex: 1 1 14rem; width: auto; }
-.field-current { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.field-row { display: grid; gap: var(--spacing-1); }
+.field-current { margin: 0; color: var(--color-text-muted); font-size: var(--text-base); overflow-wrap: anywhere; }
 .field-current b { color: var(--color-text); font-weight: var(--font-weight-semibold); }
 
 .input[type="date"] { width: auto; min-width: 0; }
@@ -302,7 +304,9 @@ details[open] > summary.icon-btn:hover {
   scrollbar-width: thin;
   gap: var(--spacing-2);
   margin: 0 0 var(--spacing-5);
-  padding: calc(var(--spacing-1) * 1.5);
+  padding: calc(var(--spacing-1) * 1.5) var(--spacing-7) calc(var(--spacing-1) * 1.5) calc(var(--spacing-1) * 1.5);
+  /* Right-edge fade says "more this way"; the end padding lets the last chip scroll clear of it. */
+  mask-image: linear-gradient(to right, black calc(100% - var(--spacing-7) * 2), transparent);
 }
 .chip {
   position: relative;             /* keeps the sr-only count inside the scroller */
@@ -363,6 +367,8 @@ details[open] > summary.icon-btn:hover {
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
+/* Names over ~60 characters step down to the Headline role, so the note stays a note. */
+.note-title-long { font-size: var(--text-3xl); line-height: var(--leading-snug); }
 .note-sub { margin: var(--spacing-2) 0 0; font-size: var(--text-lg); color: var(--color-on-note); }
 .note-overdue { color: var(--color-on-note-danger); font-weight: var(--font-weight-semibold); }
 
@@ -401,8 +407,14 @@ details[open] > summary.icon-btn:hover {
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
+  /* At most 3 lines on the overview; the full name is on the list page and in the link's name. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
-.card-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-2); align-items: center; margin-top: auto; }
+.card-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-2); align-items: center; margin-top: auto; color: var(--color-on-note-muted); }
 
 /* ---------- Overdue badge (word, not colour alone) ---------- */
 .badge {
@@ -447,7 +459,7 @@ details[open] > summary.icon-btn:hover {
 .row > form:first-child { grid-area: check; }
 .row-body { grid-area: body; margin: 0 var(--spacing-2); }
 .row-actions { display: contents; }
-.row-actions > form { grid-area: del; }
+.row .row-actions > form { grid-area: del; margin-right: var(--spacing-3); }   /* a clear gap between delete and the rest */
 .row-actions > .pop-anchor { grid-area: move; }
 .row .row-edit { display: contents; }
 .row .row-edit > summary { grid-area: edit; }
@@ -462,7 +474,7 @@ details[open] > summary.icon-btn:hover {
 .row:first-child { border-top: 0; border-radius: calc(var(--radius-control) - var(--border-width-line)) calc(var(--radius-control) - var(--border-width-line)) 0 0; }
 .row:last-child { border-radius: 0 0 calc(var(--radius-control) - var(--border-width-line)) calc(var(--radius-control) - var(--border-width-line)); }
 .row:only-child { border-radius: calc(var(--radius-control) - var(--border-width-line)); }
-.row-highlight { background: var(--color-highlight); }
+.row-highlight { background: var(--color-surface-hover); box-shadow: inset var(--spacing-1) 0 0 var(--note, var(--color-note-lavender)); }
 .row-body { min-width: 0; padding-top: calc(var(--spacing-1) / 2); }
 .row-title { font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
 .row-meta {
@@ -491,18 +503,24 @@ details[open] > summary.icon-btn:hover {
   padding: 0;
   color: transparent;
   background: var(--color-surface);
-  border: var(--border-width-line) solid var(--color-border);
+  border: calc(var(--border-width-line) * 2) solid var(--color-text);   /* 2 px ink: complete reads before delete */
   border-radius: 50%;
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out);
 }
 .check svg { width: var(--spacing-4); height: var(--spacing-4); }
-.check:is(:hover, [data-demo="hover"]) { color: var(--color-on-brand); background: var(--color-brand); border-color: var(--color-on-brand); }
+/* Hover previews the tick in ink; lime stays on the primary button, active chip and brand mark. */
+.check:is(:hover, [data-demo="hover"]) { color: var(--color-text); background: var(--color-surface-hover); }
+/* Done: a lighter muted tick and ring, so open rows' ink rings lead the list. */
+/* DESIGN.md Row: a done row has a filled ink checkbox with a paper tick. */
 .check[data-done] { color: var(--color-surface); background: var(--color-text); border-color: var(--color-text); }
-.check[data-done]:is(:hover, [data-demo="hover"]) { color: var(--color-surface); background: var(--color-text-muted); border-color: var(--color-text-muted); }
+.check[data-done]:is(:hover, [data-demo="hover"]) { color: var(--color-surface-hover); background: var(--color-text-muted); border-color: var(--color-text-muted); }
 
 /* ---------- Groups under the rows ---------- */
-.actions { display: flex; flex-wrap: wrap; gap: var(--spacing-2); margin: 0 0 var(--spacing-5); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); margin: 0 0 var(--spacing-5); }
+.actions form { margin: 0; }
+/* Delete list stands apart from the safe actions: at least 24 px, more on wide screens. */
+.actions-danger { margin-left: auto; padding-left: var(--spacing-5); }
 .more { display: inline-block; margin-top: var(--spacing-4); font-weight: var(--font-weight-semibold); }
 .done-group { margin-top: var(--spacing-6); }
 .done-head { margin: 0 0 var(--spacing-2); font-size: var(--text-base); font-weight: var(--font-weight-semibold); }
@@ -527,15 +545,31 @@ details[open] > summary.icon-btn:hover {
   border: var(--border-width-line) solid var(--color-on-success);
   border-radius: var(--radius-control);
 }
-.flash-text { flex: 1 1 12rem; overflow-wrap: anywhere; }
+/* A long title is clamped to 2 lines; the flash names the item, it doesn't reprint it. */
+.flash-text { flex: 1 1 12rem; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .flash form { margin: 0; }
 /* Notices that aren't a success: peach */
 .flash-notice { color: var(--color-on-warn); background: var(--color-warn-surface); border-color: var(--color-on-warn); }
-.flash .btn { color: var(--color-on-success); background: var(--color-note-mint); border-color: var(--color-on-success); }
-.flash .btn:is(:hover, [data-demo="hover"]) { background: var(--color-surface-hover); color: var(--color-text); border-color: var(--color-border); }
+/* The action (Undo, Try again) is the plain secondary button: paper and ink, never a pastel or lime fill. */
+.flash .btn { color: var(--color-text); background: var(--color-surface); border-color: var(--color-border); }
+.flash .btn:is(:hover, [data-demo="hover"]) { background: var(--color-surface-hover); }
 
-/* On pastel the ring stays black, in both modes. */
+/* On pastel the ring stays black, in light mode. */
 .flash :is(:focus-visible, [data-demo="focus"]) { outline-color: var(--color-on-success); }
+
+/* Dark mode: the flash goes dark like the stale panel; its pastel becomes the
+   outline and a side bar, so it doesn't glare as a light slab. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .flash { color: var(--color-text); background: var(--color-surface-raised); border-color: var(--color-note-mint); box-shadow: inset var(--spacing-1) 0 0 var(--color-note-mint); }
+  :root:not([data-theme="light"]) .flash-notice { border-color: var(--color-note-peach); box-shadow: inset var(--spacing-1) 0 0 var(--color-note-peach); }
+  :root:not([data-theme="light"]) .flash .btn { color: var(--color-text); background: var(--color-surface); border-color: var(--color-border); }
+  :root:not([data-theme="light"]) .flash :is(:focus-visible, [data-demo="focus"]) { outline-color: var(--color-focus); }
+}
+:root[data-theme="dark"] .flash { color: var(--color-text); background: var(--color-surface-raised); border-color: var(--color-note-mint); box-shadow: inset var(--spacing-1) 0 0 var(--color-note-mint); }
+:root[data-theme="dark"] .flash-notice { border-color: var(--color-note-peach); box-shadow: inset var(--spacing-1) 0 0 var(--color-note-peach); }
+:root[data-theme="dark"] .flash .btn { color: var(--color-text); background: var(--color-surface); border-color: var(--color-border); }
+:root[data-theme="dark"] .flash .btn:is(:hover, [data-demo="hover"]) { background: var(--color-surface-hover); }
+:root[data-theme="dark"] .flash :is(:focus-visible, [data-demo="focus"]) { outline-color: var(--color-focus); }
 
 /* ---------- Stale panel (R6) ---------- */
 .stale {
@@ -596,9 +630,16 @@ details[open] > summary.icon-btn:hover {
 @container (max-width: 37.5rem) {
   .top { padding: var(--spacing-4) var(--spacing-4) var(--spacing-2); gap: var(--spacing-2); }
   .brand { font-size: calc(var(--text-3xl) - var(--spacing-1) / 2); gap: var(--spacing-2); }
+  /* Phone: Sign out goes quiet (text style) so the initials lead; the target stays 44 px tall. */
+  .top .btn { padding-inline: var(--spacing-2); border-color: transparent; background: none; font-weight: var(--font-weight-regular); text-decoration: underline; text-underline-offset: 0.2em; }
+  .top .btn:is(:hover, [data-demo="hover"]) { background: none; text-decoration-thickness: var(--border-width-focus); }
   .page { padding: var(--spacing-4) var(--spacing-4) var(--spacing-7); }
   .note { padding: var(--spacing-4) var(--spacing-5); }
   .note-title { font-size: var(--text-5xl); }
+  .note-title-long { font-size: var(--text-3xl); }
+  /* Phone overview: two notes across. */
+  .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4) var(--spacing-3); }
+  .card { padding: var(--spacing-3); }
   .row {
     grid-template-areas:
       "check body body body body"

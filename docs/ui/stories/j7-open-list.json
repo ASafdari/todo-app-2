@@ -19,7 +19,11 @@
         {
           "click": "role=region[name=\"Default\"] >> role=list[name=\"Your lists\"] >> role=link[name=/^Home /]"
         }
-      ],
+      ]
+    },
+    {
+      "name": "list-shown",
+      "do": [],
       "expect": [
         {
           "selector": "role=region[name=\"Default\"] >> role=heading[name=\"Home\"]",

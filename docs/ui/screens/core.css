@@ -1,22 +1,21 @@
 /* Core screens (overview, list, edit): only what app.css doesn't give.
-   Two parts: the review layout that shows every state of a screen side by
-   side, and the few screen layouts the components leave open (the rename
-   disclosure on the list's note, the tools under an overview card). */
+   Three parts: the review layout (the live default screen at full width, then
+   one frame per state, one per row), the page rhythm the components leave to
+   the screen, and the few layouts the components leave open (the overview's
+   card tools and rename panel, the lifted edit card, the everything-done
+   moment). */
 
-/* ---------- Review layout: one frame per state ---------- */
+/* ---------- Review layout ---------- */
+/* The default screen fills the viewport, exactly as the app would. */
+.live { min-height: 100vh; }
+
+/* Under it, every other state, one per row, each at the full width. */
 .screen {
-  max-width: calc(var(--size-content) * 2 + var(--spacing-7) * 2);
-  margin: 0 auto;
-  padding: var(--spacing-6) var(--spacing-5) var(--spacing-7);
+  padding: var(--spacing-7) var(--spacing-5);
+  border-top: calc(var(--border-width-line) * 2) solid var(--color-border);
 }
-.screen-title { margin: 0 0 var(--spacing-6); font-size: var(--text-5xl); }
-
-.states {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--size-content) - var(--spacing-7) * 2)), 1fr));
-  gap: var(--spacing-7) var(--spacing-6);
-  align-items: start;
-}
+.screen-title { margin: 0 0 var(--spacing-6); font-size: var(--text-5xl); line-height: var(--leading-tight); }
+.states { display: grid; gap: var(--spacing-7); }
 .state { min-width: 0; }
 .state-head { margin: 0 0 var(--spacing-3); }
 .state-name {
@@ -35,58 +34,140 @@
 }
 .frame .page { padding-bottom: var(--spacing-6); }
 
-/* ---------- Spacing of page parts the components leave to the screen ---------- */
+/* ---------- Page rhythm: spacing-2 inside a group, spacing-6 between ----------
+   List order (DESIGN.md Layout): chips, flash, note, list actions,
+   [rows + add form], completed. */
 .flash-top,
-.stale-top { margin: 0 0 var(--spacing-5); }
-.add-flash { margin-top: var(--spacing-4); }
-.add .field-error { margin-top: var(--spacing-1); }
-.lists-head { margin: 0; }
-.lists-new { margin: var(--spacing-3) 0 var(--spacing-6); }
-.lists-new + .stale { margin-bottom: var(--spacing-5); }
+.stale-top { margin: 0 0 var(--spacing-6); }
+.note-wrap .note { margin-bottom: var(--spacing-6); }
+.page > .actions { margin: 0 0 var(--spacing-6); }
+.page > .empty,
+.page > .all-done { margin-bottom: var(--spacing-6); }
+.add-flash { margin-top: var(--spacing-2); }
+.add-card { margin-top: var(--spacing-2); }
+.add-card + .more { margin-top: var(--spacing-6); }
 
-/* ---------- Rename on the list's note ----------
-   The pencil sits on the note's corner but outside the note, so it stays
-   straight; the form opens under the note, also straight. */
+/* Flash: app.css follows DESIGN.md (mint in light, raised with a side bar in dark). */
+.page .flash :is(:focus-visible, [data-demo="focus"]) { outline-color: var(--color-focus); }
+.add .field-error,
+.add .form-error { margin-top: var(--spacing-2); }
+
+/* Overview: the headline, a clearly wider step to the grid than between its
+   notes, then the New list field under the last note (J8). */
+.lists-head { margin: 0 0 var(--spacing-6); font-size: var(--text-6xl); line-height: var(--leading-tight); }
+.lists-head + .stale { margin: 0 0 var(--spacing-6); }
+.lists-new { margin: var(--spacing-6) 0 0; }
+.empty + .lists-new { margin-top: var(--spacing-3); }
+
+/* ---------- The list's note: about 60 % of the card's old height ----------
+   Name and counts share a line while they fit; the pencil sits on the note's
+   corner but outside the tilted paper, so it stays straight. */
 .note-wrap { position: relative; }
-.note-wrap .note { padding-right: calc(var(--spacing-6) + var(--size-icon-button)); }
+.note-wrap .note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--spacing-4);
+  padding: var(--spacing-4) calc(var(--spacing-6) + var(--size-icon-button)) var(--spacing-4) var(--spacing-5);
+}
+.note-wrap .note-title { min-width: 0; }
+.note-wrap .note-sub { margin: 0; }
 .note-edit > summary {
   position: absolute;
-  top: var(--spacing-5);
-  right: var(--spacing-5);
+  top: var(--spacing-4);
+  right: var(--spacing-4);
 }
-.note-edit .edit-form { margin: 0 var(--spacing-2) var(--spacing-6); }
-
-/* ---------- Everything done (AC-020): the empty state, quieter ----------
-   Same dashed outline, but straight, smaller and in muted ink, with no title. */
-.all-done {
-  margin: var(--spacing-2) 0 0;
+.note-edit .edit-form { margin: var(--spacing-2) 0 var(--spacing-6); }
+/* Rename: the name field joins the note's group, right under it, on the same
+   raised paper and 2 px ink outline as the open edit row. */
+.note-wrap:has(> .note-edit[open]) > .note { margin-bottom: var(--spacing-2); }
+.note-edit .edit-form {
+  max-width: none;
   padding: var(--spacing-4) var(--spacing-5);
-  border: var(--border-width-line) dashed var(--color-border);
+  background: var(--color-surface-raised);
+  border: calc(var(--border-width-line) * 2) solid var(--color-border);
   border-radius: var(--radius-note);
-  color: var(--color-text-muted);
 }
 
-/* ---------- Overview card with rename and move under it ---------- */
-.list-item {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  grid-template-areas:
-    "card card card"
-    ".    edit move"
-    "panel panel panel";
-  column-gap: var(--spacing-1);
-  align-content: start;
+/* ---------- Add form: an outlined card that doesn't tilt ---------- */
+.add-card {
+  padding: var(--spacing-4);
+  background: var(--color-surface-raised);
+  border: var(--border-width-line) solid var(--color-border);
+  border-radius: var(--radius-note);
 }
-.list-item > .card { grid-area: card; }
+
+/* ---------- Done check: lighter than an open one's ink ring ---------- */
+
+/* ---------- Everything done (AC-020): a Headline line, then its action as a
+   secondary button; no box. ---------- */
+.all-done { display: grid; justify-items: start; gap: var(--spacing-3); }
+.all-done-line { margin: 0; }
+
+/* ---------- Edit: the open row is lifted into a card ----------
+   Raised paper, a 2 px ink outline, note radius; no shadow, no tilt
+   (DESIGN.md: only paper notes lift). */
+.rows > .row:has(.row-edit[open]) {
+  position: relative;
+  z-index: 1;
+  margin: var(--spacing-2) calc(var(--spacing-2) * -1);
+  padding: var(--spacing-4) var(--spacing-5);
+  background: var(--color-surface-raised);
+  border: calc(var(--border-width-line) * 2) solid var(--color-border);
+  border-radius: var(--radius-note);
+}
+.rows > .row:has(.row-edit[open]) + .row { border-top: 0; }
+.edit-form { max-width: calc(var(--size-content) - var(--spacing-7) * 3); }
+.edit-form .confirm-bar { justify-content: flex-start; margin-top: var(--spacing-2); }
+.edit-form .edit-date { max-width: none; }
+.date-line { display: flex; flex-wrap: wrap; gap: var(--spacing-2); align-items: center; }
+
+/* ---------- Overview: a wider desk, four notes across ---------- */
+.overview :is(.top, .page) { max-width: calc(var(--size-content) + var(--spacing-7) * 4); }
+
+/* Rename and Move sit inside the card's bottom-right corner. The card is a
+   link, so the tools are siblings placed over it, and stay straight. */
+.list-item { position: relative; }
+.list-item .card { height: 100%; padding-bottom: calc(var(--spacing-3) * 2 + var(--size-icon-button)); }
+.list-item .card-meta { margin-top: 0; font-size: var(--text-base); }
 .list-item .row-edit { display: contents; }
-.list-item .row-edit > summary { grid-area: edit; margin-top: var(--spacing-3); }
-.list-item .row-edit::details-content { grid-area: panel; }
-.list-item .row-edit:not([open])::details-content { display: none; }
-.list-item > .pop-anchor { grid-area: move; margin-top: var(--spacing-3); }
-.list-item .edit-form { margin: var(--spacing-3) 0 0; }
+.list-item .row-edit > summary,
+.list-item > .pop-anchor {
+  position: absolute;
+  bottom: var(--spacing-3);
+}
+.list-item > .pop-anchor { right: var(--spacing-3); }
+.list-item .row-edit > summary { right: calc(var(--spacing-3) + var(--size-icon-button) + var(--spacing-1)); }
+
+/* Rename open: the card turns into its form, two columns wide. */
+.notes > .list-item:has(> .row-edit[open]) { grid-column: span 2; }
+.list-item:has(> .row-edit[open]) > .card { display: none; }
+.list-item .edit-form {
+  margin: 0;
+  max-width: none;
+  padding: var(--spacing-4) var(--spacing-4) var(--spacing-3);
+  color: var(--color-on-note);
+  background: var(--note, var(--color-note-lavender));
+  border: var(--border-width-line) solid var(--color-on-note);
+  border-radius: var(--radius-note);
+}
+.list-item .edit-form .confirm-bar { padding-right: calc(var(--size-icon-button) * 2 + var(--spacing-1) + var(--spacing-3)); }
+.list-item .edit-form .field-current { color: var(--color-on-note); }
+.list-item .edit-form .field-current b { color: var(--color-on-note); }
+.list-item .edit-form .btn-plain { color: var(--color-on-note); }
+.list-item .edit-form .field-error { color: var(--color-on-note-danger); }
 
 @container (max-width: 37.5rem) {
-  .screen { padding: var(--spacing-5) var(--spacing-4) var(--spacing-7); }
+  .screen { padding: var(--spacing-6) var(--spacing-4); }
   .screen-title { font-size: var(--text-4xl); }
-  .note-edit > summary { top: var(--spacing-4); right: var(--spacing-4); }
+  .lists-head { font-size: var(--text-5xl); }
+  .note-edit .edit-form { padding: var(--spacing-3) var(--spacing-4); }
+  .rows > .row:has(.row-edit[open]) { padding: var(--spacing-3) var(--spacing-4); }
+
+  /* Two notes across, ~165 px each, a 12 px gutter. */
+  .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4) var(--spacing-3); }
+  .list-item .card { padding-bottom: calc(var(--spacing-3) * 2 + var(--size-control)); }
+  .list-item :is(.row-edit > summary, .pop-anchor > summary) { width: var(--size-control); height: var(--size-control); }
+  .list-item .row-edit > summary { right: calc(var(--spacing-3) + var(--size-control) + var(--spacing-1)); }
+  .list-item .edit-form .confirm-bar { padding-right: calc(var(--size-control) * 2 + var(--spacing-1) + var(--spacing-3)); }
 }

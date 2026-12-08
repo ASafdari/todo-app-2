@@ -1,6 +1,10 @@
 /* Account and system screens: confirm, settings, signed out, error.
    Only what app.css doesn't give. Every value comes from tokens.css. */
 
+/* The desk fills the viewport in both modes (no seam under a short page). */
+html { background: var(--color-surface); }
+body { min-height: 100dvh; }
+
 /* ---------- Mockup chrome: one labelled section per state ---------- */
 .state + .state { border-top: var(--border-width-line) dashed var(--color-border); }
 .state-label {
@@ -12,39 +16,66 @@
 }
 .state-label b { color: var(--color-text); font-weight: var(--font-weight-semibold); }
 
-/* ---------- The page's one focal headline (dribble-4, first phone) ---------- */
-.big-head {
-  margin: 0 0 var(--spacing-5);
+.flash[hidden] { display: none; }
+.page > .flash,
+.page > .stale { margin-bottom: var(--spacing-5); }
+
+/* A button whose label may be a 200-character list name: it wraps. */
+.btn-wrap {
+  max-width: 100%;
+  padding-block: var(--spacing-3);
+  line-height: var(--leading-snug);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Confirm ---------- */
+.confirm > :is(p, ul) { max-width: 65ch; }
+.confirm-what { margin: 0; padding-left: var(--spacing-5); }
+.confirm-what li + li { margin-top: var(--spacing-1); }
+/* Stale re-confirm: the count that changed is set in 600 (no underline, which
+   would read as a link). */
+.new-count { font-weight: var(--font-weight-semibold); text-decoration: none; }
+.confirm-final { margin: 0; font-weight: var(--font-weight-semibold); }
+.confirm .confirm-bar :is(.btn-primary, .btn-danger) {
+  min-height: var(--spacing-7);
+  min-width: calc(var(--spacing-6) * 5);
+  white-space: nowrap;
+}
+/* DESIGN.md Buttons > Danger: alarm text and outline on paper, alarm-wash on
+   hover. Overrides app.css's solid fill; in flight it stays Disabled. */
+.confirm-bar .btn-danger:not(:disabled) { color: var(--color-danger); background: var(--color-surface); border-color: var(--color-danger); }
+.confirm-bar .btn-danger:not(:disabled):is(:hover, [data-demo="hover"]) { background: var(--color-danger-surface); }
+
+/* ---------- Settings ---------- */
+.settings-head {
+  margin: var(--spacing-7) 0;
   font-family: var(--font-display);
   font-size: var(--text-6xl);
   font-weight: var(--font-weight-display);
   font-variation-settings: "wdth" var(--font-wdth-display);
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
 }
-.lede { margin: 0 0 var(--spacing-5); font-size: var(--text-lg); max-width: 40ch; }
-.flash[hidden] { display: none; }
-.page > .flash,
-.page > .stale { margin-bottom: var(--spacing-5); }
-
-/* ---------- Confirm ---------- */
-.confirm-what { margin: 0; padding-left: var(--spacing-5); }
-.confirm-what li + li { margin-top: var(--spacing-1); }
-.confirm-final { margin: 0; font-weight: var(--font-weight-semibold); }
-
-/* ---------- Settings ---------- */
-.settings-form { display: grid; gap: var(--spacing-5); max-width: calc(var(--size-content) * 0.65); }
-.field-hint { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
-.settings-form .confirm-bar { justify-content: flex-start; }
-.field-row .select { flex: 1 1 14rem; }
-.danger-zone {
+.page > .flash + .settings-head,
+.page > .stale + .settings-head { margin-top: var(--spacing-6); }
+.panel {
   display: grid;
+  gap: var(--spacing-5);
+  padding: var(--spacing-5);
+  background: var(--color-surface);
+  border: var(--border-width-line) solid var(--color-border);
+  border-radius: var(--radius-note);
+}
+.panel .confirm-bar { justify-content: flex-start; }
+.field-hint { margin: 0; color: var(--color-text-muted); font-size: var(--text-base); }
+.panel .field-error { font-size: var(--text-base); }
+.panel p { max-width: 65ch; }
+.danger-zone {
   gap: var(--spacing-3);
   justify-items: start;
-  margin-top: var(--spacing-7);
-  padding-top: var(--spacing-5);
-  border-top: var(--border-width-line) solid var(--color-danger);
+  margin-top: var(--spacing-6);
+  padding: var(--spacing-4) var(--spacing-5);
 }
 .danger-zone :is(h2, h3) {
   margin: 0;
@@ -54,40 +85,106 @@
 }
 .danger-zone p { margin: 0; max-width: 46ch; }
 
-/* ---------- Signed out: blank notes left on the desk ---------- */
+.use-zone { justify-self: start; margin-top: var(--spacing-2); }
+
+/* ---------- Signed out and error: one 46rem column, notes in flow ---------- */
+.state-full { overflow-x: clip; }
+.out {
+  display: grid;
+  max-width: var(--size-content);
+  margin: 0 auto;
+  padding: var(--spacing-7) var(--spacing-5) var(--spacing-7);
+}
+.out-text { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--spacing-5); min-width: 0; }
+.out-text > * { max-width: 100%; }
+.out .flash { max-width: 36ch; }
+/* The notice's action is a secondary button (paper, ink outline), not mint:
+   mint means success here. */
+.out .flash .btn { color: var(--color-text); background: var(--color-surface); border-color: var(--color-border); }
+.out .flash .btn:is(:hover, [data-demo="hover"]) { background: var(--color-surface-hover); }
+/* DESIGN.md Display: 3.5rem desktop, 2.75rem phone, line-height 1. */
+.out-head {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-6xl);
+  font-weight: var(--font-weight-display);
+  font-variation-settings: "wdth" var(--font-wdth-display);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.out-head-long { font-size: var(--text-3xl); line-height: var(--leading-snug); text-wrap: pretty; }
+.lede { margin: 0; font-size: var(--text-lg); max-width: 40ch; }
+
+/* A 200-character list name in a button: one line, ellipsis; the full name
+   stays in the DOM, so the accessible name is whole. */
+.btn-clamp { max-width: 100%; gap: 0; justify-content: flex-start; white-space: nowrap; }
+.btn-clamp > span { flex: none; }
+.btn-clamp > .btn-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Notes left on the desk, in flow under the action and tall enough to hold
+   both cards whole. */
 .desk {
   position: relative;
-  height: calc(var(--spacing-7) * 4);
+  width: 22rem;
+  max-width: 100%;
+  height: calc(15rem + var(--spacing-6));
   margin-top: var(--spacing-6);
-  overflow: clip;
 }
 .desk-note {
   position: absolute;
-  width: calc(var(--spacing-7) * 4.5);
-  height: calc(var(--spacing-7) * 4);
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-4);
+  width: 13rem;
+  height: 15rem;
   padding: var(--spacing-5);
+  color: var(--color-on-note);
   background: var(--note, var(--color-note-lavender));
   border: var(--border-width-line) solid var(--color-on-note);
   border-radius: var(--radius-note);
   box-shadow: var(--shadow-note);
 }
-.desk-note::before,
-.desk-note::after {
-  content: "";
-  display: block;
-  height: var(--spacing-3);
-  border-radius: var(--radius-pill);
+.desk-note:first-child { left: var(--spacing-2); top: var(--spacing-2); transform: rotate(calc(var(--tilt-note) * 4deg)); }
+.desk-note:nth-child(2) { left: 8rem; top: var(--spacing-5); transform: rotate(calc(var(--tilt-note-alt) * 5deg)); }
+/* The todo motif: a round check and a title line */
+.desk-row { display: flex; align-items: center; gap: var(--spacing-3); }
+.desk-check {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--size-check);
+  height: var(--size-check);
   border: var(--border-width-line) solid var(--color-on-note);
+  border-radius: 50%;
 }
-.desk-note::before { width: 70%; }
-.desk-note::after { width: 45%; margin-top: var(--spacing-3); }
-.desk-note:first-child { left: var(--spacing-2); top: var(--spacing-6); transform: rotate(calc(var(--tilt-note) * 4deg)); }
-.desk-note:last-child { left: calc(var(--spacing-7) * 3.5); top: var(--spacing-7); transform: rotate(calc(var(--tilt-note-alt) * 5deg)); }
+.desk-check svg { width: var(--spacing-4); height: var(--spacing-4); }
+.desk-done .desk-check { color: var(--note, var(--color-note-lavender)); background: var(--color-on-note); }
+.desk-line {
+  flex: 1;
+  height: var(--spacing-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-on-note);
+}
+.desk-done .desk-line { opacity: 0.4; }
+.desk-row:nth-child(2) .desk-line { flex: 0 1 70%; }
 
+/* ---------- Phone ---------- */
 @container (max-width: 37.5rem) {
   .state-label { padding: var(--spacing-3) var(--spacing-4) 0; }
-  .big-head { font-size: var(--text-5xl); }
-  .settings-form { max-width: none; }
-  .confirm-bar .btn { flex: 1 1 auto; }
-  .desk-note:last-child { left: calc(var(--spacing-7) * 2.5); }
+  .settings-head { font-size: var(--text-5xl); margin: var(--spacing-6) 0; }
+  .panel { padding: var(--spacing-4); }
+  /* The longest zone (America/Argentina/ComodRivadavia, ~273 px) must fit the
+     select at 360: the form drops its card frame on phones and the chevron
+     sits tighter. The danger zone keeps its outline. */
+  .settings-form { padding-inline: 0; border-color: transparent; background: none; }
+  .settings-form .select .input { padding-right: calc(var(--spacing-2) * 2 + var(--size-icon)); }
+  .settings-form .select .icon { right: var(--spacing-2); }
+  .out { padding: var(--spacing-6) var(--spacing-4) var(--spacing-6); }
+  .out-head { font-size: var(--text-5xl); }
+  .out-head-long { font-size: var(--text-2xl); }
+  /* Cancel sits on the card's text edge, the primary on the right. */
+  .confirm .confirm-bar { justify-content: space-between; }
+  .confirm .confirm-bar .btn-plain { padding-inline: 0; }
 }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<script>(function(){function t(){var h=location.hash,r=document.documentElement,m=h.match(/theme=(dark|light)/),s=h.match(/text=([0-9]+)/);if(m)r.dataset.theme=m[1];r.style.fontSize=s?s[1]+'%':'';}t();addEventListener('hashchange',t);})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Overview: Todo</title>
@@ -10,189 +10,158 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="core.css">
 </head>
-<body>
+<body class="overview">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5v.01"/></g></symbol>
 </svg>
-
-<main class="screen">
-  <h1 class="screen-title display">Overview</h1>
+<h1 class="sr-only">Overview</h1>
+<section class="live" id="s-default" aria-labelledby="s-default-h">
+  <h2 class="sr-only" id="s-default-h">Default</h2>
+  <header class="top" data-header></header>
+  <main class="page"><nav class="chips" aria-label="Lists" data-chips="base"></nav><h3 class="display lists-head" id="lists-default">Your lists</h3><ul class="notes" aria-labelledby="lists-default" data-cards="base"></ul><div data-new-list></div></main>
+</section>
+<div class="screen" role="region" aria-labelledby="states-h">
+  <p class="screen-title display" id="states-h">Overview: every state</p>
   <div class="states">
-
-    <!-- Default -->
-    <section class="state" id="s-default" aria-labelledby="s-default-h">
-      <div class="state-head"><h2 class="state-name" id="s-default-h">Default</h2>
-        <p class="state-ids">Five lists in manual order; Home has 1 overdue, Trip to Lisbon 2, Garden has nothing open. AC-004, AC-010</p></div>
-      <div class="frame">
-        <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="base"></nav>
-          <h3 class="headline lists-head" id="lists-default">Your lists</h3>
-          <div data-new-list></div>
-          <ul class="notes" aria-labelledby="lists-default" data-cards="base"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Empty -->
     <section class="state" id="s-empty" aria-labelledby="s-empty-h">
       <div class="state-head"><h2 class="state-name" id="s-empty-h">Empty: first sign-in</h2>
         <p class="state-ids">No lists yet; the new-list field has focus. AC-002, AC-010</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="none"></nav>
-          <h3 class="headline lists-head">Your lists</h3>
-          <div class="empty"><h4 class="empty-title">No lists yet</h4><p class="empty-text">Name your first list in the field below, then press Enter.</p></div>
-          <div data-new-list data-autofocus></div>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="none"></nav><h3 class="display lists-head">Your lists</h3><div class="empty"><h4 class="empty-title">No lists yet</h4><p class="empty-text">Name your first list in the field below, then press Enter.</p></div><div data-new-list data-autofocus></div></div>
       </div>
     </section>
 
-    <!-- Overdue counts -->
     <section class="state" id="s-overdue" aria-labelledby="s-overdue-h">
       <div class="state-head"><h2 class="state-name" id="s-overdue-h">Overdue counts</h2>
         <p class="state-ids">A count shows only above 0, always with the word. Trip to Lisbon: every open todo is overdue. AC-010, AC-050</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="overdue"></nav>
-          <h3 class="headline lists-head" id="lists-overdue">Your lists</h3>
-          <div data-new-list></div>
-          <ul class="notes" aria-labelledby="lists-overdue" data-cards="overdue"></ul>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="overdue"></nav><h3 class="display lists-head" id="lists-overdue">Your lists</h3><ul class="notes" aria-labelledby="lists-overdue" data-cards="overdue"></ul><div data-new-list></div></div>
       </div>
     </section>
 
-    <!-- R1: length -->
+    <section class="state" id="s-many" aria-labelledby="s-many-h">
+      <div class="state-head"><h2 class="state-name" id="s-many-h">A big list: 120 open</h2>
+        <p class="state-ids">Work holds 120 open todos; the count keeps its line on a narrow card. AC-010</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="many"></nav><h3 class="display lists-head" id="lists-many">Your lists</h3><ul class="notes" aria-labelledby="lists-many" data-cards="many"></ul><div data-new-list></div></div>
+      </div>
+    </section>
+
+    <section class="state" id="s-rename" aria-labelledby="s-rename-h">
+      <div class="state-head"><h2 class="state-name" id="s-rename-h">Rename a list</h2>
+        <p class="state-ids">The pencil in Home&#x27;s corner turns the card into its name field, prefilled; Save or Cancel. AC-014, J8</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="base"></nav><h3 class="display lists-head" id="lists-rename">Your lists</h3><ul class="notes" aria-labelledby="lists-rename" data-cards="base" data-rename='{&quot;name&quot;: &quot;Home&quot;}'></ul><div data-new-list></div></div>
+      </div>
+    </section>
+
+    <section class="state" id="s-rename-error" aria-labelledby="s-rename-error-h">
+      <div class="state-head"><h2 class="state-name" id="s-rename-error-h">Rename: name error</h2>
+        <p class="state-ids">Name emptied and saved; the field stays open with the error, input kept. AC-013, R1, R2</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="base"></nav><h3 class="display lists-head" id="lists-rename-error">Your lists</h3><ul class="notes" aria-labelledby="lists-rename-error" data-cards="base" data-rename='{&quot;name&quot;: &quot;Home&quot;, &quot;value&quot;: &quot;&quot;, &quot;error&quot;: &quot;Enter 1\u2013200 characters.&quot;}'></ul><div data-new-list></div></div>
+      </div>
+    </section>
+
+    <section class="state" id="s-rename-stale" aria-labelledby="s-rename-stale-h">
+      <div class="state-head"><h2 class="state-name" id="s-rename-stale-h">Rename: changed elsewhere</h2>
+        <p class="state-ids">Home was renamed to House in another tab; your input is kept and the current value shown under it. R6</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="house"></nav><h3 class="display lists-head" id="lists-rename-stale">Your lists</h3><ul class="notes" aria-labelledby="lists-rename-stale" data-cards="house" data-rename='{&quot;name&quot;: &quot;House&quot;, &quot;value&quot;: &quot;Home and garden&quot;, &quot;current&quot;: &quot;House&quot;}'></ul><div data-new-list></div></div>
+      </div>
+    </section>
+
+    <section class="state" id="s-busy" aria-labelledby="s-busy-h">
+      <div class="state-head"><h2 class="state-name" id="s-busy-h">Add list: in flight</h2>
+        <p class="state-ids">After Enter, Add list is disabled until the page loads, so a double press adds one list. AC-028</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="base"></nav><h3 class="display lists-head" id="lists-busy">Your lists</h3><ul class="notes" aria-labelledby="lists-busy" data-cards="base"></ul><div data-new-list data-value="Birthday party" data-busy></div></div>
+      </div>
+    </section>
+
     <section class="state" id="s-err-len" aria-labelledby="s-err-len-h">
       <div class="state-head"><h2 class="state-name" id="s-err-len-h">Name error: length</h2>
         <p class="state-ids">Submitted empty (or over 200 characters); input kept, nothing saved. AC-013, R1, R2</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="base"></nav>
-          <h3 class="headline lists-head" id="lists-err-len">Your lists</h3>
-          <div data-new-list data-value="" data-error="Enter 1–200 characters."></div>
-          <ul class="notes" aria-labelledby="lists-err-len" data-cards="base"></ul>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="base"></nav><h3 class="display lists-head" id="lists-err-len">Your lists</h3><ul class="notes" aria-labelledby="lists-err-len" data-cards="base"></ul><div data-new-list data-value="" data-error="Enter 1–200 characters."></div></div>
       </div>
     </section>
 
-    <!-- R1: control characters -->
     <section class="state" id="s-err-cc" aria-labelledby="s-err-cc-h">
       <div class="state-head"><h2 class="state-name" id="s-err-cc-h">Name error: control characters</h2>
         <p class="state-ids">A pasted name holding a tab; input kept. AC-013, R1, R2</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="base"></nav>
-          <h3 class="headline lists-head" id="lists-err-cc">Your lists</h3>
-          <div data-new-list data-value="Weekend&#9;plans" data-error="Remove line breaks and control characters."></div>
-          <ul class="notes" aria-labelledby="lists-err-cc" data-cards="base"></ul>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="base"></nav><h3 class="display lists-head" id="lists-err-cc">Your lists</h3><ul class="notes" aria-labelledby="lists-err-cc" data-cards="base"></ul><div data-new-list data-value="Weekend&#9;plans" data-error="Remove line breaks and control characters."></div></div>
       </div>
     </section>
 
-    <!-- Stale list move -->
     <section class="state" id="s-stale" aria-labelledby="s-stale-h">
       <div class="state-head"><h2 class="state-name" id="s-stale-h">Stale list move</h2>
         <p class="state-ids">Garden was moved up after lists changed in another tab; nothing moved, the current order is shown. R6, AC-040</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="stale"></nav>
-          <h3 class="headline lists-head" id="lists-stale">Your lists</h3>
-          <div data-new-list></div>
-          <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div>
-          <ul class="notes" aria-labelledby="lists-stale" data-cards="stale" data-open-move="Garden"></ul>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="stale"></nav><h3 class="display lists-head" id="lists-stale">Your lists</h3><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div><ul class="notes" aria-labelledby="lists-stale" data-cards="stale" data-open-move="Garden"></ul><div data-new-list></div></div>
       </div>
     </section>
 
-    <!-- Flash: created -->
     <section class="state" id="s-created" aria-labelledby="s-created-h">
       <div class="state-head"><h2 class="state-name" id="s-created-h">Flash: list created</h2>
-        <p class="state-ids">The new list is at the bottom of the order. AC-011, R5</p></div>
+        <p class="state-ids">Groceries was just created: it lands at the bottom, right above the field; the user stays on the overview. AC-011, R5</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="created"></nav>
-          <div class="flash flash-top" role="status"><span class="flash-text">List created</span></div>
-          <h3 class="headline lists-head" id="lists-created">Your lists</h3>
-          <div data-new-list></div>
-          <ul class="notes" aria-labelledby="lists-created" data-cards="created"></ul>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="created"></nav><div class="flash flash-top" role="status"><span class="flash-text">List created: Groceries</span></div><h3 class="display lists-head" id="lists-created">Your lists</h3><ul class="notes" aria-labelledby="lists-created" data-cards="created"></ul><div data-new-list></div></div>
       </div>
     </section>
 
-    <!-- Flash: deleted -->
     <section class="state" id="s-deleted" aria-labelledby="s-deleted-h">
       <div class="state-head"><h2 class="state-name" id="s-deleted-h">Flash: list deleted</h2>
-        <p class="state-ids">After confirming Delete list on Work. AC-015, R5</p></div>
+        <p class="state-ids">After confirming Delete list on Groceries. AC-015, R5</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="deleted"></nav>
-          <div class="flash flash-top" role="status"><span class="flash-text">List deleted</span></div>
-          <h3 class="headline lists-head" id="lists-deleted">Your lists</h3>
-          <div data-new-list></div>
-          <ul class="notes" aria-labelledby="lists-deleted" data-cards="deleted"></ul>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="deleted"></nav><div class="flash flash-top" role="status"><span class="flash-text">List deleted: Groceries</span></div><h3 class="display lists-head" id="lists-deleted">Your lists</h3><ul class="notes" aria-labelledby="lists-deleted" data-cards="deleted"></ul><div data-new-list></div></div>
       </div>
     </section>
 
-    <!-- Gone -->
     <section class="state" id="s-gone" aria-labelledby="s-gone-h">
       <div class="state-head"><h2 class="state-name" id="s-gone-h">Item no longer exists</h2>
         <p class="state-ids">The list was deleted in another tab before this rename was saved. R6</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="deleted"></nav>
-          <div class="flash flash-notice flash-top" role="status"><span class="flash-text">That item no longer exists.</span></div>
-          <h3 class="headline lists-head" id="lists-gone">Your lists</h3>
-          <div data-new-list></div>
-          <ul class="notes" aria-labelledby="lists-gone" data-cards="deleted"></ul>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="deleted"></nav><div class="flash flash-top flash-notice" role="status"><span class="flash-text">That item no longer exists.</span></div><h3 class="display lists-head" id="lists-gone">Your lists</h3><ul class="notes" aria-labelledby="lists-gone" data-cards="deleted"></ul><div data-new-list></div></div>
       </div>
     </section>
 
-    <!-- Long name -->
     <section class="state" id="s-long" aria-labelledby="s-long-h">
       <div class="state-head"><h2 class="state-name" id="s-long-h">Long list name</h2>
-        <p class="state-ids">A 200-character name wraps on its note and is cut short on its chip. R1</p></div>
+        <p class="state-ids">A 200-character name is clamped to 3 lines on its card (its link still names it in full) and cut short on its chip. R1</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="long"></nav>
-          <h3 class="headline lists-head" id="lists-long">Your lists</h3>
-          <div data-new-list></div>
-          <ul class="notes" aria-labelledby="lists-long" data-cards="long"></ul>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="long"></nav><h3 class="display lists-head" id="lists-long">Your lists</h3><ul class="notes" aria-labelledby="lists-long" data-cards="long"></ul><div data-new-list></div></div>
       </div>
     </section>
 
-    <!-- 50 lists -->
     <section class="state" id="s-limit" aria-labelledby="s-limit-h">
       <div class="state-head"><h2 class="state-name" id="s-limit-h">At the 50-list limit</h2>
-        <p class="state-ids">A 51st list is refused; the name is kept. All 50 lists are shown. AC-012</p></div>
+        <p class="state-ids">With 50 lists the field and Add list are disabled and the message shows before anything is typed; the server check still applies. AC-012</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page">
-          <nav class="chips" aria-label="Lists" data-chips="fifty"></nav>
-          <h3 class="headline lists-head" id="lists-limit">Your lists</h3>
-          <div data-new-list data-value="Birthday party" data-limit="You can have at most 50 lists."></div>
-          <ul class="notes" aria-labelledby="lists-limit" data-cards="fifty"></ul>
-        </div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="fifty"></nav><h3 class="display lists-head" id="lists-limit">Your lists</h3><ul class="notes" aria-labelledby="lists-limit" data-cards="fifty"></ul><div data-new-list data-limit="You can have at most 50 lists."></div></div>
       </div>
     </section>
-
   </div>
-</main>
+</div>
 
 <script>
 (function () {
@@ -202,6 +171,7 @@
   var uid = 0;
   var nid = function (p) { uid += 1; return p + '-' + uid; };
   var NOTES = ['lavender', 'mint', 'sky', 'peach'];
+  var STALE = '<div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + 'This changed elsewhere. Review and try again.</p></div>';
 
   var LONG = 'Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.';
   var BASE = [
@@ -212,13 +182,14 @@
     { name: 'Trip to Lisbon', open: 4, overdue: 2 }
   ];
   var copy = function (a) { return a.map(function (l) { return Object.assign({}, l); }); };
+  var named = function (n) { return function (l) { return l.name === n; }; };
   var MORE = ['Reading', 'Recipes to try', 'Bike repairs', 'Christmas presents', 'Car', 'Tax return', 'Kitchen refit', 'Running plan',
     'Films to watch', 'Gym', 'Birthday ideas', 'Podcast notes', 'Allotment', 'Insurance', 'Wedding in May', 'Spanish lessons', 'Laundry',
     'Pet care', 'Doctor', 'Weekend jobs', 'Side project', 'Garage clear-out', 'Holiday packing', 'Board games', 'Library', 'Bills',
     'Neighbours', 'School forms', 'Photo albums', 'Cleaning rota', 'Bathroom', 'Camping kit', 'Phone and laptop', 'Hiking routes',
     'Plants to buy', 'Paperwork', 'Recycling', 'Online orders', 'Repairs to chase', 'Charity shop', 'Mum and Dad', 'Newsletter',
     'Wardrobe', 'Swimming', 'Ideas'];
-  var fifty = copy(BASE).concat(MORE.map(function (n, i) { return { name: n, open: (i * 7) % 11 }; }));
+  var notGroceries = copy(BASE).filter(function (l) { return l.name !== 'Groceries'; });
 
   var SETS = {
     none: [],
@@ -230,21 +201,17 @@
       { name: 'Garden', open: 0 },
       { name: 'Trip to Lisbon', open: 4, overdue: 4 }
     ],
-    stale: [
-      { name: 'Home', open: 5, overdue: 1, href: 'list.html' },
-      { name: 'Garden', open: 0 },
-      { name: 'Work', open: 12 },
-      { name: 'Groceries', open: 8 },
-      { name: 'Trip to Lisbon', open: 4, overdue: 2 }
-    ],
-    created: copy(BASE).concat([{ name: 'Birthday party', open: 0 }]),
-    deleted: copy(BASE).filter(function (l) { return l.name !== 'Work'; }),
+    many: copy(BASE).map(function (l) { return l.name === 'Work' ? { name: 'Work', open: 120, overdue: 3 } : l; }),
+    house: copy(BASE).map(function (l) { return l.name === 'Home' ? Object.assign(l, { name: 'House' }) : l; }),
+    stale: [BASE[0], BASE[3], BASE[1], BASE[2], BASE[4]].map(function (l) { return Object.assign({}, l); }),
+    created: notGroceries.concat([{ name: 'Groceries', open: 0 }]),
+    deleted: notGroceries,
     long: copy(BASE).concat([{ name: LONG, open: 12 }]),
-    fifty: fifty
+    fifty: copy(BASE).concat(MORE.map(function (n, i) { return { name: n, open: (i * 7) % 11 }; }))
   };
-  // A list keeps the colour of its position in the order.
-  Object.keys(SETS).forEach(function (k) { SETS[k].forEach(function (l, i) { l.note = l.note || NOTES[i % 4]; }); });
-  SETS.stale.forEach(function (l) { var b = BASE.map(function (x) { return x.name; }).indexOf(l.name); l.note = NOTES[b % 4]; });
+  // A list keeps the colour of its position in the order, except where a move is shown.
+  Object.keys(SETS).forEach(function (k) { SETS[k].forEach(function (l, i) { l.note = NOTES[i % 4]; }); });
+  SETS.stale.forEach(function (l) { l.note = NOTES[BASE.map(function (x) { return x.name; }).indexOf(l.name) % 4]; });
 
   function header() {
     return '<a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true">' + icon('check') + '</span>Todo</a>'
@@ -266,31 +233,41 @@
     return up + down;
   }
 
-  function card(l, i, n, openMove) {
+  // r: the rename disclosure's state, when this card's is open
+  function card(l, i, n, openMove, r) {
     var q = "'" + esc(l.name) + "'";
-    var a = nid('name');
+    var id = nid('list'), a = nid('name');
+    var value = r && r.value !== undefined ? r.value : l.name;
+    var desc = r && r.error ? ' aria-invalid="true" aria-describedby="' + a + '-err"' : (r && r.current ? ' aria-describedby="' + a + '-cur"' : '');
     var meta = l.open + ' open' + (l.overdue ? ' <span class="badge">' + l.overdue + ' overdue</span>' : '');
-    return '<li class="list-item" data-name="' + esc(l.name) + '">'
-      + '<a class="card note-' + l.note + '" href="' + (l.href || '#') + '"><span class="card-title">' + esc(l.name) + '</span> <span class="card-meta">' + meta + '</span></a>'
-      + '<details class="row-edit"><summary class="btn icon-btn" aria-label="Rename ' + q + '">' + icon('edit') + '</summary>'
-      + '<form class="edit-form" method="post" data-act="rename"><div class="field"><label class="field-label" for="' + a + '">List name</label>'
-      + '<input class="input" id="' + a + '" name="name" type="text" value="' + esc(l.name) + '"></div>'
-      + '<div class="confirm-bar"><a class="btn btn-plain" href="overview.html" data-cancel>Cancel</a><button class="btn btn-primary" type="submit">Save</button></div></form></details>'
+    return '<li class="list-item note-' + l.note + '" id="' + id + '" data-name="' + esc(l.name) + '">'
+      + '<a class="card" href="' + (l.href || '#') + '"><span class="card-title">' + esc(l.name) + '</span> <span class="card-meta">' + meta + '</span></a>'
+      + '<details class="row-edit"' + (r ? ' open' : '') + '><summary class="btn icon-btn" aria-label="Rename ' + q + '">' + icon('edit') + '</summary>'
+      + '<form class="edit-form" method="post" data-act="rename">'
+      + (r && r.current ? STALE : '')
+      + '<div class="field"><label class="field-label" for="' + a + '">List name</label>'
+      + '<input class="input" id="' + a + '" name="name" type="text" value="' + esc(value) + '"' + desc + '>'
+      + (r && r.error ? '<p class="field-error" id="' + a + '-err">' + esc(r.error) + '</p>' : '')
+      + (r && r.current ? '<p class="field-current" id="' + a + '-cur">Current value: <b>' + esc(r.current) + '</b></p>' : '')
+      + '</div>'
+      + '<div class="confirm-bar"><a class="btn btn-plain" href="#' + id + '" data-cancel>Cancel</a><button class="btn btn-primary" type="submit">Save</button></div></form></details>'
       + '<details class="pop-anchor" aria-label="Move ' + q + '"' + (openMove ? ' open' : '') + '><summary class="btn icon-btn handle" aria-label="Move ' + q + '">' + icon('grip') + '</summary>'
       + '<div class="popup move-menu">' + moveMenu(l.name, i, n) + '</div></details></li>';
   }
 
+  // The "New list" field, at the bottom under the last card (J8).
   function newList(el) {
     var id = nid('new-list'), err = nid('new-list-err');
     var value = el.getAttribute('data-value');
     var fieldErr = el.getAttribute('data-error'), limit = el.getAttribute('data-limit');
+    var busy = el.hasAttribute('data-busy');
     var attrs = (value !== null ? ' value="' + esc(value) + '"' : '')
       + (fieldErr ? ' aria-invalid="true" aria-describedby="' + err + '"' : '')
-      + (limit ? ' aria-describedby="' + err + '"' : '')
+      + (limit ? ' aria-describedby="' + err + '" disabled' : '')
       + (el.hasAttribute('data-autofocus') ? ' autofocus' : '');
     return '<form class="add lists-new" method="post" data-act="add-list"><div class="add-fields">'
       + '<label class="sr-only" for="' + id + '">New list</label><input class="input" id="' + id + '" name="name" type="text" placeholder="Add a list"' + attrs + '>'
-      + '<span></span><button class="btn btn-primary" type="submit">Add list</button></div>'
+      + '<span></span><button class="btn btn-primary" type="submit"' + (busy || limit ? ' disabled' : '') + '>Add list</button></div>'
       + (fieldErr ? '<p class="field-error" id="' + err + '">' + esc(fieldErr) + '</p>' : '')
       + (limit ? '<p class="form-error" id="' + err + '">' + icon('alert', 'icon') + esc(limit) + '</p>' : '')
       + '</form>';
@@ -300,21 +277,28 @@
   $$('[data-chips]').forEach(function (el) { el.innerHTML = chips(SETS[el.getAttribute('data-chips')]); });
   $$('[data-cards]').forEach(function (el) {
     var set = SETS[el.getAttribute('data-cards')], openMove = el.getAttribute('data-open-move');
-    el.innerHTML = set.map(function (l, i) { return card(l, i, set.length, l.name === openMove); }).join('');
+    var r = el.getAttribute('data-rename'); r = r ? JSON.parse(r) : null;
+    el.innerHTML = set.map(function (l, i) { return card(l, i, set.length, l.name === openMove, r && r.name === l.name ? r : null); }).join('');
   });
   $$('[data-new-list]').forEach(function (el) { el.outerHTML = newList(el); });
   var af = document.querySelector('[autofocus]');
   if (af) af.focus({ preventScroll: true });
 
-  // ---- Clickable: create (J8), move (J8), Cancel ----
+  // ---- Clickable: create and rename (J8), move (J3), Cancel ----
   function refreshMoves(ul) {
     var items = $$('.list-item', ul);
     items.forEach(function (li, i) { li.querySelector('.move-menu').innerHTML = moveMenu(li.getAttribute('data-name'), i, items.length); });
   }
   function flashTop(page, text) {
-    $$('.flash', page).forEach(function (f) { f.remove(); });
+    $$('.flash, .stale', page).forEach(function (f) { if (!f.closest('.edit-form')) f.remove(); });
     page.querySelector('.chips').insertAdjacentHTML('afterend', '<div class="flash flash-top" role="status"><span class="flash-text">' + esc(text) + '</span></div>');
   }
+  // With JS, opening Rename puts the cursor in the name.
+  document.addEventListener('click', function (e) {
+    var sm = e.target.closest('summary'), d = sm && sm.parentElement;
+    if (!d || !d.classList.contains('row-edit')) return;
+    setTimeout(function () { if (d.open) d.querySelector('.input').focus(); }, 0);
+  });
   document.addEventListener('submit', function (e) {
     var f = e.target, act = f.getAttribute('data-act');
     if (!act) return;
@@ -324,10 +308,11 @@
       var input = f.querySelector('input[name=name]'), name = input.value.trim();
       if (!name || !ul) return;
       var n = ul.children.length;
-      ul.insertAdjacentHTML('beforeend', card({ name: name, open: 0, note: NOTES[n % 4] }, n, n + 1, false));
+      ul.insertAdjacentHTML('beforeend', card({ name: name, open: 0, note: NOTES[n % 4] }, n, n + 1, false, null));
       refreshMoves(ul);
       input.value = '';
-      flashTop(page, 'List created');
+      flashTop(page, 'List created: ' + name);
+      input.focus();
     } else if (act === 'rename') {
       var item = f.closest('.list-item'), nn = f.querySelector('input[name=name]').value.trim();
       if (!nn) return;
@@ -343,11 +328,14 @@
       li.scrollIntoView({ block: 'center' });
     }
   });
+  // Cancel is a link to the card's anchor: without JS the reload resets the form.
   document.addEventListener('click', function (e) {
     var c = e.target.closest('[data-cancel]');
     if (!c) return;
     e.preventDefault();
-    c.closest('details').open = false;
+    var d = c.closest('details');
+    d.querySelector('form').reset();
+    d.open = false;
   });
 })();
 </script>

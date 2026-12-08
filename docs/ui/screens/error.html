@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<script>(function(){function t(){var h=location.hash,d=document.documentElement,m=h.match(/theme=(dark|light)/);if(m)d.dataset.theme=m[1];d.style.fontSize=/(^#|&)text=200(&|$)/.test(h)?'200%':'';}t();addEventListener('hashchange',t);})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Error: Todo</title>
@@ -15,31 +15,60 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<section class="state" id="save-failed" aria-labelledby="save-failed-l">
-  <p class="state-label" id="save-failed-l">Error: <b>save failed</b> (R7; came from the list 'Home')</p>
+<section class="state state-full" id="save-failed" aria-labelledby="save-failed-l">
+  <p class="state-label" id="save-failed-l">Error: <b>an action without a form failed</b> (R7; Delete list on ‘Home’)</p>
   <header class="top">
     <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
     <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
     <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
   </header>
-  <main class="page">
-    <h1 class="big-head">Something went wrong.</h1>
-    <p class="lede">Nothing was saved.</p>
-    <a class="btn btn-primary" href="list.html">Back to Home</a>
+  <main class="out">
+    <div class="out-text">
+      <h1 class="out-head">Couldn’t delete the list ‘Home’.</h1>
+      <p class="lede">Nothing was changed.</p>
+      <a class="btn btn-primary" href="list.html">Back to the list ‘Home’</a>
+    </div>
+    <div class="desk desk-one" aria-hidden="true">
+      <div class="desk-note note-lavender"><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span></div>
+    </div>
   </main>
 </section>
 
-<section class="state" id="not-found" aria-labelledby="not-found-l">
+<section class="state state-full" id="save-failed-long" aria-labelledby="save-failed-long-l">
+  <p class="state-label" id="save-failed-long-l">Error: <b>an action failed on a list with a 200-character name</b></p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="out">
+    <div class="out-text">
+      <h2 class="out-head out-head-long">Couldn’t delete the list ‘Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.’.</h2>
+      <p class="lede">Nothing was changed.</p>
+      <a class="btn btn-primary btn-clamp" href="list.html"><span>Back to the list ‘</span><span class="btn-name">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span>’</span></a>
+    </div>
+    <div class="desk desk-one" aria-hidden="true">
+      <div class="desk-note note-lavender"><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="state state-full" id="not-found" aria-labelledby="not-found-l">
   <p class="state-label" id="not-found-l">Error: <b>not found</b> (404, the same page for a missing id and another user's)</p>
   <header class="top">
     <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
     <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
     <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
   </header>
-  <div class="page">
-    <h2 class="big-head">Not found</h2>
-    <p class="lede">There's nothing at this address.</p>
-    <a class="btn btn-primary" href="overview.html">Go to your lists</a>
+  <div class="out">
+    <div class="out-text">
+      <h2 class="out-head">Not found.</h2>
+      <p class="lede">There's nothing at this address.</p>
+      <a class="btn btn-primary" href="overview.html">Go to your lists</a>
+    </div>
+    <div class="desk desk-one" aria-hidden="true">
+      <div class="desk-note note-lavender"><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span></div>
+    </div>
   </div>
 </section>
 </body>
