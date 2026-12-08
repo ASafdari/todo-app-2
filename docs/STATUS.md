@@ -17,19 +17,12 @@
 - App name "Todo" is a placeholder (TBD, owner: Ali; in brief.md).
 
 ## Late questions
-- Undo after deleting a todo (2026-12-08, gate 1 review). AC-026 and the
-  Actions table say delete is immediate with "no undo". At gate 1, Ali chose an
-  always-visible delete icon on each row with an Undo button in the flash.
-  Undecided: how long Undo is offered (until the next page load? N seconds?),
-  whether the todo returns to its old position and version, and whether undo
-  counts toward the 500-todo limit. Owner: Ali. Needs an AC-026 change and an
-  Actions-table edit in `docs/spec.md`. Phase that should have caught it: spec.
-- Where shown done todos go (2026-12-08, gate 1 review). AC-027 says
-  "shows them in their manual positions", which can mean mixed in with the
-  open todos or a separate group in their manual order. Ali chose a separate
-  "Completed" group holding only done todos. Also undecided: whether done
-  todos can be reordered (the mockup drops their move handle; AC-040 covers
-  "visible items"). Owner: Ali. Needs AC-027 (and possibly AC-040) reworded.
+- Undo after delete and the "Completed" group (gate 1, 2026-12-08). Ali
+  answered: Undo restores the old position, lasts until the next action or
+  page load (no timer, for WCAG 2.2.1 and no-JS), and is refused at the
+  500-todo limit; done todos form a separate group and can be reordered.
+  Spec change approved and committed 2026-12-08 (AC-026, new AC-029, AC-027,
+  AC-040, Actions rows, retention). Resolved.
   Phase that should have caught it: spec.
 
 ## Notes that must survive

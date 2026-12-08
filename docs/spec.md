@@ -213,14 +213,27 @@ Every AC below follows these rules.
   in R6.
 - **AC-026** Delete todo
   Given a user's todo / When they choose "Delete" with a current version / Then
-  it is deleted immediately, with no confirmation and no undo. A stale version
-  behaves as in R6.
+  it is deleted immediately, with no confirmation, and the flash offers "Undo"
+  (AC-029). A stale version behaves as in R6.
+- **AC-029** Undo delete
+  Given the flash right after deleting a todo / When the user chooses "Undo"
+  before any other action / Then the todo comes back with its title, due date,
+  done state and old position, its overdue flag re-evaluated by AC-050, and a
+  new version. Undo has no timer: it is offered only in that flash, and it
+  expires as soon as the user makes any other change (in any tab) or loads
+  another page, so the flash is never shown again. A late or repeated Undo
+  changes nothing and shows "This can no longer be undone." If the list
+  meanwhile holds 500 todos, nothing is restored and the flash shows the AC-022
+  message. Works without JS (a form post, R4).
 - **AC-027** Collapsed done todos
   Given a list with N > 0 done todos / When the user opens it / Then the done
   todos are hidden behind a "Show N completed" link. Following the link
-  (`?showDone=1`, works without JS) shows them in their manual positions. The
-  state isn't remembered: every new visit without the parameter is collapsed
-  again.
+  (`?showDone=1`, works without JS) shows them in a separate "Completed" group
+  below the open todos, in their manual order among themselves, with a "Hide N
+  completed" link. The state isn't remembered: every new visit without the
+  parameter is collapsed again. Open and done todos share one manual order, so
+  uncompleting a todo puts it back in its old position among the open ones
+  (AC-025).
 - **AC-028** Creates are not de-duplicated
   Given a create list or create todo form / When it is submitted twice / Then
   two items are created. With JavaScript enabled, the submit button is disabled
@@ -253,12 +266,13 @@ Every AC below follows these rules.
 
 ### Ordering
 - **AC-040** Manual order
-  Given the user's lists on the overview, or the visible todos in a list / When
-  the user chooses "Move up" or "Move down" on an item with a current version
-  (R6) / Then the item and its nearest visible neighbour in that direction
-  exchange positions, and the new order persists. Hidden done todos between them
-  stay in their own positions. Move up is not offered on the first visible item, and
-  Move down not on the last.
+  Given the user's lists on the overview, or the open todos or the shown
+  "Completed" group in a list / When the user chooses "Move up" or "Move down"
+  on an item with a current version (R6) / Then the item and its nearest
+  neighbour in the same group in that direction exchange positions, and the new
+  order persists. Todos of the other group between them keep their positions.
+  Move up is not offered on the first item of a group, and Move down not on the
+  last. Drag (AC-041) also stays within one group.
 - **AC-041** Drag to reorder (JavaScript only)
   Given JavaScript is enabled / When the user drags an item to a new position /
   Then the order persists as if they had used repeated Move up/down, under the
@@ -366,8 +380,8 @@ Every AC below follows these rules.
 | Create todo | New todo at the bottom; overdue flag if past | Delete it | none | Nothing saved (R7) | Overview counts | nobody | AC-021–023, AC-028 |
 | Edit todo | Title and/or due date; overdue re-evaluated | Edit again | none | Nothing saved; stale → R6 | Overview counts | nobody | AC-024 |
 | Complete / uncomplete | Done state (target state); overdue re-evaluated | Toggle again | Mark all done (complete only) | Unchanged; stale → R6 | Overview counts | nobody | AC-025 |
-| Delete todo | Removes the todo | Not reversible, no confirmation | Clear completed (done only) | Nothing deleted; stale → R6 | Overview counts | nobody | AC-026 |
-| Reorder todo | Todo position among visible todos | Move back | none | Order unchanged; stale → R6 | Hidden done todos keep relative order | nobody | AC-040, AC-041 |
+| Delete todo | Removes the todo | Undo in the next flash, until any other action or page load (AC-029); no confirmation | Clear completed (done only) | Nothing deleted; stale → R6 | Overview counts | nobody | AC-026, AC-029 |
+| Reorder todo | Todo position within its group (open, or shown completed) | Move back | none | Order unchanged; stale → R6 | The other group keeps its positions | nobody | AC-040, AC-041 |
 | Show/hide completed | Nothing stored (URL only) | Reload without the parameter | none | n/a | none | nobody | AC-027 |
 | Mark all done | All open todos in a list → done | Confirm first; then uncomplete one by one | Is the bulk form (all, per list) | All or nothing; stale → re-confirm | Overdue flags cleared | nobody | AC-030, AC-031 |
 | Clear completed | Deletes all done todos in a list | Confirm first; not reversible | Is the bulk form (all, per list) | All or nothing; stale → re-confirm | none | nobody | AC-032, AC-033 |
@@ -426,7 +440,9 @@ Every AC below follows these rules.
 - Who may see it: only the user, through the app. Operators with database
   access.
 - Retention: kept until the user chooses "Delete my data" (AC-062), or an
-  operator purges an orphaned user (AC-064). There is no automatic purge.
+  operator purges an orphaned user (AC-064). There is no automatic purge. A
+  deleted todo is kept only while its Undo is still possible (AC-029), and
+  "Delete my data" removes it too.
 - Logs and traces carry ids only (AC-063).
 - No money or safety-critical data.
 
@@ -471,3 +487,6 @@ Answered after spec-critic round 2 (2026-12-07):
 - 2026-12-07: answered the spec-critic round 2 findings; resolved the R3/R6 and
   R4/R2 contradictions; added R9 and AC-065.
 - 2026-12-07: approved.
+- 2026-12-08: gate 1 (UI) answers: delete gets Undo (AC-026, new AC-029, Actions
+  row); shown done todos form a separate group that can be reordered (AC-027,
+  AC-040, Actions row); retention note for undoable deletes.
