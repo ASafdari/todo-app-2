@@ -82,8 +82,8 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
 - **Completed shown** (gate 1 review, 2026-12-08): "Show N completed" opens a
   separate "Completed" group below the add form, holding only the done todos
   in their manual order among themselves, with "Hide N completed" under it.
-  Done rows keep delete and edit but have no move handle. This reading of
-  AC-027 is pending in STATUS (late questions).
+  Done rows keep delete, edit and the move handle; they reorder within the
+  group (AC-027, AC-040).
 - **Budget:** 1 input, 1 page load.
 - **Error path:**
   - stale version (R6): the page re-renders with the current data and "This
@@ -150,8 +150,8 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
   action icons, at the far end of the row from the checkbox. Its accessible
   name names the todo. It posts immediately with no confirmation (AC-026).
   Because it's now one click away, the flash after a delete offers **Undo**
-  ("Todo deleted: <title>" + Undo). Undo contradicts AC-026 ("no undo"), so
-  it's a late spec question in `docs/STATUS.md` until the spec decides it.
+  ("Todo deleted: <title>" + Undo), per AC-029: no timer, it expires with
+  the next action or page load, and it restores the old position.
 - **Budget:** 1 input, 1 page load. Undo: 1 input.
 - **Error path:** a stale version follows R6. The flash names what was
   deleted.

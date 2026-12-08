@@ -339,7 +339,8 @@ details{margin:6px 0}pre{white-space:pre-wrap;margin:0}pre.row{font-size:12px}
 <p>  kit's tell. It's mitigated by the reference's own varied hues and tilt,</p>
 <p>  but this is the direction most at risk of it.</p></section>
 <section id="flows"><h2>Flows</h2><h5>Flows: Todo pilot</h5>
-<p>Status: Draft</p>
+<p>Status: Approved</p>
+<p>Flows approved 2026-12-08</p>
 <p>Source: <code>docs/spec.md</code> (approved 2026-12-07), <code>docs/ui/brief.md</code>, <code>docs/PRODUCT.md</code>.</p>
 <p>Settled in the shape interview on 2026-12-08:</p>
 <ul>
@@ -447,8 +448,8 @@ details{margin:6px 0}pre{white-space:pre-wrap;margin:0}pre.row{font-size:12px}
 </ul>
 <p>  separate &quot;Completed&quot; group below the add form, holding only the done todos</p>
 <p>  in their manual order among themselves, with &quot;Hide N completed&quot; under it.</p>
-<p>  Done rows keep delete and edit but have no move handle. This reading of</p>
-<p>  AC-027 is pending in STATUS (late questions).</p>
+<p>  Done rows keep delete, edit and the move handle; they reorder within the</p>
+<p>  group (AC-027, AC-040).</p>
 <ul>
 <li><b>Budget:</b> 1 input, 1 page load.</li>
 <li><b>Error path:</b></li>
@@ -546,8 +547,8 @@ details{margin:6px 0}pre{white-space:pre-wrap;margin:0}pre.row{font-size:12px}
 <p>  action icons, at the far end of the row from the checkbox. Its accessible</p>
 <p>  name names the todo. It posts immediately with no confirmation (AC-026).</p>
 <p>  Because it's now one click away, the flash after a delete offers <b>Undo</b></p>
-<p>  (&quot;Todo deleted: &lt;title&gt;&quot; + Undo). Undo contradicts AC-026 (&quot;no undo&quot;), so</p>
-<p>  it's a late spec question in <code>docs/STATUS.md</code> until the spec decides it.</p>
+<p>  (&quot;Todo deleted: &lt;title&gt;&quot; + Undo), per AC-029: no timer, it expires with</p>
+<p>  the next action or page load, and it restores the old position.</p>
 <ul>
 <li><b>Budget:</b> 1 input, 1 page load. Undo: 1 input.</li>
 <li><b>Error path:</b> a stale version follows R6. The flash names what was</li>
