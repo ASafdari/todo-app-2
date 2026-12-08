@@ -5,14 +5,15 @@
      change. -->
 
 - **Phase:** ui-design
-- **State:** tokens done (step 8); building mockups (step 9) on branch
-  `worktree-docs+ui-screens-todo-pilot`
+- **State:** mockups built (step 9): components + 7 screens + 5 stories.
+  Round 1 ran: only finding is font-fallback (48); stories all in budget.
+  Review rounds blocked on fonts. Branch `worktree-docs+ui-screens-todo-pilot`
 - **Feature:** Todo pilot · spec `docs/spec.md` · design `docs/design.md` (not written)
 - **Approvals:** Spec approved 2026-12-07 · UI gate 1 approved 2026-12-08 (direction A, Sticky desk; flows); gate 2 pending · Design pending · Test report pending
 - **Slice PRs:** none
 - **Next command:** `/ui-design`
-- **Next step:** `/ui-design` steps 9–10: builders write components and
-  screens from `docs/ui/packets/`, then review rounds (see `docs/ui/rounds.md`).
+- **Next step:** Ali resolves the font blocker; then rerun round 1 and start
+  review (step 10, `docs/ui/rounds.md`).
 
 ## Open decisions
 - App name "Todo" is a placeholder (TBD, owner: Ali; in brief.md).
@@ -41,6 +42,21 @@
   Name your first list in the field below, then press Enter." and "No todos
   yet / Type your first todo in the field below, then press Enter." Confirm
   or replace. Owner: Ali.
+
+- Account-screen copy written by the builder, not in the spec (confirm or
+  cut; owner: Ali): Mark all done "They stay in 'Home', under Completed.";
+  Delete my data "Delete all your data?" + "You'll be signed out in every
+  browser. Your Keycloak account stays, so you can sign in again and start
+  fresh." + "This can't be undone."; Settings hint "A todo counts as overdue
+  from the day after its due date, in this timezone."; 404 "There's nothing
+  at this address."; Settings stale shows "Current value: <zone>" beside the
+  select (R6 names text fields only).
+
+- Core-screen gaps (step 9; owner: Ali): the flash after a successful Undo
+  (mockup: "Todo restored", provisional) and after a rename (mockup: "List
+  renamed", provisional; R5 needs one, J4 names only "Todo updated"); whether
+  a list with every todo done shows a message in the open area (mockup:
+  none). Phase that should have caught it: spec.
 
 ## Blockers
 - Fonts: Bricolage Grotesque isn't installed, and loading it from Google

@@ -1,0 +1,35 @@
+{
+  "target": "screens/list.html",
+  "budget": 1,
+  "width": 390,
+  "steps": [
+    {
+      "name": "open-list",
+      "do": [],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=link[name=\"Show 3 completed\"]",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "mark-done",
+      "do": [
+        {
+          "click": "role=region[name=\"Default\"] >> role=button[name=\"Mark 'Buy milk' done\"]"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=status",
+          "text": "'Buy milk' marked done"
+        },
+        {
+          "selector": "role=region[name=\"Default\"] >> role=link[name=\"Show 4 completed\"]",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

@@ -197,9 +197,8 @@ the playfulness; the condensed cut gives the note titles their poster voice.
 
 ### Hierarchy
 - **Display** (800, 3.5 rem desktop / 2.75 rem phone, 1): the list's name on
-  its note.
-- **Headline** (800, 2 rem, 1.1): section heads, the confirm question, the
-  single headline on Settings, signed-out and error pages. Brand: 2.25 rem
+  its note, and the single headline on Settings, signed-out and error pages.
+- **Headline** (800, 2 rem, 1.1): section heads, the confirm question. Brand: 2.25 rem
   (1.875 rem on phone). Overview note names: 1.75 rem.
 - **Title** (600, 1 rem, 1.5): todo titles, chip labels, button labels.
 - **Body** (400, 1 rem, 1.5): running text; the note subline is 1.125 rem.

@@ -1,0 +1,93 @@
+/* Account and system screens: confirm, settings, signed out, error.
+   Only what app.css doesn't give. Every value comes from tokens.css. */
+
+/* ---------- Mockup chrome: one labelled section per state ---------- */
+.state + .state { border-top: var(--border-width-line) dashed var(--color-border); }
+.state-label {
+  max-width: var(--size-content);
+  margin: 0 auto;
+  padding: var(--spacing-4) var(--spacing-5) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.state-label b { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+
+/* ---------- The page's one focal headline (dribble-4, first phone) ---------- */
+.big-head {
+  margin: 0 0 var(--spacing-5);
+  font-family: var(--font-display);
+  font-size: var(--text-6xl);
+  font-weight: var(--font-weight-display);
+  font-variation-settings: "wdth" var(--font-wdth-display);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.lede { margin: 0 0 var(--spacing-5); font-size: var(--text-lg); max-width: 40ch; }
+.flash[hidden] { display: none; }
+.page > .flash,
+.page > .stale { margin-bottom: var(--spacing-5); }
+
+/* ---------- Confirm ---------- */
+.confirm-what { margin: 0; padding-left: var(--spacing-5); }
+.confirm-what li + li { margin-top: var(--spacing-1); }
+.confirm-final { margin: 0; font-weight: var(--font-weight-semibold); }
+
+/* ---------- Settings ---------- */
+.settings-form { display: grid; gap: var(--spacing-5); max-width: calc(var(--size-content) * 0.65); }
+.field-hint { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.settings-form .confirm-bar { justify-content: flex-start; }
+.field-row .select { flex: 1 1 14rem; }
+.danger-zone {
+  display: grid;
+  gap: var(--spacing-3);
+  justify-items: start;
+  margin-top: var(--spacing-7);
+  padding-top: var(--spacing-5);
+  border-top: var(--border-width-line) solid var(--color-danger);
+}
+.danger-zone :is(h2, h3) {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+}
+.danger-zone p { margin: 0; max-width: 46ch; }
+
+/* ---------- Signed out: blank notes left on the desk ---------- */
+.desk {
+  position: relative;
+  height: calc(var(--spacing-7) * 4);
+  margin-top: var(--spacing-6);
+  overflow: clip;
+}
+.desk-note {
+  position: absolute;
+  width: calc(var(--spacing-7) * 4.5);
+  height: calc(var(--spacing-7) * 4);
+  padding: var(--spacing-5);
+  background: var(--note, var(--color-note-lavender));
+  border: var(--border-width-line) solid var(--color-on-note);
+  border-radius: var(--radius-note);
+  box-shadow: var(--shadow-note);
+}
+.desk-note::before,
+.desk-note::after {
+  content: "";
+  display: block;
+  height: var(--spacing-3);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-line) solid var(--color-on-note);
+}
+.desk-note::before { width: 70%; }
+.desk-note::after { width: 45%; margin-top: var(--spacing-3); }
+.desk-note:first-child { left: var(--spacing-2); top: var(--spacing-6); transform: rotate(calc(var(--tilt-note) * 4deg)); }
+.desk-note:last-child { left: calc(var(--spacing-7) * 3.5); top: var(--spacing-7); transform: rotate(calc(var(--tilt-note-alt) * 5deg)); }
+
+@container (max-width: 37.5rem) {
+  .state-label { padding: var(--spacing-3) var(--spacing-4) 0; }
+  .big-head { font-size: var(--text-5xl); }
+  .settings-form { max-width: none; }
+  .confirm-bar .btn { flex: 1 1 auto; }
+  .desk-note:last-child { left: calc(var(--spacing-7) * 2.5); }
+}

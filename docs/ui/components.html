@@ -129,19 +129,19 @@
         <button class="btn icon-btn" type="button" aria-label="Edit 'Buy milk'"><svg><use href="#i-edit"/></svg></button>
         <button class="btn icon-btn" type="button" aria-label="Edit 'Buy bread'" data-demo="hover"><svg><use href="#i-edit"/></svg></button>
         <button class="btn icon-btn" type="button" aria-label="Edit 'Buy eggs'" data-demo="focus"><svg><use href="#i-edit"/></svg></button>
-        <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Buy jam'"><svg><use href="#i-edit"/></svg></summary></details></div>
+        <details class="row-edit" role="group" aria-label="Edit 'Buy jam'" open><summary class="btn icon-btn" aria-label="Edit 'Buy jam'"><svg><use href="#i-edit"/></svg></summary></details></div>
         <figcaption>Edit: default, hover, focus, open</figcaption></figure>
       <figure class="spec"><div class="spec-row">
         <button class="btn icon-btn handle" type="button" aria-label="Move 'Buy milk'"><svg><use href="#i-grip"/></svg></button>
         <button class="btn icon-btn handle" type="button" aria-label="Move 'Buy bread'" data-demo="hover"><svg><use href="#i-grip"/></svg></button>
         <button class="btn icon-btn handle" type="button" aria-label="Move 'Buy eggs'" data-demo="focus"><svg><use href="#i-grip"/></svg></button>
-        <details class="pop-anchor" open><summary class="btn icon-btn handle" aria-label="Move 'Buy jam'"><svg><use href="#i-grip"/></svg></summary></details></div>
+        <details class="pop-anchor" role="group" aria-label="Move 'Buy jam'" open><summary class="btn icon-btn handle" aria-label="Move 'Buy jam'"><svg><use href="#i-grip"/></svg></summary></details></div>
         <figcaption>Move handle: default, hover, focus, open (sky)</figcaption></figure>
       <figure class="spec"><div class="spec-row">
         <button class="btn icon-btn" type="button" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></button>
         <button class="btn icon-btn" type="button" aria-label="Add a due date, hovered" data-demo="hover"><svg><use href="#i-cal"/></svg></button>
         <button class="btn icon-btn" type="button" aria-label="Add a due date, focused" data-demo="focus"><svg><use href="#i-cal"/></svg></button>
-        <details class="pop-anchor" open><summary class="btn icon-btn" aria-label="Add a due date, open"><svg><use href="#i-cal"/></svg></summary></details></div>
+        <details class="pop-anchor" role="group" aria-label="Add a due date, open" open><summary class="btn icon-btn" aria-label="Add a due date, open"><svg><use href="#i-cal"/></svg></summary></details></div>
         <figcaption>Calendar: default, hover, focus, open (sky)</figcaption></figure>
     </div>
   </section>
@@ -197,25 +197,53 @@
     <div class="grid grid-wide">
       <figure class="spec">
         <nav class="chips" aria-label="Lists">
-          <a class="chip" href="#">All lists</a>
-          <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span>Home<span class="chip-count">5</span></a>
-          <a class="chip note-mint" href="#" data-demo="hover"><span class="chip-dot" aria-hidden="true"></span>Work<span class="chip-count">12</span></a>
-          <a class="chip note-sky" href="#" data-demo="focus"><span class="chip-dot" aria-hidden="true"></span>Groceries<span class="chip-count">8</span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span>Garden<span class="chip-count">0</span></a>
+          <a class="chip" href="#"><span class="chip-name">All lists</span></a>
+          <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+          <a class="chip note-mint" href="#" data-demo="hover"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+          <a class="chip note-sky" href="#" data-demo="focus"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garden</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
         </nav>
         <figcaption>All lists, current (lime), hover (Work), focus (Groceries), default (Garden); the count is open todos</figcaption>
       </figure>
       <figure class="spec">
         <div class="phone"><div class="page">
           <nav class="chips" aria-label="Lists on phone">
-            <a class="chip" href="#">All lists</a>
-            <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span>Home<span class="chip-count">5</span></a>
-            <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span>Work<span class="chip-count">12</span></a>
-            <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span>Groceries<span class="chip-count">8</span></a>
-            <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span>Trip to Lisbon<span class="chip-count">4</span></a>
+            <a class="chip" href="#"><span class="chip-name">All lists</span></a>
+            <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+            <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+            <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+            <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Trip to Lisbon</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
           </nav>
         </div></div>
         <figcaption>360 px: one line, scrolls sideways</figcaption>
+      </figure>
+      <figure class="spec">
+        <nav class="chips" aria-label="Lists, long name">
+          <a class="chip" href="#"><span class="chip-name">All lists</span></a>
+          <a class="chip note-mint" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+        </nav>
+        <figcaption>Long name: capped width, one line with an ellipsis; the link keeps the full name as its accessible name</figcaption>
+      </figure>
+      <figure class="spec">
+        <nav class="chips" aria-label="Lists, many">
+          <a class="chip" href="#"><span class="chip-name">All lists</span></a>
+            <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
+            <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">7<span class="sr-only"> open</span></span></a>
+            <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">1<span class="sr-only"> open</span></span></a>
+            <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garden</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+            <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Trip to Lisbon</span><span class="chip-count">2<span class="sr-only"> open</span></span></a>
+            <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Books to read</span><span class="chip-count">9<span class="sr-only"> open</span></span></a>
+            <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Birthday gifts</span><span class="chip-count">3<span class="sr-only"> open</span></span></a>
+            <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Car</span><span class="chip-count">10<span class="sr-only"> open</span></span></a>
+            <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Bills</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
+            <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Recipes</span><span class="chip-count">11<span class="sr-only"> open</span></span></a>
+            <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Gym</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+            <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Kids school</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+            <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Holiday packing</span><span class="chip-count">6<span class="sr-only"> open</span></span></a>
+            <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Plants</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
+        </nav>
+        <figcaption>Many lists: one line at every width, scrolls sideways</figcaption>
       </figure>
     </div>
   </section>
@@ -282,8 +310,8 @@
             <div class="row-body"><div class="row-title">Call the plumber about the kitchen tap</div><div class="row-meta">Due 7 Dec <span class="badge">Overdue</span></div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Call the plumber about the kitchen tap'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Call the plumber about the kitchen tap'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Call the plumber about the kitchen tap'"><svg><use href="#i-grip"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Call the plumber about the kitchen tap'"><summary class="btn icon-btn" aria-label="Edit 'Call the plumber about the kitchen tap'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Call the plumber about the kitchen tap'"><summary class="btn icon-btn handle" aria-label="Move 'Call the plumber about the kitchen tap'"><svg><use href="#i-grip"/></svg></summary>
                 <div class="popup move-menu"><button class="btn" type="button">Move down</button></div></details>
             </div>
           </li>
@@ -292,8 +320,8 @@
             <div class="row-body"><div class="row-title">Return library books</div><div class="row-meta">Due 12 Dec 2026</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Return library books'"><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Return library books'"><summary class="btn icon-btn handle" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary>
                 <div class="popup move-menu"><button class="btn" type="button">Move up</button><button class="btn" type="button">Move down</button></div></details>
             </div>
           </li>
@@ -302,8 +330,8 @@
             <div class="row-body"><div class="row-title">Sort the winter clothes into keep and donate piles, wash the jumpers that smell of the loft, take the donate bag to the charity shop on Saturday morning, and put the summer things in the vacuum bags.</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Sort the winter clothes'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Sort the winter clothes'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Sort the winter clothes'"><svg><use href="#i-grip"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Sort the winter clothes'"><summary class="btn icon-btn" aria-label="Edit 'Sort the winter clothes'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Sort the winter clothes'"><summary class="btn icon-btn handle" aria-label="Move 'Sort the winter clothes'"><svg><use href="#i-grip"/></svg></summary>
                 <div class="popup move-menu"><button class="btn" type="button">Move up</button><button class="btn" type="button">Move down</button></div></details>
             </div>
           </li>
@@ -312,8 +340,8 @@
             <div class="row-body"><div class="row-title">Buy milk</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Buy milk'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Buy milk'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Buy milk'"><svg><use href="#i-grip"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Buy milk'"><summary class="btn icon-btn" aria-label="Edit 'Buy milk'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Buy milk'"><summary class="btn icon-btn handle" aria-label="Move 'Buy milk'"><svg><use href="#i-grip"/></svg></summary>
                 <div class="popup move-menu"><button class="btn" type="button">Move up</button></div></details>
             </div>
           </li>
@@ -329,8 +357,8 @@
               <div class="row-body"><div class="row-title">Book dentist appointment</div><div class="row-meta">Due 15 Dec 2026</div></div>
               <div class="row-actions">
                 <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Book dentist appointment'"><svg><use href="#i-del"/></svg></button></form>
-                <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Book dentist appointment'"><svg><use href="#i-edit"/></svg></summary></details>
-                <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Book dentist appointment'"><svg><use href="#i-grip"/></svg></summary>
+                <details class="row-edit" role="group" aria-label="Edit 'Book dentist appointment'"><summary class="btn icon-btn" aria-label="Edit 'Book dentist appointment'"><svg><use href="#i-edit"/></svg></summary></details>
+                <details class="pop-anchor" role="group" aria-label="Move 'Book dentist appointment'"><summary class="btn icon-btn handle" aria-label="Move 'Book dentist appointment'"><svg><use href="#i-grip"/></svg></summary>
                   <div class="popup move-menu"><button class="btn" type="button">Move down</button></div></details>
               </div>
             </li>
@@ -339,8 +367,8 @@
               <div class="row-body"><div class="row-title">Water the plants</div></div>
               <div class="row-actions">
                 <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Water the plants'"><svg><use href="#i-del"/></svg></button></form>
-                <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Water the plants'"><svg><use href="#i-edit"/></svg></summary></details>
-                <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Water the plants'"><svg><use href="#i-grip"/></svg></summary>
+                <details class="row-edit" role="group" aria-label="Edit 'Water the plants'"><summary class="btn icon-btn" aria-label="Edit 'Water the plants'"><svg><use href="#i-edit"/></svg></summary></details>
+                <details class="pop-anchor" role="group" aria-label="Move 'Water the plants'"><summary class="btn icon-btn handle" aria-label="Move 'Water the plants'"><svg><use href="#i-grip"/></svg></summary>
                   <div class="popup move-menu"><button class="btn" type="button">Move up</button></div></details>
               </div>
             </li>
@@ -358,8 +386,8 @@
             <div class="row-body"><div class="row-title">Pay the window cleaner</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Pay the window cleaner'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Pay the window cleaner'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor" open><summary class="btn icon-btn handle" aria-label="Move 'Pay the window cleaner'"><svg><use href="#i-grip"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Pay the window cleaner'"><summary class="btn icon-btn" aria-label="Edit 'Pay the window cleaner'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Pay the window cleaner'" open><summary class="btn icon-btn handle" aria-label="Move 'Pay the window cleaner'"><svg><use href="#i-grip"/></svg></summary>
                 <div class="popup move-menu"><form><button class="btn" type="button" aria-label="Move 'Pay the window cleaner' down">Move down</button></form></div></details>
             </div>
           </li>
@@ -373,8 +401,8 @@
             <div class="row-body"><div class="row-title">Fix the squeaky hinge</div><div class="row-meta">Due 20 Dec 2026</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Fix the squeaky hinge'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Fix the squeaky hinge'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor" open><summary class="btn icon-btn handle" aria-label="Move 'Fix the squeaky hinge'"><svg><use href="#i-grip"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Fix the squeaky hinge'"><summary class="btn icon-btn" aria-label="Edit 'Fix the squeaky hinge'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Fix the squeaky hinge'" open><summary class="btn icon-btn handle" aria-label="Move 'Fix the squeaky hinge'"><svg><use href="#i-grip"/></svg></summary>
                 <div class="popup move-menu"><form><button class="btn" type="button" aria-label="Move 'Fix the squeaky hinge' up" data-demo="hover">Move up</button></form><form><button class="btn" type="button" aria-label="Move 'Fix the squeaky hinge' down">Move down</button></form></div></details>
             </div>
           </li>
@@ -388,8 +416,8 @@
             <div class="row-body"><div class="row-title">Order new bike light</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Order new bike light'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Order new bike light'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor" open><summary class="btn icon-btn handle" aria-label="Move 'Order new bike light'"><svg><use href="#i-grip"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Order new bike light'"><summary class="btn icon-btn" aria-label="Edit 'Order new bike light'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Order new bike light'" open><summary class="btn icon-btn handle" aria-label="Move 'Order new bike light'"><svg><use href="#i-grip"/></svg></summary>
                 <div class="popup move-menu"><form><button class="btn" type="button" aria-label="Move 'Order new bike light' up">Move up</button></form></div></details>
             </div>
           </li>
@@ -403,8 +431,8 @@
             <div class="row-body"><div class="row-title">Renew bus pass</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Renew bus pass'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Renew bus pass'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Renew bus pass'"><svg><use href="#i-grip"/></svg></summary></details>
+              <details class="row-edit" role="group" aria-label="Edit 'Renew bus pass'"><summary class="btn icon-btn" aria-label="Edit 'Renew bus pass'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Renew bus pass'"><summary class="btn icon-btn handle" aria-label="Move 'Renew bus pass'"><svg><use href="#i-grip"/></svg></summary></details>
             </div>
           </li>
           <li class="row">
@@ -412,13 +440,13 @@
             <div class="row-body"><div class="row-title">Return library books on Friday</div><div class="row-meta">Due 12 Dec 2026</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books on Friday'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Return library books on Friday'"><svg><use href="#i-edit"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Return library books on Friday'" open><summary class="btn icon-btn" aria-label="Edit 'Return library books on Friday'"><svg><use href="#i-edit"/></svg></summary>
                 <form class="edit-form">
                   <div class="field"><label class="field-label" for="e1a">Title</label><input class="input" id="e1a" type="text" value="Return library books on Friday"></div>
                   <div class="field edit-date"><label class="field-label" for="e1b">Due date</label><input class="input" id="e1b" type="date" value="2026-12-12"></div>
                   <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
                 </form></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Return library books on Friday'"><svg><use href="#i-grip"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Return library books on Friday'"><summary class="btn icon-btn handle" aria-label="Move 'Return library books on Friday'"><svg><use href="#i-grip"/></svg></summary></details>
             </div>
           </li>
           <li class="row">
@@ -426,8 +454,8 @@
             <div class="row-body"><div class="row-title">Defrost the freezer</div><div class="row-meta">Due 20 Dec 2026</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Defrost the freezer'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Defrost the freezer'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Defrost the freezer'"><svg><use href="#i-grip"/></svg></summary></details>
+              <details class="row-edit" role="group" aria-label="Edit 'Defrost the freezer'"><summary class="btn icon-btn" aria-label="Edit 'Defrost the freezer'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Defrost the freezer'"><summary class="btn icon-btn handle" aria-label="Move 'Defrost the freezer'"><svg><use href="#i-grip"/></svg></summary></details>
             </div>
           </li>
         </ul>
@@ -440,13 +468,13 @@
             <div class="row-body"><div class="row-title">Return library books</div><div class="row-meta">Due 12 Dec 2026</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Return library books'" open><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary>
                 <form class="edit-form">
                   <div class="field"><label class="field-label" for="e3a">Title</label><input class="input" id="e3a" type="text" value="" aria-invalid="true" aria-describedby="e3a-err"><p class="field-error" id="e3a-err">Enter 1–200 characters.</p></div>
                   <div class="field edit-date"><label class="field-label" for="e3b">Due date</label><input class="input" id="e3b" type="date" value="2026-12-12"></div>
                   <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
                 </form></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Return library books'"><summary class="btn icon-btn handle" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary></details>
             </div>
           </li>
         </ul>
@@ -459,14 +487,14 @@
             <div class="row-body"><div class="row-title">Return library books</div><div class="row-meta">Due 12 Dec 2026</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Return library books'" open><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary>
                 <form class="edit-form">
                   <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div>
                   <div class="field"><label class="field-label" for="e5a">Title</label><div class="field-row"><input class="input" id="e5a" type="text" value="Return library books and pay the fine" aria-describedby="e5a-cur"><p class="field-current" id="e5a-cur">Current value: <b>Return library books</b></p></div></div>
                   <div class="field edit-date"><label class="field-label" for="e5b">Due date</label><input class="input" id="e5b" type="date" value="2026-12-12"></div>
                   <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
                 </form></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Return library books'"><summary class="btn icon-btn handle" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary></details>
             </div>
           </li>
         </ul>
@@ -479,13 +507,13 @@
             <div class="row-body"><div class="row-title">Water the plants</div><div class="row-meta">Due 15 Dec 2026</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Water the plants'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Water the plants'"><svg><use href="#i-edit"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Water the plants'" open><summary class="btn icon-btn" aria-label="Edit 'Water the plants'"><svg><use href="#i-edit"/></svg></summary>
                 <form class="edit-form">
                   <div class="field"><label class="field-label" for="e7a">Title</label><input class="input" id="e7a" type="text" value="Water the plants"></div>
                   <div class="field edit-date"><label class="field-label" for="e7b">Due date</label><input class="input" id="e7b" type="date" value="2026-12-15"></div>
                   <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
                 </form></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Water the plants'"><svg><use href="#i-grip"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Water the plants'"><summary class="btn icon-btn handle" aria-label="Move 'Water the plants'"><svg><use href="#i-grip"/></svg></summary></details>
             </div>
           </li>
         </ul></div>
@@ -502,8 +530,8 @@
             <div class="row-body"><div class="row-title">Pay electricity bill</div><div class="row-meta">Due 1 Dec 2026</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Pay electricity bill'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Pay electricity bill'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Pay electricity bill'"><svg><use href="#i-grip"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Pay electricity bill'"><summary class="btn icon-btn" aria-label="Edit 'Pay electricity bill'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Pay electricity bill'"><summary class="btn icon-btn handle" aria-label="Move 'Pay electricity bill'"><svg><use href="#i-grip"/></svg></summary>
                 <div class="popup move-menu"><button class="btn" type="button">Move down</button></div></details>
             </div>
           </li>
@@ -512,8 +540,8 @@
             <div class="row-body"><div class="row-title">Take out recycling</div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Take out recycling'"><svg><use href="#i-del"/></svg></button></form>
-              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Take out recycling'"><svg><use href="#i-edit"/></svg></summary></details>
-              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Take out recycling'"><svg><use href="#i-grip"/></svg></summary>
+              <details class="row-edit" role="group" aria-label="Edit 'Take out recycling'"><summary class="btn icon-btn" aria-label="Edit 'Take out recycling'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" role="group" aria-label="Move 'Take out recycling'"><summary class="btn icon-btn handle" aria-label="Move 'Take out recycling'"><svg><use href="#i-grip"/></svg></summary>
                 <div class="popup move-menu"><button class="btn" type="button">Move up</button></div></details>
             </div>
           </li>
@@ -589,7 +617,7 @@
         <div class="phone"><div class="page" style="padding-bottom: var(--spacing-4)">
           <form class="add" style="margin:0"><div class="add-fields">
             <label class="sr-only" for="p1">New todo</label><input class="input" id="p1" type="text" placeholder="Add a todo">
-            <span class="add-date-pop"><details class="pop-anchor"><summary class="btn icon-btn" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></summary>
+            <span class="add-date-pop"><details class="pop-anchor" role="group" aria-label="Add a due date"><summary class="btn icon-btn" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></summary>
               <div class="popup popup-up"><label class="field-label" for="p1d">Due date</label><input class="input" id="p1d" type="date"><button class="btn" type="button">Clear date</button></div></details></span>
             <button class="btn btn-primary" type="button">Add</button>
           </div></form>
@@ -600,7 +628,7 @@
         <div class="phone"><div class="page room-above" style="padding-bottom: var(--spacing-4)">
           <form class="add" style="margin:0"><div class="add-fields">
             <label class="sr-only" for="p2">New todo</label><input class="input" id="p2" type="text" value="Renew passport">
-            <span class="add-date-pop"><details class="pop-anchor" open><summary class="btn icon-btn" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></summary>
+            <span class="add-date-pop"><details class="pop-anchor" role="group" aria-label="Add a due date" open><summary class="btn icon-btn" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></summary>
               <div class="popup popup-up"><label class="field-label" for="p2d">Due date</label><input class="input" id="p2d" type="date" value="2026-12-18"><button class="btn" type="button">Clear date</button></div></details></span>
             <button class="btn btn-primary" type="button">Add</button>
           </div></form>
@@ -611,7 +639,7 @@
         <div class="phone"><div class="page" style="padding-bottom: var(--spacing-4)">
           <form class="add" style="margin:0"><div class="add-fields">
             <label class="sr-only" for="p3">New todo</label><input class="input" id="p3" type="text" value="Renew passport">
-            <span class="add-date-pop"><details class="pop-anchor"><summary class="btn icon-btn" aria-label="Due date: 18 Dec 2026, change"><svg><use href="#i-cal"/></svg></summary>
+            <span class="add-date-pop"><details class="pop-anchor" role="group" aria-label="Due date: 18 Dec 2026, change"><summary class="btn icon-btn" aria-label="Due date: 18 Dec 2026, change"><svg><use href="#i-cal"/></svg></summary>
               <div class="popup popup-up"><label class="field-label" for="p3d">Due date</label><input class="input" id="p3d" type="date" value="2026-12-18"><button class="btn" type="button">Clear date</button></div></details><span class="date-chosen" aria-hidden="true">18 Dec</span></span>
             <button class="btn btn-primary" type="button">Add</button>
           </div></form>

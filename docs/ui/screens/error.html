@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error: Todo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<section class="state" id="save-failed" aria-labelledby="save-failed-l">
+  <p class="state-label" id="save-failed-l">Error: <b>save failed</b> (R7; came from the list 'Home')</p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <main class="page">
+    <h1 class="big-head">Something went wrong.</h1>
+    <p class="lede">Nothing was saved.</p>
+    <a class="btn btn-primary" href="list.html">Back to Home</a>
+  </main>
+</section>
+
+<section class="state" id="not-found" aria-labelledby="not-found-l">
+  <p class="state-label" id="not-found-l">Error: <b>not found</b> (404, the same page for a missing id and another user's)</p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <h2 class="big-head">Not found</h2>
+    <p class="lede">There's nothing at this address.</p>
+    <a class="btn btn-primary" href="overview.html">Go to your lists</a>
+  </div>
+</section>
+</body>
+</html>

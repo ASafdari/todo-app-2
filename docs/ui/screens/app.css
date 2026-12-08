@@ -297,13 +297,17 @@ details[open] > summary.icon-btn:hover {
 /* ---------- Chips (list nav) ---------- */
 .chips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;              /* one line at every width; 50 lists scroll sideways */
+  overflow-x: auto;
+  scrollbar-width: thin;
   gap: var(--spacing-2);
   margin: 0 0 var(--spacing-5);
   padding: calc(var(--spacing-1) * 1.5);
 }
 .chip {
+  position: relative;             /* keeps the sr-only count inside the scroller */
   flex: none;
+  max-width: calc(var(--size-content) / 3);
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
@@ -326,6 +330,8 @@ details[open] > summary.icon-btn:hover {
   border-radius: 50%;
   background: var(--note, var(--color-note-lavender));
 }
+.chip-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chip-dot, .chip-count { flex: none; }
 .chip-count { color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
 .chip[aria-current] .chip-count { color: var(--color-on-brand-muted); }
 
@@ -591,7 +597,6 @@ details[open] > summary.icon-btn:hover {
   .top { padding: var(--spacing-4) var(--spacing-4) var(--spacing-2); gap: var(--spacing-2); }
   .brand { font-size: calc(var(--text-3xl) - var(--spacing-1) / 2); gap: var(--spacing-2); }
   .page { padding: var(--spacing-4) var(--spacing-4) var(--spacing-7); }
-  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   .note { padding: var(--spacing-4) var(--spacing-5); }
   .note-title { font-size: var(--text-5xl); }
   .row {

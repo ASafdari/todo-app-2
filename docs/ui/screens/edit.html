@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit: Todo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5v.01"/></g></symbol>
+</svg>
+
+<main class="screen">
+  <h1 class="screen-title display">Edit</h1>
+  <div class="states">
+
+    <section class="state" id="s-edit-todo" aria-labelledby="s-edit-todo-h">
+      <div class="state-head"><h2 class="state-name" id="s-edit-todo-h">Edit a todo</h2>
+        <p class="state-ids">The Edit disclosure open under its row, title and date prefilled; later rows move down. AC-024, J4</p></div>
+      <div class="frame" data-state="edit-todo"></div>
+    </section>
+
+    <section class="state" id="s-edit-title-error" aria-labelledby="s-edit-title-error-h">
+      <div class="state-head"><h2 class="state-name" id="s-edit-title-error-h">Edit: title error</h2>
+        <p class="state-ids">Title emptied; the disclosure stays open with the error. R1, R2</p></div>
+      <div class="frame" data-state="edit-title-error"></div>
+    </section>
+
+    <section class="state" id="s-edit-cc-error" aria-labelledby="s-edit-cc-error-h">
+      <div class="state-head"><h2 class="state-name" id="s-edit-cc-error-h">Edit: control characters</h2>
+        <p class="state-ids">A pasted tab in the title. R1</p></div>
+      <div class="frame" data-state="edit-cc-error"></div>
+    </section>
+
+    <section class="state" id="s-edit-date-error" aria-labelledby="s-edit-date-error-h">
+      <div class="state-head"><h2 class="state-name" id="s-edit-date-error-h">Edit: due-date error</h2>
+        <p class="state-ids">A year typed as 0212. AC-023</p></div>
+      <div class="frame" data-state="edit-date-error"></div>
+    </section>
+
+    <section class="state" id="s-edit-stale" aria-labelledby="s-edit-stale-h">
+      <div class="state-head"><h2 class="state-name" id="s-edit-stale-h">Edit: changed elsewhere</h2>
+        <p class="state-ids">The title changed in another tab; your input is kept and the current value shown beside it. R6</p></div>
+      <div class="frame" data-state="edit-stale"></div>
+    </section>
+
+    <section class="state" id="s-edit-done" aria-labelledby="s-edit-done-h">
+      <div class="state-head"><h2 class="state-name" id="s-edit-done-h">Edit a completed todo</h2>
+        <p class="state-ids">Done rows keep edit, delete and the handle. AC-024, AC-027</p></div>
+      <div class="frame" data-state="edit-done"></div>
+    </section>
+
+    <section class="state" id="s-flash-updated" aria-labelledby="s-flash-updated-h">
+      <div class="state-head"><h2 class="state-name" id="s-flash-updated-h">Flash: todo updated</h2>
+        <p class="state-ids">After Save: the row shows the new values. R5, J4</p></div>
+      <div class="frame" data-state="flash-updated"></div>
+    </section>
+
+    <section class="state" id="s-rename" aria-labelledby="s-rename-h">
+      <div class="state-head"><h2 class="state-name" id="s-rename-h">Rename a list</h2>
+        <p class="state-ids">The pencil on the list&#x27;s note opens the name field under it. AC-014, J4</p></div>
+      <div class="frame" data-state="rename"></div>
+    </section>
+
+    <section class="state" id="s-flash-renamed" aria-labelledby="s-flash-renamed-h">
+      <div class="state-head"><h2 class="state-name" id="s-flash-renamed-h">Flash: list renamed</h2>
+        <p class="state-ids">After Save: the note and its chip show the new name. Copy provisional, with the owner. AC-014, R5</p></div>
+      <div class="frame" data-state="flash-renamed"></div>
+    </section>
+
+    <section class="state" id="s-rename-error" aria-labelledby="s-rename-error-h">
+      <div class="state-head"><h2 class="state-name" id="s-rename-error-h">Rename: name error</h2>
+        <p class="state-ids">Name emptied. AC-013, R1</p></div>
+      <div class="frame" data-state="rename-error"></div>
+    </section>
+
+    <section class="state" id="s-rename-stale" aria-labelledby="s-rename-stale-h">
+      <div class="state-head"><h2 class="state-name" id="s-rename-stale-h">Rename: changed elsewhere</h2>
+        <p class="state-ids">The list was renamed to House in another tab; your input is kept. R6</p></div>
+      <div class="frame" data-state="rename-stale"></div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var icon = function (id, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#i-' + id + '"/></svg>'; };
+  var uid = 0;
+  var nid = function (p) { uid += 1; return p + '-' + uid; };
+  var NOTES = ['lavender', 'mint', 'sky', 'peach'];
+  var TODAY = '2026-12-08';
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var fmt = function (iso, noYear) { var p = iso.split('-'); return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1] + (noYear ? '' : ' ' + p[0]); };
+  var q = function (s) { return "'" + esc(s) + "'"; };
+
+  // ---------- Sample data (today is 8 Dec 2026) ----------
+  var LISTS = [
+    { name: 'Home', open: 5 },
+    { name: 'Work', open: 12 },
+    { name: 'Groceries', open: 8 },
+    { name: 'Garden', open: 0 },
+    { name: 'Trip to Lisbon', open: 4 }
+  ];
+  var HOME_OPEN = [
+    { t: 'Buy milk' },
+    { t: 'Call the plumber about the kitchen tap', due: '2026-12-07' },
+    { t: 'Return library books', due: '2026-12-12' },
+    { t: 'Book dentist appointment' },
+    { t: 'Water the plants' }
+  ];
+  var HOME_DONE = [
+    { t: 'Pay electricity bill', due: '2026-12-01' },
+    { t: 'Take out recycling' },
+    { t: 'Order new bike light' }
+  ];
+  var LISBON_OPEN = [
+    { t: 'Renew passport', due: '2026-12-02' },
+    { t: 'Book airport transfer', due: '2026-12-05' },
+    { t: 'Buy travel adapter', due: '2026-12-18' },
+    { t: 'Print the hostel booking' }
+  ];
+  var GARDEN_DONE = ['Plant the tulip bulbs', 'Rake the leaves', 'Clean the gutters', 'Cut back the roses', 'Store the hose', 'Cover the garden furniture', 'Sharpen the mower blade']
+    .map(function (t) { return { t: t }; });
+  var WORK_OPEN = ['Send the Q4 report to Priya', 'Book the team lunch', 'Review the onboarding guide', 'Reply to the auditors', 'Update the holiday rota',
+    'Order a new monitor', 'Prepare the January kick-off slides', 'Renew the conference tickets', 'Fix the broken link in the handbook',
+    'Collect feedback on the pilot', 'Archive the old project folders', 'Plan the one-to-ones']
+    .map(function (t, i) { return i === 0 ? { t: t, due: '2026-12-11' } : { t: t }; });
+  var without = function (arr, t) { return arr.filter(function (x) { return x.t !== t; }); };
+  var LONG_TODO = 'Sort the winter clothes into keep and donate piles, wash the jumpers that smell of the loft, take the donate bag to the charity shop on Saturday morning, and put the summer things in the vacuum bags.';
+
+  var STATES = {
+    'default': { list: 'Home', open: HOME_OPEN, done: HOME_DONE },
+    'empty': { list: 'Birthday party', extraList: true, open: [], done: [], add: { autofocus: true } },
+    'all-done': { list: 'Garden', open: [], done: GARDEN_DONE },
+    'show-done': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, showDone: true },
+    'overdue': { list: 'Trip to Lisbon', open: LISBON_OPEN, done: [] },
+    'long': { list: 'Home', open: HOME_OPEN.slice(0, 3).concat([{ t: LONG_TODO }]), done: HOME_DONE },
+    'limit': { list: 'Work', open: WORK_OPEN, done: new Array(488), add: { value: 'Book the venue for the party', limit: 'A list can hold at most 500 todos.' } },
+    'add-title-error': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, add: { value: '', error: 'Enter 1–200 characters.' } },
+    'add-date-error': { list: 'Trip to Lisbon', open: LISBON_OPEN, done: [], add: { value: 'Check in online', date: '0202-12-20', dateError: 'Enter a date between 1900-01-01 and 9999-12-31.', popOpen: true } },
+    'stale-move': { list: 'Home', open: [HOME_OPEN[1], HOME_OPEN[0], HOME_OPEN[2], HOME_OPEN[3], HOME_OPEN[4]], done: HOME_DONE, stale: true, moveOpen: 'Buy milk' },
+    'flash-added': { list: 'Home', open: HOME_OPEN.concat([{ t: 'Buy oat milk' }]), done: HOME_DONE, highlight: 'Buy oat milk', addFlash: 'Todo added' },
+    'flash-done': { list: 'Home', open: without(HOME_OPEN, 'Buy milk'), done: [{ t: 'Buy milk' }].concat(HOME_DONE), flash: { text: "'Buy milk' marked done" } },
+    'flash-deleted': { list: 'Home', open: without(HOME_OPEN, 'Buy milk'), done: HOME_DONE, flash: { text: 'Todo deleted: Buy milk', undo: true } },
+    'flash-restored': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, flash: { text: 'Todo restored' }, highlight: 'Buy milk' },
+    'flash-renamed': { list: 'Home and garden', renamedFrom: 'Home', open: HOME_OPEN, done: HOME_DONE, flash: { text: 'List renamed' } },
+    'flash-late-undo': { list: 'Home', open: without(HOME_OPEN, 'Buy milk'), done: HOME_DONE, flash: { text: 'This can no longer be undone.', notice: true } },
+    'flash-updated': { list: 'Home', open: [HOME_OPEN[0], HOME_OPEN[1], { t: 'Return library books and pay the fine', due: '2026-12-12' }, HOME_OPEN[3], HOME_OPEN[4]], done: HOME_DONE, flash: { text: 'Todo updated' }, highlight: 'Return library books and pay the fine' },
+    // Edit (J4)
+    'edit-todo': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, edit: { t: 'Return library books' } },
+    'edit-title-error': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, edit: { t: 'Return library books', value: '', error: 'Enter 1–200 characters.' } },
+    'edit-cc-error': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, edit: { t: 'Water the plants', value: 'Water the plants\tand the herbs', error: 'Remove line breaks and control characters.' } },
+    'edit-date-error': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, edit: { t: 'Return library books', date: '0212-12-12', dateError: 'Enter a date between 1900-01-01 and 9999-12-31.' } },
+    'edit-stale': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, edit: { t: 'Return library books', value: 'Return library books and pay the fine', current: 'Return library books' } },
+    'edit-done': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, showDone: true, edit: { t: 'Take out recycling' } },
+    'rename': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, rename: {} },
+    'rename-error': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, rename: { value: '', error: 'Enter 1–200 characters.' } },
+    'rename-stale': { list: 'House', shown: 'House', open: HOME_OPEN, done: HOME_DONE, rename: { value: 'Home and garden', current: 'House' } }
+  };
+
+  // ---------- Markup ----------
+  function header() {
+    return '<a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true">' + icon('check') + '</span>Todo</a>'
+      + '<span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>'
+      + '<form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>';
+  }
+
+  function lists(st) {
+    var all = LISTS.map(function (l, i) { return { name: l.name, open: l.open, note: NOTES[i % 4] }; });
+    if (st.extraList) all.push({ name: st.list, open: 0, note: NOTES[all.length % 4] });
+    if (st.list === 'House' || st.renamedFrom) all[0].name = st.list;
+    return all;
+  }
+
+  function chips(st, all) {
+    return '<a class="chip" href="overview.html">All lists</a>' + all.map(function (l, i) {
+      var cur = l.name === st.list;
+      return '<a class="chip note-' + l.note + '" href="' + (i === 0 ? 'list.html' : '#') + '"' + (cur ? ' aria-current="page"' : '') + '>'
+        + '<span class="chip-dot" aria-hidden="true"></span><span class="chip-name">' + esc(l.name) + '</span> <span class="chip-count">' + (cur ? st.open.length : l.open) + '<span class="sr-only"> open</span></span></a>';
+    }).join('');
+  }
+
+  function moveMenu(t, i, n) {
+    return (i > 0 ? '<form method="post" data-act="up"><button class="btn" type="submit" aria-label="Move ' + q(t) + ' up">Move up</button></form>' : '')
+      + (i < n - 1 ? '<form method="post" data-act="down"><button class="btn" type="submit" aria-label="Move ' + q(t) + ' down">Move down</button></form>' : '');
+  }
+
+  function editForm(todo, e) {
+    e = e || {};
+    var a = nid('title'), b = nid('due');
+    var value = e.value !== undefined ? e.value : todo.t;
+    var date = e.date !== undefined ? e.date : (todo.due || '');
+    var titleAttrs = e.error ? ' aria-invalid="true" aria-describedby="' + a + '-err"' : (e.current ? ' aria-describedby="' + a + '-cur"' : '');
+    var titleField = e.current
+      ? '<div class="field-row"><input class="input" id="' + a + '" name="title" type="text" value="' + esc(value) + '"' + titleAttrs + '><p class="field-current" id="' + a + '-cur">Current value: <b>' + esc(e.current) + '</b></p></div>'
+      : '<input class="input" id="' + a + '" name="title" type="text" value="' + esc(value) + '"' + titleAttrs + '>' + (e.error ? '<p class="field-error" id="' + a + '-err">' + esc(e.error) + '</p>' : '');
+    return '<form class="edit-form" method="post" data-act="edit">'
+      + (e.current ? '<div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + 'This changed elsewhere. Review and try again.</p></div>' : '')
+      + '<div class="field"><label class="field-label" for="' + a + '">Title</label>' + titleField + '</div>'
+      + '<div class="field edit-date"><label class="field-label" for="' + b + '">Due date</label><input class="input" id="' + b + '" name="due" type="date" value="' + esc(date) + '"'
+      + (e.dateError ? ' aria-invalid="true" aria-describedby="' + b + '-err"' : '') + '>' + (e.dateError ? '<p class="field-error" id="' + b + '-err">' + esc(e.dateError) + '</p>' : '') + '</div>'
+      + '<div class="confirm-bar"><a class="btn btn-plain" href="list.html" data-cancel>Cancel</a><button class="btn btn-primary" type="submit">Save</button></div></form>';
+  }
+
+  function row(todo, i, n, done, st) {
+    var t = todo.t;
+    var overdue = !done && todo.due && todo.due < TODAY;
+    var meta = todo.due ? '<div class="row-meta">Due ' + fmt(todo.due) + (overdue ? ' <span class="badge">Overdue</span>' : '') + '</div>' : '';
+    var edit = st.edit && st.edit.t === t ? st.edit : null;
+    return '<li class="row' + (done ? ' row-done' : '') + (st.highlight === t ? ' row-highlight' : '') + '" data-title="' + esc(t) + '">'
+      + '<form method="post" data-act="toggle"><button class="check" type="submit"' + (done ? ' data-done' : '') + ' aria-label="Mark ' + q(t) + (done ? ' not done' : ' done') + '">' + icon('check') + '</button></form>'
+      + '<div class="row-body"><div class="row-title">' + esc(t) + '</div>' + meta + '</div>'
+      + '<div class="row-actions">'
+      + '<form method="post" data-act="delete"><button class="btn icon-btn icon-btn-danger" type="submit" aria-label="Delete ' + q(t) + '">' + icon('del') + '</button></form>'
+      + '<details class="row-edit"' + (edit ? ' open' : '') + '><summary class="btn icon-btn" aria-label="Edit ' + q(t) + '">' + icon('edit') + '</summary>' + editForm(todo, edit) + '</details>'
+      + '<details class="pop-anchor" aria-label="Move ' + q(t) + '"' + (st.moveOpen === t ? ' open' : '') + '><summary class="btn icon-btn handle" aria-label="Move ' + q(t) + '">' + icon('grip') + '</summary>'
+      + '<div class="popup move-menu">' + moveMenu(t, i, n) + '</div></details>'
+      + '</div></li>';
+  }
+
+  function note(st, all) {
+    var l = all.filter(function (x) { return x.name === st.list; })[0];
+    var od = st.open.filter(function (x) { return x.due && x.due < TODAY; }).length;
+    var r = st.rename;
+    var a = nid('list-name');
+    var value = r && r.value !== undefined ? r.value : st.list;
+    var attrs = r && r.error ? ' aria-invalid="true" aria-describedby="' + a + '-err"' : (r && r.current ? ' aria-describedby="' + a + '-cur"' : '');
+    var field = r && r.current
+      ? '<div class="field-row"><input class="input" id="' + a + '" name="name" type="text" value="' + esc(value) + '"' + attrs + '><p class="field-current" id="' + a + '-cur">Current value: <b>' + esc(r.current) + '</b></p></div>'
+      : '<input class="input" id="' + a + '" name="name" type="text" value="' + esc(value) + '"' + attrs + '>' + (r && r.error ? '<p class="field-error" id="' + a + '-err">' + esc(r.error) + '</p>' : '');
+    return '<div class="note-wrap"><div class="note note-' + l.note + '"><h3 class="note-title">' + esc(st.list) + '</h3>'
+      + '<p class="note-sub">' + st.open.length + ' open' + (od ? ', <span class="note-overdue">' + od + ' overdue</span>' : '') + '</p></div>'
+      + '<details class="note-edit"' + (r ? ' open' : '') + '><summary class="btn icon-btn" aria-label="Rename ' + q(st.list) + '">' + icon('edit') + '</summary>'
+      + '<form class="edit-form" method="post" data-act="rename">'
+      + (r && r.current ? '<div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + 'This changed elsewhere. Review and try again.</p></div>' : '')
+      + '<div class="field"><label class="field-label" for="' + a + '">List name</label>' + field + '</div>'
+      + '<div class="confirm-bar"><a class="btn btn-plain" href="list.html" data-cancel>Cancel</a><button class="btn btn-primary" type="submit">Save</button></div></form></details></div>';
+  }
+
+  function actions(st) {
+    return '<div class="actions">'
+      + (st.open.length ? '<a class="btn" href="confirm.html#mark-done">Mark all done</a>' : '')
+      + (st.done.length ? '<a class="btn" href="confirm.html#clear-done">Clear completed</a>' : '')
+      + '<a class="btn btn-danger" href="confirm.html#delete-list">Delete list</a></div>';
+  }
+
+  function addForm(st) {
+    var o = st.add || {};
+    var a = nid('new-todo'), d = nid('due'), p = nid('due-phone'), err = nid('add-err'), derr = nid('add-date-err');
+    var titleAttrs = (o.value !== undefined ? ' value="' + esc(o.value) + '"' : '')
+      + (o.error ? ' aria-invalid="true" aria-describedby="' + err + '"' : '') + (o.limit ? ' aria-describedby="' + err + '"' : '')
+      + (o.autofocus ? ' autofocus' : '');
+    var dateAttrs = function (id) { return ' id="' + id + '" name="due" type="date"' + (o.date ? ' value="' + o.date + '"' : '') + (o.dateError ? ' aria-invalid="true" aria-describedby="' + derr + '"' : ''); };
+    var chosen = o.date ? fmt(o.date) : '';
+    return '<form class="add" id="add" method="post" data-act="add"><div class="add-fields">'
+      + '<label class="sr-only" for="' + a + '">New todo</label><input class="input" id="' + a + '" name="title" type="text" placeholder="Add a todo"' + titleAttrs + '>'
+      + '<span class="add-date"><label class="sr-only" for="' + d + '">Due date</label><input class="input"' + dateAttrs(d) + '></span>'
+      + '<span class="add-date-pop"><details class="pop-anchor"' + (o.popOpen ? ' open' : '') + '><summary class="btn icon-btn" aria-label="' + (chosen ? 'Due date: ' + chosen + ', change' : 'Add a due date') + '">' + icon('cal') + '</summary>'
+      + '<div class="popup popup-up"><label class="field-label" for="' + p + '">Due date</label><input class="input"' + dateAttrs(p) + '><button class="btn" type="button" data-clear-date>Clear date</button></div></details>'
+      + (chosen && !o.dateError ? '<span class="date-chosen" aria-hidden="true">' + fmt(o.date, true) + '</span>' : '') + '</span>'
+      + '<button class="btn btn-primary" type="submit">Add</button></div>'
+      + (o.error ? '<p class="field-error" id="' + err + '">' + esc(o.error) + '</p>' : '')
+      + (o.dateError ? '<p class="field-error" id="' + derr + '">' + esc(o.dateError) + '</p>' : '')
+      + (o.limit ? '<p class="form-error" id="' + err + '">' + icon('alert', 'icon') + esc(o.limit) + '</p>' : '')
+      + '</form>';
+  }
+
+  function completed(st) {
+    var n = st.done.length;
+    if (!n) return '';
+    if (!st.showDone) return '<a class="more" href="list.html#s-show-done" data-show-done>Show ' + n + ' completed</a>';
+    return '<div class="done-group"><h4 class="done-head">Completed</h4><ul class="rows" aria-label="Completed todos">'
+      + st.done.map(function (td, i) { return row(td, i, n, true, st); }).join('')
+      + '</ul><a class="more" href="list.html#s-default" data-hide-done>Hide ' + n + ' completed</a></div>';
+  }
+
+  function flash(f) {
+    return '<div class="flash flash-top' + (f.notice ? ' flash-notice' : '') + '" role="status"><span class="flash-text">' + esc(f.text) + '</span>'
+      + (f.undo ? '<form method="post" data-act="undo"><button class="btn btn-small" type="submit">Undo</button></form>' : '') + '</div>';
+  }
+
+  function page(st) {
+    var all = lists(st);
+    var n = st.open.length;
+    return '<header class="top">' + header() + '</header><div class="page">'
+      + '<nav class="chips" aria-label="Lists">' + chips(st, all) + '</nav>'
+      + (st.flash ? flash(st.flash) : '')
+      + (st.stale ? '<div class="stale stale-top" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + 'This changed elsewhere. Review and try again.</p></div>' : '')
+      + note(st, all)
+      + actions(st)
+      + (!n && !st.done.length ? '<div class="empty"><h4 class="empty-title">No todos yet</h4><p class="empty-text">Type your first todo in the field below, then press Enter.</p></div>' : '')
+      + (n ? '<ul class="rows" aria-label="Open todos">' + st.open.map(function (td, i) { return row(td, i, n, false, st); }).join('') + '</ul>' : '')
+      + (st.addFlash ? '<div class="flash add-flash" role="status"><span class="flash-text">' + esc(st.addFlash) + '</span></div>' : '')
+      + addForm(st)
+      + completed(st)
+      + '</div>';
+  }
+
+  $$('[data-state]').forEach(function (frame) {
+    var st = STATES[frame.getAttribute('data-state')];
+    frame.innerHTML = page(st);
+    frame._st = st;
+  });
+  var af = document.querySelector('[autofocus]');
+  if (af) af.focus({ preventScroll: true });
+
+  // ---------- Clickable: the reload each form would cause ----------
+  function refreshMenus(ul) {
+    var rows = $$(':scope > .row', ul);
+    rows.forEach(function (r, i) { r.querySelector('.move-menu').innerHTML = moveMenu(r.getAttribute('data-title'), i, rows.length); });
+  }
+  function counts(pg) {
+    var ul = pg.querySelector('.rows[aria-label="Open todos"]');
+    var n = ul ? ul.children.length : 0;
+    var od = ul ? $$('.badge', ul).length : 0;
+    pg.querySelector('.note-sub').innerHTML = n + ' open' + (od ? ', <span class="note-overdue">' + od + ' overdue</span>' : '');
+    var cur = pg.querySelector('.chip[aria-current] .chip-count');
+    if (cur) cur.innerHTML = n + '<span class="sr-only"> open</span>';
+  }
+  function topFlash(pg, html) {
+    $$('.flash, .stale-top', pg).forEach(function (f) { f.remove(); });
+    pg.querySelector('.chips').insertAdjacentHTML('afterend', html);
+  }
+  function setMore(pg, delta) {
+    var more = pg.querySelector('[data-show-done]');
+    if (more) { var n = Number(more.textContent.match(/\d+/)[0]) + delta; more.textContent = 'Show ' + n + ' completed'; return; }
+    if (!pg.querySelector('.done-group')) pg.querySelector('.add').insertAdjacentHTML('afterend', '<a class="more" href="list.html#s-show-done" data-show-done>Show ' + delta + ' completed</a>');
+  }
+
+  document.addEventListener('submit', function (e) {
+    var f = e.target, act = f.getAttribute('data-act');
+    if (!act) return;
+    e.preventDefault();
+    var pg = f.closest('.page');
+    var li = f.closest('.row');
+    var ul = li && li.parentElement;
+    if (act === 'add') {
+      var input = f.querySelector('input[name=title]'), t = input.value.trim();
+      if (!t) return;
+      var open = pg.querySelector('.rows[aria-label="Open todos"]');
+      if (!open) { open = document.createElement('ul'); open.className = 'rows'; open.setAttribute('aria-label', 'Open todos'); f.parentNode.insertBefore(open, f); }
+      var empty = pg.querySelector('.empty'); if (empty) empty.remove();
+      $$('.row-highlight', pg).forEach(function (r) { r.classList.remove('row-highlight'); });
+      var n = open.children.length;
+      open.insertAdjacentHTML('beforeend', row({ t: t }, n, n + 1, false, { highlight: t }));
+      refreshMenus(open);
+      input.value = '';
+      $$('.flash', pg).forEach(function (x) { x.remove(); });
+      f.insertAdjacentHTML('beforebegin', '<div class="flash add-flash" role="status"><span class="flash-text">Todo added</span></div>');
+      counts(pg);
+      f.scrollIntoView({ block: 'end' });
+    } else if (act === 'toggle' && li) {
+      var title = li.getAttribute('data-title');
+      var wasDone = li.classList.contains('row-done');
+      li.remove();
+      refreshMenus(ul);
+      if (!wasDone) setMore(pg, 1);
+      topFlash(pg, flash({ text: "'" + title + "' marked " + (wasDone ? 'not done' : 'done') }));
+      counts(pg);
+    } else if (act === 'delete' && li) {
+      var dt = li.getAttribute('data-title');
+      li.remove();
+      refreshMenus(ul);
+      topFlash(pg, flash({ text: 'Todo deleted: ' + dt, undo: true }));
+      counts(pg);
+    } else if ((act === 'up' || act === 'down') && li) {
+      if (act === 'up' && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+      if (act === 'down' && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+      refreshMenus(ul);
+      $$('.row-highlight', pg).forEach(function (r) { r.classList.remove('row-highlight'); });
+      li.classList.add('row-highlight');
+      li.querySelector('details.pop-anchor').open = true;
+      li.scrollIntoView({ block: 'center' });
+    } else if (act === 'edit' && li) {
+      var nt = f.querySelector('input[name=title]').value.trim();
+      if (nt) { li.querySelector('.row-title').textContent = nt; }
+      f.closest('details').open = false;
+      topFlash(pg, flash({ text: 'Todo updated' }));
+    } else if (act === 'rename') {
+      var nn = f.querySelector('input[name=name]').value.trim();
+      if (nn) { pg.querySelector('.note-title').textContent = nn; pg.querySelector('.chip[aria-current] .chip-name').textContent = nn; }
+      f.closest('details').open = false;
+      topFlash(pg, flash({ text: 'List renamed' }));
+    } else if (act === 'undo') {
+      topFlash(pg, flash({ text: 'Todo restored' }));
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-cancel]');
+    if (c) { e.preventDefault(); c.closest('details').open = false; return; }
+    var clr = e.target.closest('[data-clear-date]');
+    if (clr) {
+      var pop = clr.closest('.add-date-pop');
+      clr.parentNode.querySelector('input').value = '';
+      var ch = pop.querySelector('.date-chosen'); if (ch) ch.remove();
+      pop.querySelector('summary').setAttribute('aria-label', 'Add a due date');
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var inp = e.target;
+    var pop = inp.closest && inp.closest('.add-date-pop');
+    if (!pop || !inp.value) return;
+    var ch = pop.querySelector('.date-chosen');
+    if (!ch) { pop.insertAdjacentHTML('beforeend', '<span class="date-chosen" aria-hidden="true"></span>'); ch = pop.querySelector('.date-chosen'); }
+    ch.textContent = fmt(inp.value, true);
+    pop.querySelector('summary').setAttribute('aria-label', 'Due date: ' + fmt(inp.value) + ', change');
+  });
+})();
+</script>
+</body>
+</html>

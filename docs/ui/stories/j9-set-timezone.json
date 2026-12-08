@@ -1,0 +1,33 @@
+{
+  "target": "screens/settings.html",
+  "budget": 3,
+  "width": 390,
+  "steps": [
+    {
+      "name": "open-settings",
+      "do": [],
+      "expect": [
+        { "selector": "role=region[name=\"Settings: default\"] >> role=combobox[name=\"Timezone\"]", "value": "UTC" }
+      ]
+    },
+    {
+      "name": "choose-amsterdam",
+      "do": [
+        { "select": "role=region[name=\"Settings: default\"] >> role=combobox[name=\"Timezone\"]", "value": "Europe/Amsterdam" }
+      ],
+      "expect": [
+        { "selector": "role=region[name=\"Settings: default\"] >> role=combobox[name=\"Timezone\"]", "value": "Europe/Amsterdam" }
+      ]
+    },
+    {
+      "name": "save",
+      "do": [
+        { "click": "role=region[name=\"Settings: default\"] >> role=button[name=\"Save\"]" }
+      ],
+      "expect": [
+        { "selector": "role=region[name=\"Settings: default\"] >> role=status", "text": "Settings saved" },
+        { "selector": "role=region[name=\"Settings: default\"] >> role=combobox[name=\"Timezone\"]", "value": "Europe/Amsterdam" }
+      ]
+    }
+  ]
+}

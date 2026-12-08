@@ -1,0 +1,35 @@
+{
+  "target": "screens/overview.html",
+  "budget": 1,
+  "width": 390,
+  "steps": [
+    {
+      "name": "overview",
+      "do": [],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=list[name=\"Your lists\"] >> role=link[name=/^Home /]",
+          "text": "1 overdue"
+        }
+      ]
+    },
+    {
+      "name": "open-home",
+      "do": [
+        {
+          "click": "role=region[name=\"Default\"] >> role=list[name=\"Your lists\"] >> role=link[name=/^Home /]"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=heading[name=\"Home\"]",
+          "visible": true
+        },
+        {
+          "selector": "role=region[name=\"Default\"] >> role=list[name=\"Open todos\"]",
+          "text": "Overdue"
+        }
+      ]
+    }
+  ]
+}

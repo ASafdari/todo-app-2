@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed out: Todo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- Public page (R8): no session, so the header shows the brand only. The
+     "Sign in again" link goes to Keycloak's sign-in (out of scope here). -->
+
+<section class="state" id="signed-out" aria-labelledby="signed-out-l">
+  <p class="state-label" id="signed-out-l">Signed out: <b>default</b></p>
+  <header class="top">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</span>
+  </header>
+  <main class="page">
+    <h1 class="big-head">You're signed out.</h1>
+    <a class="btn btn-primary" href="overview.html">Sign in again</a>
+    <div class="desk" aria-hidden="true"><span class="desk-note note-lavender"></span><span class="desk-note note-mint"></span></div>
+  </main>
+</section>
+
+<section class="state" id="keycloak" aria-labelledby="keycloak-l">
+  <p class="state-label" id="keycloak-l">Signed out: <b>Keycloak unreachable</b></p>
+  <header class="top">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</span>
+  </header>
+  <div class="page">
+    <div class="flash flash-notice" role="status"><span class="flash-text">You may still be signed in to Keycloak.</span></div>
+    <h2 class="big-head">You're signed out.</h2>
+    <a class="btn btn-primary" href="overview.html">Sign in again</a>
+    <div class="desk" aria-hidden="true"><span class="desk-note note-sky"></span><span class="desk-note note-peach"></span></div>
+  </div>
+</section>
+
+<section class="state" id="data-deleted" aria-labelledby="data-deleted-l">
+  <p class="state-label" id="data-deleted-l">Signed out: <b>after Delete my data</b></p>
+  <header class="top">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</span>
+  </header>
+  <div class="page">
+    <div class="flash flash-notice" role="status"><span class="flash-text">Your data was deleted.</span></div>
+    <h2 class="big-head">You're signed out.</h2>
+    <a class="btn btn-primary" href="overview.html">Sign in again</a>
+    <div class="desk" aria-hidden="true"><span class="desk-note note-lavender"></span><span class="desk-note note-mint"></span></div>
+  </div>
+</section>
+</body>
+</html>

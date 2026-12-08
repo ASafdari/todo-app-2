@@ -1,0 +1,67 @@
+{
+  "target": "screens/list.html",
+  "budget": 4,
+  "width": 390,
+  "steps": [
+    {
+      "name": "open-handle",
+      "do": [
+        {
+          "click": "role=region[name=\"Default\"] >> role=list[name=\"Open todos\"] >> role=listitem >> nth=0 >> role=group[name=\"Move 'Buy milk'\"]"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=button[name=\"Move 'Buy milk' down\"]",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "move-1",
+      "do": [
+        {
+          "click": "role=region[name=\"Default\"] >> role=button[name=\"Move 'Buy milk' down\"]"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=list[name=\"Open todos\"] >> role=listitem >> nth=1",
+          "text": "Buy milk"
+        }
+      ]
+    },
+    {
+      "name": "move-2",
+      "do": [
+        {
+          "click": "role=region[name=\"Default\"] >> role=button[name=\"Move 'Buy milk' down\"]"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=list[name=\"Open todos\"] >> role=listitem >> nth=2",
+          "text": "Buy milk"
+        }
+      ]
+    },
+    {
+      "name": "move-3",
+      "do": [
+        {
+          "click": "role=region[name=\"Default\"] >> role=button[name=\"Move 'Buy milk' down\"]"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=list[name=\"Open todos\"] >> role=listitem >> nth=3",
+          "text": "Buy milk"
+        },
+        {
+          "selector": "role=region[name=\"Default\"] >> role=button[name=\"Move 'Buy milk' down\"]",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

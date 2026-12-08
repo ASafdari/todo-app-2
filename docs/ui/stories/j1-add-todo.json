@@ -1,0 +1,54 @@
+{
+  "target": "screens/list.html",
+  "budget": 2,
+  "width": 390,
+  "steps": [
+    {
+      "name": "open-list",
+      "do": [],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=textbox[name=\"New todo\"]",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "type-title",
+      "do": [
+        {
+          "fill": "role=region[name=\"Default\"] >> role=textbox[name=\"New todo\"]",
+          "value": "Buy oat milk"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=textbox[name=\"New todo\"]",
+          "value": "Buy oat milk"
+        }
+      ]
+    },
+    {
+      "name": "press-enter",
+      "do": [
+        {
+          "press": "Enter"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "role=region[name=\"Default\"] >> role=list[name=\"Open todos\"] >> role=listitem >> nth=-1",
+          "text": "Buy oat milk"
+        },
+        {
+          "selector": "role=region[name=\"Default\"] >> role=status",
+          "text": "Todo added"
+        },
+        {
+          "selector": "role=region[name=\"Default\"] >> role=textbox[name=\"New todo\"]",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

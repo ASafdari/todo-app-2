@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview: Todo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5v.01"/></g></symbol>
+</svg>
+
+<main class="screen">
+  <h1 class="screen-title display">Overview</h1>
+  <div class="states">
+
+    <!-- Default -->
+    <section class="state" id="s-default" aria-labelledby="s-default-h">
+      <div class="state-head"><h2 class="state-name" id="s-default-h">Default</h2>
+        <p class="state-ids">Five lists in manual order; Home has 1 overdue, Trip to Lisbon 2, Garden has nothing open. AC-004, AC-010</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="base"></nav>
+          <h3 class="headline lists-head" id="lists-default">Your lists</h3>
+          <div data-new-list></div>
+          <ul class="notes" aria-labelledby="lists-default" data-cards="base"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty -->
+    <section class="state" id="s-empty" aria-labelledby="s-empty-h">
+      <div class="state-head"><h2 class="state-name" id="s-empty-h">Empty: first sign-in</h2>
+        <p class="state-ids">No lists yet; the new-list field has focus. AC-002, AC-010</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="none"></nav>
+          <h3 class="headline lists-head">Your lists</h3>
+          <div class="empty"><h4 class="empty-title">No lists yet</h4><p class="empty-text">Name your first list in the field below, then press Enter.</p></div>
+          <div data-new-list data-autofocus></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overdue counts -->
+    <section class="state" id="s-overdue" aria-labelledby="s-overdue-h">
+      <div class="state-head"><h2 class="state-name" id="s-overdue-h">Overdue counts</h2>
+        <p class="state-ids">A count shows only above 0, always with the word. Trip to Lisbon: every open todo is overdue. AC-010, AC-050</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="overdue"></nav>
+          <h3 class="headline lists-head" id="lists-overdue">Your lists</h3>
+          <div data-new-list></div>
+          <ul class="notes" aria-labelledby="lists-overdue" data-cards="overdue"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- R1: length -->
+    <section class="state" id="s-err-len" aria-labelledby="s-err-len-h">
+      <div class="state-head"><h2 class="state-name" id="s-err-len-h">Name error: length</h2>
+        <p class="state-ids">Submitted empty (or over 200 characters); input kept, nothing saved. AC-013, R1, R2</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="base"></nav>
+          <h3 class="headline lists-head" id="lists-err-len">Your lists</h3>
+          <div data-new-list data-value="" data-error="Enter 1–200 characters."></div>
+          <ul class="notes" aria-labelledby="lists-err-len" data-cards="base"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- R1: control characters -->
+    <section class="state" id="s-err-cc" aria-labelledby="s-err-cc-h">
+      <div class="state-head"><h2 class="state-name" id="s-err-cc-h">Name error: control characters</h2>
+        <p class="state-ids">A pasted name holding a tab; input kept. AC-013, R1, R2</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="base"></nav>
+          <h3 class="headline lists-head" id="lists-err-cc">Your lists</h3>
+          <div data-new-list data-value="Weekend&#9;plans" data-error="Remove line breaks and control characters."></div>
+          <ul class="notes" aria-labelledby="lists-err-cc" data-cards="base"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stale list move -->
+    <section class="state" id="s-stale" aria-labelledby="s-stale-h">
+      <div class="state-head"><h2 class="state-name" id="s-stale-h">Stale list move</h2>
+        <p class="state-ids">Garden was moved up after lists changed in another tab; nothing moved, the current order is shown. R6, AC-040</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="stale"></nav>
+          <h3 class="headline lists-head" id="lists-stale">Your lists</h3>
+          <div data-new-list></div>
+          <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div>
+          <ul class="notes" aria-labelledby="lists-stale" data-cards="stale" data-open-move="Garden"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flash: created -->
+    <section class="state" id="s-created" aria-labelledby="s-created-h">
+      <div class="state-head"><h2 class="state-name" id="s-created-h">Flash: list created</h2>
+        <p class="state-ids">The new list is at the bottom of the order. AC-011, R5</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="created"></nav>
+          <div class="flash flash-top" role="status"><span class="flash-text">List created</span></div>
+          <h3 class="headline lists-head" id="lists-created">Your lists</h3>
+          <div data-new-list></div>
+          <ul class="notes" aria-labelledby="lists-created" data-cards="created"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flash: deleted -->
+    <section class="state" id="s-deleted" aria-labelledby="s-deleted-h">
+      <div class="state-head"><h2 class="state-name" id="s-deleted-h">Flash: list deleted</h2>
+        <p class="state-ids">After confirming Delete list on Work. AC-015, R5</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="deleted"></nav>
+          <div class="flash flash-top" role="status"><span class="flash-text">List deleted</span></div>
+          <h3 class="headline lists-head" id="lists-deleted">Your lists</h3>
+          <div data-new-list></div>
+          <ul class="notes" aria-labelledby="lists-deleted" data-cards="deleted"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gone -->
+    <section class="state" id="s-gone" aria-labelledby="s-gone-h">
+      <div class="state-head"><h2 class="state-name" id="s-gone-h">Item no longer exists</h2>
+        <p class="state-ids">The list was deleted in another tab before this rename was saved. R6</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="deleted"></nav>
+          <div class="flash flash-notice flash-top" role="status"><span class="flash-text">That item no longer exists.</span></div>
+          <h3 class="headline lists-head" id="lists-gone">Your lists</h3>
+          <div data-new-list></div>
+          <ul class="notes" aria-labelledby="lists-gone" data-cards="deleted"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Long name -->
+    <section class="state" id="s-long" aria-labelledby="s-long-h">
+      <div class="state-head"><h2 class="state-name" id="s-long-h">Long list name</h2>
+        <p class="state-ids">A 200-character name wraps on its note and is cut short on its chip. R1</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="long"></nav>
+          <h3 class="headline lists-head" id="lists-long">Your lists</h3>
+          <div data-new-list></div>
+          <ul class="notes" aria-labelledby="lists-long" data-cards="long"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 50 lists -->
+    <section class="state" id="s-limit" aria-labelledby="s-limit-h">
+      <div class="state-head"><h2 class="state-name" id="s-limit-h">At the 50-list limit</h2>
+        <p class="state-ids">A 51st list is refused; the name is kept. All 50 lists are shown. AC-012</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page">
+          <nav class="chips" aria-label="Lists" data-chips="fifty"></nav>
+          <h3 class="headline lists-head" id="lists-limit">Your lists</h3>
+          <div data-new-list data-value="Birthday party" data-limit="You can have at most 50 lists."></div>
+          <ul class="notes" aria-labelledby="lists-limit" data-cards="fifty"></ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var icon = function (id, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#i-' + id + '"/></svg>'; };
+  var uid = 0;
+  var nid = function (p) { uid += 1; return p + '-' + uid; };
+  var NOTES = ['lavender', 'mint', 'sky', 'peach'];
+
+  var LONG = 'Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.';
+  var BASE = [
+    { name: 'Home', open: 5, overdue: 1, href: 'list.html' },
+    { name: 'Work', open: 12 },
+    { name: 'Groceries', open: 8 },
+    { name: 'Garden', open: 0 },
+    { name: 'Trip to Lisbon', open: 4, overdue: 2 }
+  ];
+  var copy = function (a) { return a.map(function (l) { return Object.assign({}, l); }); };
+  var MORE = ['Reading', 'Recipes to try', 'Bike repairs', 'Christmas presents', 'Car', 'Tax return', 'Kitchen refit', 'Running plan',
+    'Films to watch', 'Gym', 'Birthday ideas', 'Podcast notes', 'Allotment', 'Insurance', 'Wedding in May', 'Spanish lessons', 'Laundry',
+    'Pet care', 'Doctor', 'Weekend jobs', 'Side project', 'Garage clear-out', 'Holiday packing', 'Board games', 'Library', 'Bills',
+    'Neighbours', 'School forms', 'Photo albums', 'Cleaning rota', 'Bathroom', 'Camping kit', 'Phone and laptop', 'Hiking routes',
+    'Plants to buy', 'Paperwork', 'Recycling', 'Online orders', 'Repairs to chase', 'Charity shop', 'Mum and Dad', 'Newsletter',
+    'Wardrobe', 'Swimming', 'Ideas'];
+  var fifty = copy(BASE).concat(MORE.map(function (n, i) { return { name: n, open: (i * 7) % 11 }; }));
+
+  var SETS = {
+    none: [],
+    base: copy(BASE),
+    overdue: [
+      { name: 'Home', open: 5, overdue: 1, href: 'list.html' },
+      { name: 'Work', open: 12, overdue: 3 },
+      { name: 'Groceries', open: 8 },
+      { name: 'Garden', open: 0 },
+      { name: 'Trip to Lisbon', open: 4, overdue: 4 }
+    ],
+    stale: [
+      { name: 'Home', open: 5, overdue: 1, href: 'list.html' },
+      { name: 'Garden', open: 0 },
+      { name: 'Work', open: 12 },
+      { name: 'Groceries', open: 8 },
+      { name: 'Trip to Lisbon', open: 4, overdue: 2 }
+    ],
+    created: copy(BASE).concat([{ name: 'Birthday party', open: 0 }]),
+    deleted: copy(BASE).filter(function (l) { return l.name !== 'Work'; }),
+    long: copy(BASE).concat([{ name: LONG, open: 12 }]),
+    fifty: fifty
+  };
+  // A list keeps the colour of its position in the order.
+  Object.keys(SETS).forEach(function (k) { SETS[k].forEach(function (l, i) { l.note = l.note || NOTES[i % 4]; }); });
+  SETS.stale.forEach(function (l) { var b = BASE.map(function (x) { return x.name; }).indexOf(l.name); l.note = NOTES[b % 4]; });
+
+  function header() {
+    return '<a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true">' + icon('check') + '</span>Todo</a>'
+      + '<span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>'
+      + '<form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>';
+  }
+
+  function chips(lists) {
+    return '<a class="chip" href="overview.html" aria-current="page">All lists</a>' + lists.map(function (l) {
+      return '<a class="chip note-' + l.note + '" href="' + (l.href || '#') + '"><span class="chip-dot" aria-hidden="true"></span>'
+        + '<span class="chip-name">' + esc(l.name) + '</span> <span class="chip-count">' + l.open + '<span class="sr-only"> open</span></span></a>';
+    }).join('');
+  }
+
+  function moveMenu(name, i, n) {
+    var q = "'" + esc(name) + "'";
+    var up = i > 0 ? '<form method="post" data-act="up"><button class="btn" type="submit" aria-label="Move ' + q + ' up">Move up</button></form>' : '';
+    var down = i < n - 1 ? '<form method="post" data-act="down"><button class="btn" type="submit" aria-label="Move ' + q + ' down">Move down</button></form>' : '';
+    return up + down;
+  }
+
+  function card(l, i, n, openMove) {
+    var q = "'" + esc(l.name) + "'";
+    var a = nid('name');
+    var meta = l.open + ' open' + (l.overdue ? ' <span class="badge">' + l.overdue + ' overdue</span>' : '');
+    return '<li class="list-item" data-name="' + esc(l.name) + '">'
+      + '<a class="card note-' + l.note + '" href="' + (l.href || '#') + '"><span class="card-title">' + esc(l.name) + '</span> <span class="card-meta">' + meta + '</span></a>'
+      + '<details class="row-edit"><summary class="btn icon-btn" aria-label="Rename ' + q + '">' + icon('edit') + '</summary>'
+      + '<form class="edit-form" method="post" data-act="rename"><div class="field"><label class="field-label" for="' + a + '">List name</label>'
+      + '<input class="input" id="' + a + '" name="name" type="text" value="' + esc(l.name) + '"></div>'
+      + '<div class="confirm-bar"><a class="btn btn-plain" href="overview.html" data-cancel>Cancel</a><button class="btn btn-primary" type="submit">Save</button></div></form></details>'
+      + '<details class="pop-anchor" aria-label="Move ' + q + '"' + (openMove ? ' open' : '') + '><summary class="btn icon-btn handle" aria-label="Move ' + q + '">' + icon('grip') + '</summary>'
+      + '<div class="popup move-menu">' + moveMenu(l.name, i, n) + '</div></details></li>';
+  }
+
+  function newList(el) {
+    var id = nid('new-list'), err = nid('new-list-err');
+    var value = el.getAttribute('data-value');
+    var fieldErr = el.getAttribute('data-error'), limit = el.getAttribute('data-limit');
+    var attrs = (value !== null ? ' value="' + esc(value) + '"' : '')
+      + (fieldErr ? ' aria-invalid="true" aria-describedby="' + err + '"' : '')
+      + (limit ? ' aria-describedby="' + err + '"' : '')
+      + (el.hasAttribute('data-autofocus') ? ' autofocus' : '');
+    return '<form class="add lists-new" method="post" data-act="add-list"><div class="add-fields">'
+      + '<label class="sr-only" for="' + id + '">New list</label><input class="input" id="' + id + '" name="name" type="text" placeholder="Add a list"' + attrs + '>'
+      + '<span></span><button class="btn btn-primary" type="submit">Add list</button></div>'
+      + (fieldErr ? '<p class="field-error" id="' + err + '">' + esc(fieldErr) + '</p>' : '')
+      + (limit ? '<p class="form-error" id="' + err + '">' + icon('alert', 'icon') + esc(limit) + '</p>' : '')
+      + '</form>';
+  }
+
+  $$('[data-header]').forEach(function (el) { el.innerHTML = header(); });
+  $$('[data-chips]').forEach(function (el) { el.innerHTML = chips(SETS[el.getAttribute('data-chips')]); });
+  $$('[data-cards]').forEach(function (el) {
+    var set = SETS[el.getAttribute('data-cards')], openMove = el.getAttribute('data-open-move');
+    el.innerHTML = set.map(function (l, i) { return card(l, i, set.length, l.name === openMove); }).join('');
+  });
+  $$('[data-new-list]').forEach(function (el) { el.outerHTML = newList(el); });
+  var af = document.querySelector('[autofocus]');
+  if (af) af.focus({ preventScroll: true });
+
+  // ---- Clickable: create (J8), move (J8), Cancel ----
+  function refreshMoves(ul) {
+    var items = $$('.list-item', ul);
+    items.forEach(function (li, i) { li.querySelector('.move-menu').innerHTML = moveMenu(li.getAttribute('data-name'), i, items.length); });
+  }
+  function flashTop(page, text) {
+    $$('.flash', page).forEach(function (f) { f.remove(); });
+    page.querySelector('.chips').insertAdjacentHTML('afterend', '<div class="flash flash-top" role="status"><span class="flash-text">' + esc(text) + '</span></div>');
+  }
+  document.addEventListener('submit', function (e) {
+    var f = e.target, act = f.getAttribute('data-act');
+    if (!act) return;
+    e.preventDefault();
+    var page = f.closest('.page'), ul = page.querySelector('.notes');
+    if (act === 'add-list') {
+      var input = f.querySelector('input[name=name]'), name = input.value.trim();
+      if (!name || !ul) return;
+      var n = ul.children.length;
+      ul.insertAdjacentHTML('beforeend', card({ name: name, open: 0, note: NOTES[n % 4] }, n, n + 1, false));
+      refreshMoves(ul);
+      input.value = '';
+      flashTop(page, 'List created');
+    } else if (act === 'rename') {
+      var item = f.closest('.list-item'), nn = f.querySelector('input[name=name]').value.trim();
+      if (!nn) return;
+      item.querySelector('.card-title').textContent = nn;
+      f.closest('details').open = false;
+      flashTop(page, 'List renamed');
+    } else if (act === 'up' || act === 'down') {
+      var li = f.closest('.list-item');
+      if (act === 'up' && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+      if (act === 'down' && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+      refreshMoves(ul);
+      li.querySelector('details.pop-anchor').open = true;
+      li.scrollIntoView({ block: 'center' });
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-cancel]');
+    if (!c) return;
+    e.preventDefault();
+    c.closest('details').open = false;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm: Todo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5v.01"/></g></symbol>
+</svg>
+
+<!-- Each confirm is its own page (R4): one outlined card, a lime Confirm and a
+     plain Cancel, as in dribble-4's third phone. Destructive labels say what goes. -->
+
+<section class="state" id="delete-list" aria-labelledby="delete-list-l">
+  <p class="state-label" id="delete-list-l">Delete list: <b>default</b></p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <main class="page">
+    <div class="confirm">
+      <h1 class="confirm-q">Delete 'Home'?</h1>
+      <p class="confirm-detail">12 todos will be deleted.</p>
+      <p class="confirm-final">This can't be undone.</p>
+      <form class="confirm-bar" action="overview.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit">Delete list</button></form>
+    </div>
+  </main>
+</section>
+
+<section class="state" id="delete-list-stale" aria-labelledby="delete-list-stale-l">
+  <p class="state-label" id="delete-list-stale-l">Delete list: <b>stale, re-confirm with the new count</b></p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <div class="confirm">
+      <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This list changed. Review and confirm again.</p></div>
+      <h2 class="confirm-q">Delete 'Home'?</h2>
+      <p class="confirm-detail">14 todos will be deleted.</p>
+      <p class="confirm-final">This can't be undone.</p>
+      <form class="confirm-bar" action="overview.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit">Delete list</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="state" id="mark-done" aria-labelledby="mark-done-l">
+  <p class="state-label" id="mark-done-l">Mark all done: <b>default</b></p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <div class="confirm">
+      <h2 class="confirm-q">Mark 5 todos as done?</h2>
+      <p class="confirm-detail">They stay in 'Home', under Completed.</p>
+      <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit">Mark 5 done</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="state" id="mark-done-stale" aria-labelledby="mark-done-stale-l">
+  <p class="state-label" id="mark-done-stale-l">Mark all done: <b>stale, re-confirm with the new count</b></p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <div class="confirm">
+      <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This list changed. Review and confirm again.</p></div>
+      <h2 class="confirm-q">Mark 6 todos as done?</h2>
+      <p class="confirm-detail">They stay in 'Home', under Completed.</p>
+      <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit">Mark 6 done</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="state" id="clear-done" aria-labelledby="clear-done-l">
+  <p class="state-label" id="clear-done-l">Clear completed: <b>default</b></p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <div class="confirm">
+      <h2 class="confirm-q">Delete 3 completed todos?</h2>
+      <p class="confirm-final">This can't be undone.</p>
+      <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit">Delete 3 todos</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="state" id="clear-done-stale" aria-labelledby="clear-done-stale-l">
+  <p class="state-label" id="clear-done-stale-l">Clear completed: <b>stale, re-confirm with the new count</b></p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <div class="confirm">
+      <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This list changed. Review and confirm again.</p></div>
+      <h2 class="confirm-q">Delete 4 completed todos?</h2>
+      <p class="confirm-final">This can't be undone.</p>
+      <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit">Delete 4 todos</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="state" id="delete-data" aria-labelledby="delete-data-l">
+  <p class="state-label" id="delete-data-l">Delete my data: <b>default</b> (no version, so no stale state)</p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <div class="confirm">
+      <h2 class="confirm-q">Delete all your data?</h2>
+      <p class="confirm-detail">This deletes:</p>
+      <ul class="confirm-what">
+        <li>all your lists</li>
+        <li>all your todos</li>
+        <li>your settings, including your timezone</li>
+      </ul>
+      <p class="confirm-detail">You'll be signed out in every browser. Your Keycloak account stays, so you can sign in again and start fresh.</p>
+      <p class="confirm-final">This can't be undone.</p>
+      <form class="confirm-bar" action="signed-out.html#data-deleted"><a class="btn btn-plain" href="settings.html">Cancel</a><button class="btn btn-primary" type="submit">Delete my data</button></form>
+    </div>
+  </div>
+</section>
+</body>
+</html>

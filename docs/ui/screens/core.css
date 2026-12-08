@@ -1,0 +1,82 @@
+/* Core screens (overview, list, edit): only what app.css doesn't give.
+   Two parts: the review layout that shows every state of a screen side by
+   side, and the few screen layouts the components leave open (the rename
+   disclosure on the list's note, the tools under an overview card). */
+
+/* ---------- Review layout: one frame per state ---------- */
+.screen {
+  max-width: calc(var(--size-content) * 2 + var(--spacing-7) * 2);
+  margin: 0 auto;
+  padding: var(--spacing-6) var(--spacing-5) var(--spacing-7);
+}
+.screen-title { margin: 0 0 var(--spacing-6); font-size: var(--text-5xl); }
+
+.states {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--size-content) - var(--spacing-7) * 2)), 1fr));
+  gap: var(--spacing-7) var(--spacing-6);
+  align-items: start;
+}
+.state { min-width: 0; }
+.state-head { margin: 0 0 var(--spacing-3); }
+.state-name {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-snug);
+}
+.state-ids { margin: var(--spacing-1) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); max-width: 60ch; }
+
+/* A browser window at the frame's width: app.css answers this container. */
+.frame {
+  container-type: inline-size;
+  border: var(--border-width-line) dashed var(--color-border);
+  border-radius: var(--radius-note);
+}
+.frame .page { padding-bottom: var(--spacing-6); }
+
+/* ---------- Spacing of page parts the components leave to the screen ---------- */
+.flash-top,
+.stale-top { margin: 0 0 var(--spacing-5); }
+.add-flash { margin-top: var(--spacing-4); }
+.add .field-error { margin-top: var(--spacing-1); }
+.lists-head { margin: 0; }
+.lists-new { margin: var(--spacing-3) 0 var(--spacing-6); }
+.lists-new + .stale { margin-bottom: var(--spacing-5); }
+
+/* ---------- Rename on the list's note ----------
+   The pencil sits on the note's corner but outside the note, so it stays
+   straight; the form opens under the note, also straight. */
+.note-wrap { position: relative; }
+.note-wrap .note { padding-right: calc(var(--spacing-6) + var(--size-icon-button)); }
+.note-edit > summary {
+  position: absolute;
+  top: var(--spacing-5);
+  right: var(--spacing-5);
+}
+.note-edit .edit-form { margin: 0 var(--spacing-2) var(--spacing-6); }
+
+/* ---------- Overview card with rename and move under it ---------- */
+.list-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas:
+    "card card card"
+    ".    edit move"
+    "panel panel panel";
+  column-gap: var(--spacing-1);
+  align-content: start;
+}
+.list-item > .card { grid-area: card; }
+.list-item .row-edit { display: contents; }
+.list-item .row-edit > summary { grid-area: edit; margin-top: var(--spacing-3); }
+.list-item .row-edit::details-content { grid-area: panel; }
+.list-item .row-edit:not([open])::details-content { display: none; }
+.list-item > .pop-anchor { grid-area: move; margin-top: var(--spacing-3); }
+.list-item .edit-form { margin: var(--spacing-3) 0 0; }
+
+@container (max-width: 37.5rem) {
+  .screen { padding: var(--spacing-5) var(--spacing-4) var(--spacing-7); }
+  .screen-title { font-size: var(--text-4xl); }
+  .note-edit > summary { top: var(--spacing-4); right: var(--spacing-4); }
+}

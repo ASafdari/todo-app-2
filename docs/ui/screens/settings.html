@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings: Todo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5v.01"/></g></symbol>
+</svg>
+
+<!-- The zones: a representative subset of the ~420 canonical IANA zones
+     (Intl.supportedValuesOf('timeZone')), grouped by region. Cloned into each
+     select below; the build renders the full list server-side. -->
+<template id="zones">
+  <optgroup label="Africa"><option>Africa/Abidjan</option><option>Africa/Accra</option><option>Africa/Addis_Ababa</option><option>Africa/Algiers</option><option>Africa/Cairo</option><option>Africa/Casablanca</option><option>Africa/Johannesburg</option><option>Africa/Lagos</option><option>Africa/Nairobi</option><option>Africa/Tunis</option></optgroup>
+  <optgroup label="America"><option>America/Anchorage</option><option>America/Argentina/Buenos_Aires</option><option>America/Bogota</option><option>America/Chicago</option><option>America/Denver</option><option>America/Halifax</option><option>America/Lima</option><option>America/Los_Angeles</option><option>America/Mexico_City</option><option>America/New_York</option><option>America/Sao_Paulo</option><option>America/Toronto</option></optgroup>
+  <optgroup label="Antarctica"><option>Antarctica/Casey</option><option>Antarctica/McMurdo</option><option>Antarctica/Palmer</option><option>Antarctica/Troll</option></optgroup>
+  <optgroup label="Asia"><option>Asia/Bangkok</option><option>Asia/Dhaka</option><option>Asia/Dubai</option><option>Asia/Hong_Kong</option><option>Asia/Jakarta</option><option>Asia/Karachi</option><option>Asia/Kolkata</option><option>Asia/Manila</option><option>Asia/Seoul</option><option>Asia/Shanghai</option><option>Asia/Singapore</option><option>Asia/Tokyo</option></optgroup>
+  <optgroup label="Atlantic"><option>Atlantic/Azores</option><option>Atlantic/Canary</option><option>Atlantic/Cape_Verde</option><option>Atlantic/Madeira</option><option>Atlantic/Reykjavik</option></optgroup>
+  <optgroup label="Australia"><option>Australia/Adelaide</option><option>Australia/Brisbane</option><option>Australia/Darwin</option><option>Australia/Hobart</option><option>Australia/Melbourne</option><option>Australia/Perth</option><option>Australia/Sydney</option></optgroup>
+  <optgroup label="Europe"><option>Europe/Amsterdam</option><option>Europe/Athens</option><option>Europe/Berlin</option><option>Europe/Dublin</option><option>Europe/Helsinki</option><option>Europe/Istanbul</option><option>Europe/Lisbon</option><option>Europe/London</option><option>Europe/Madrid</option><option>Europe/Paris</option><option>Europe/Rome</option><option>Europe/Warsaw</option></optgroup>
+  <optgroup label="Indian"><option>Indian/Maldives</option><option>Indian/Mauritius</option><option>Indian/Reunion</option></optgroup>
+  <optgroup label="Pacific"><option>Pacific/Auckland</option><option>Pacific/Fiji</option><option>Pacific/Guam</option><option>Pacific/Honolulu</option><option>Pacific/Port_Moresby</option><option>Pacific/Tongatapu</option></optgroup>
+  <optgroup label="Other"><option>UTC</option></optgroup>
+</template>
+
+<section class="state" id="default" aria-labelledby="default-l">
+  <p class="state-label" id="default-l">Settings: <b>default</b></p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh" aria-current="page">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <main class="page">
+    <div class="flash" role="status" hidden id="saved"><span class="flash-text">Settings saved</span></div>
+    <h1 class="big-head">Settings</h1>
+    <form class="settings-form" id="tz-form" action="#default">
+      <div class="field">
+        <label class="field-label" for="tz-1">Timezone</label>
+        <span class="select"><select class="input" id="tz-1" name="timezone" data-value="UTC" aria-describedby="tz-1-hint"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
+        <p class="field-hint" id="tz-1-hint">A todo counts as overdue from the day after its due date, in this timezone.</p>
+      </div>
+      <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save</button></div>
+    </form>
+    <section class="danger-zone" aria-labelledby="dz-1">
+      <h2 id="dz-1">Delete my data</h2>
+      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
+    </section>
+  </main>
+</section>
+
+<section class="state" id="invalid" aria-labelledby="invalid-l">
+  <p class="state-label" id="invalid-l">Settings: <b>invalid timezone</b> (a value not in the list, such as US/Eastern, was posted)</p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh" aria-current="page">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <h2 class="big-head">Settings</h2>
+    <form class="settings-form" action="#invalid">
+      <div class="field">
+        <label class="field-label" for="tz-2">Timezone</label>
+        <span class="select"><select class="input" id="tz-2" name="timezone" data-value="UTC" aria-invalid="true" aria-describedby="tz-2-err tz-2-hint"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
+        <p class="field-error" id="tz-2-err">Choose a timezone from the list.</p>
+        <p class="field-hint" id="tz-2-hint">A todo counts as overdue from the day after its due date, in this timezone.</p>
+      </div>
+      <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save</button></div>
+    </form>
+    <section class="danger-zone" aria-labelledby="dz-2">
+      <h3 id="dz-2">Delete my data</h3>
+      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
+    </section>
+  </div>
+</section>
+
+<section class="state" id="stale" aria-labelledby="stale-l">
+  <p class="state-label" id="stale-l">Settings: <b>stale version</b> (changed in another tab; your choice kept)</p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh" aria-current="page">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div>
+    <h2 class="big-head">Settings</h2>
+    <form class="settings-form" action="#stale">
+      <div class="field">
+        <label class="field-label" for="tz-3">Timezone</label>
+        <div class="field-row">
+          <span class="select"><select class="input" id="tz-3" name="timezone" data-value="Europe/Amsterdam" aria-describedby="tz-3-cur"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
+          <p class="field-current" id="tz-3-cur">Current value: <b>Europe/Lisbon</b></p>
+        </div>
+      </div>
+      <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save</button></div>
+    </form>
+    <section class="danger-zone" aria-labelledby="dz-3">
+      <h3 id="dz-3">Delete my data</h3>
+      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
+    </section>
+  </div>
+</section>
+
+<section class="state" id="flash" aria-labelledby="flash-l">
+  <p class="state-label" id="flash-l">Settings: <b>flash after Save</b></p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh" aria-current="page">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <div class="flash" role="status"><span class="flash-text">Settings saved</span></div>
+    <h2 class="big-head">Settings</h2>
+    <form class="settings-form" action="#flash">
+      <div class="field">
+        <label class="field-label" for="tz-4">Timezone</label>
+        <span class="select"><select class="input" id="tz-4" name="timezone" data-value="Europe/Amsterdam" aria-describedby="tz-4-hint"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
+        <p class="field-hint" id="tz-4-hint">A todo counts as overdue from the day after its due date, in this timezone.</p>
+      </div>
+      <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save</button></div>
+    </form>
+    <section class="danger-zone" aria-labelledby="dz-4">
+      <h3 id="dz-4">Delete my data</h3>
+      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
+    </section>
+  </div>
+</section>
+
+<script>
+/* Fill every select from the one zone list, with its state's value selected. */
+var zones = document.getElementById('zones').content;
+document.querySelectorAll('select[data-value]').forEach(function (s) {
+  s.appendChild(zones.cloneNode(true));
+  s.value = s.dataset.value;
+});
+/* J9: Save simulates the POST/redirect/GET: the page comes back with the flash
+   and the saved zone selected. */
+document.getElementById('tz-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('saved').hidden = false;
+});
+</script>
+</body>
+</html>
