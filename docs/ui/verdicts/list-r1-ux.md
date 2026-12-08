@@ -1,0 +1,48 @@
+```
+⚠️ DEGRADED: single-context (delegated read-only run)
+MUST PASS
+1. effort within budget: pass — J1 add (title only, 390): 2 / 2. J2 complete: 1 / 1. J3 move down 3 slots without JS: 4 / 4. The J7 (overview) and J9 (settings) storyboards are for other screens and are not in this folder. flows.md contradicts itself on J3: the Storyboards section says "budget 3", but the plan and story.json say 4. Fix the doc.
+2. repetition handled: pass — no list job sets the same value on 3 or more items. Adding several todos in a row keeps the form in view through the #add anchor. Its remaining per-item cost is raised under item 6.
+3. really clickable: pass — `simulated` is [] for J1, J2 and J3. In the J3 frames, "Buy milk" moves down one slot per frame and the handle popup stays open. In J2 the row leaves the open list and a flash appears.
+4. typical data: fail — The 500-todo state (Work, 488 completed) and the 200-character title are shown. The 50-list maximum for the list chips on this screen is not shown anywhere. At 390 the 5 chips already wrap to 2 rows, so 50 chips would push the card, the rows and the add form far down. All three storyboards use "Home" with 5 open todos, the bottom of the typical 5–30 range. The J1 case with 30 todos at 390, where the form at the bottom is well below the fold, is never shown.
+5. recovery: fail — J2: undoing a completion clicked by mistake takes 2–3 inputs. flows.md J2 says so itself ("2 inputs, plus 1 if the done list is collapsed"). The rubric allows at most one step. Shot "Flash: marked done" shows "'Buy milk' marked done" with no Undo, although the delete flash already has one (AC-029). Everything else recovers: delete has Undo, then "Todo restored" in the old position, and "This can no longer be undone." when it is too late. Stale move re-renders with the handle open. Title and date errors keep the input. Bulk actions confirm.
+6. matches the category: fail —
+   J1 vs Microsoft To Do: worse when adding several todos in a row. To Do keeps focus in "Add a task" after Enter, so each extra todo costs 1 input (Enter). Here it costs 2 (focus, Enter) because the field loses focus on reload. vs Todoist: worse for the same reason, since its inline editor stays open after adding. For a single todo it is as good as both.
+   J2 vs Todoist: worse. Todoist's completion toast offers Undo (1 input). Here it takes 2–3 inputs. vs Microsoft To Do: as good (a collapsed completed group, uncheck there).
+   J3 vs Todoist: as good with JS (drag by the handle). Without JS, a 10-slot move costs 11 inputs and 10 page loads. Todoist has "Move to…" for that. flows.md's reason (AC-040 swaps, drag is the bulk path) holds for the budget, but keyboard users without JS pay for it. vs Things 3: as good.
+QUALITY
+1. heuristics: 3/5 — total 27/40 (H1 3, H2 3, H3 3, H4 3, H5 3, H6 2, H7 2, H8 3, H9 3, H10 2).
+   H6 Recognition 2: the row actions are icon-only (bin, pencil, grip). The grip opens a Move up/Move down menu, but a grip conventionally means "drag here". A user without JS, or one who never thought to click it, won't find the no-JS path.
+   H7 Flexibility 2: Enter-to-add is the only accelerator. Focus isn't restored after add. There are no shortcuts, no multi-select and no move-to-top/bottom without JS.
+   H10 Help 2: the only contextual help is the empty-state line ("Type your first todo in the field below, then press Enter."). Nothing explains the grip menu or the overdue rule.
+2. cognitive load: 4/5 — 1 checklist failure (visual hierarchy): a red bin on every row (30 at typical maximum) plus a red "Delete list" pill in the header pull the eye to the rarest actions. Decision points stay within 4: each row has checkbox + 3 icons, the header has Mark all done / Clear completed / Delete list + edit. Completed todos are collapsed by default. No memory demands between screens.
+3. defaults and order: 3/5 — Good: title then date then Add, date empty by default, completed collapsed, the new todo lands directly above the form, autofocus on an empty list. Missing: no autofocus on the add field after an add, which the server can render without JS. Delete is the first row icon, in the most-hit slot, ahead of the more frequent edit and move (gate 1 decision, mitigated by Undo).
+4. feedback: 3/5 — J1 is good ("Flash: todo added": flash just above the form, new row highlighted, field empty, all in view via #add). But the flashes for "marked done", "Todo deleted: Buy milk" + Undo, and "Todo restored" all render at the top of the page, above the list card. flows.md gives J2 and J5 no return anchor. With 30 todos at 390, completing or deleting row 25 either lands the user at the top, so they lose their place, or leaves the flash and its Undo out of view.
+5. personas: 3/5 —
+   Alex (power user): hesitates after the first add, when he presses Enter, types the second title, and nothing lands because focus is gone.
+   Sam (keyboard/screen reader, no drag): hesitates at the grip icon. Its name has to tell him it holds Move up/down. A long move is 1 Tab-and-activate plus 1 page load per slot.
+   Casey (phone, one hand): the bottom add form suits the thumb. She hesitates after completing a todo far down the list, when the reload puts her at the top and she has to find her place again.
+   Pilot developer (desktop, from PRODUCT.md): hesitates at "Enter 1–200 characters." after pressing Enter on an empty field, an error for a no-op. At 500 todos, they type a whole title before learning the list is full.
+PREVIOUS FINDINGS
+- none (round 1)
+BLOCKING
+- Shot "Flash: marked done" (list-1440.png, flash bar above the Home card): a completion clicked by mistake costs 2–3 inputs to undo (Show N completed, find the row, uncheck), which fails recovery and is worse than Todoist. Change: put an Undo in the "'Buy milk' marked done" flash, reusing the AC-029 delete-undo mechanism (same expiry, restores the old position): undo in 1 input, as Todoist's toast does. This needs a spec change to AC-029's scope (owner: Ali).
+- J1 frame 02-press-enter.png / shot "Flash: todo added" (add form at the bottom): each further todo in a row costs 2 inputs because the reload drops focus. flows.md J1 says "the reload drops focus" as if that were unavoidable. Change: when the response follows a successful add, render the title field with `autofocus` (server-side, no JS needed). Then the 2nd and later todos cost 1 input each (Enter), as Microsoft To Do's "Add a task" and Todoist's inline editor do.
+- Shots (whole folder): the 50-list maximum for the chip row is missing. Change: add a "50 lists, longest names" state at 390 and 1440. If it shows what's expected (about 17 wrapped chip rows at 390), make the chip row scroll horizontally or collapse it to the current list + "All lists" past N chips.
+SHOULD FIX
+- Shots "Flash: marked done", "Flash: deleted, with Undo", "Flash: todo restored" (flash at the top of the page): J2 and J5 users lose their place on long lists, and the Undo can be off-screen. Change: redirect to the anchor of the affected row's neighbour (as J1 uses #add and J3 uses the moved row), and render the flash there or keep it sticky in view. Write the anchor into flows.md J2 and J5.
+- Shot "At the 500-todo limit" (add form, error under the field): the user types a full title before "A list can hold at most 500 todos." appears, and the message gives no way forward although 488 todos are completed. Change: when the list is full, show the message with the form disabled before any typing. Next to it, add a link to Clear completed (spec wording unchanged).
+- Story frames 00-open-handle.png to 03-move-3.png (row grip icon): a grip that opens a menu is unexpected and costs H6 a point. Change: give the trigger a visible "Move" label on hover/focus on desktop, or use a "⋯ / Move" affordance for the no-JS menu and keep the grip for drag. Todoist separates drag (handle) from "Move to…" (overflow menu).
+- J3 without JS, long moves (11 inputs for 10 slots): add "Move to top" / "Move to bottom" to the handle menu, which takes 2 inputs for the common "this is now most important" case. This needs a spec decision on AC-040 (owner: Ali). Not inventing it here.
+- Evidence: the story frames and the 390/768 shots are full-page captures of the whole state gallery (780×39,074 px). When read they shrink to about 51 px wide, so individual frames are unreadable. I verified the steps from row movement and the readable list-1440.png only, and could not check the 390 calendar-icon date control (J1 plan) at all. Capture each story frame clipped to the default-state section at viewport height. Also, the shots sit at the folder root, not in `shots/`.
+NITS
+- flows.md, Storyboards: "J3 … (budget 3)" contradicts the plan ("typically 4 inputs") and story.json (budget 4).
+- flows.md J7 says "'New list' is a field at the top, like J1", but J1's form moved to the bottom at gate 1. One of the two patterns is now inconsistent (the overview screen isn't in this folder, so I could not check it).
+- Shot "Title error": submitting an empty title shows an error. Ignoring an empty Enter is the category norm (To Do, Todoist).
+- Undo for "Mark all done" means unchecking one by one (5–30 inputs). It's rare and confirmed, but a post-confirm Undo flash would cover it the same way.
+- I didn't read the dark-mode shots: they repeat the same states, and the look is ui-judge's job.
+Questions skipped: delegated run
+VERDICT: changes required
+```
+
+Files reviewed: /tmp/claude-1000/ux-list-r1/{PRODUCT.md, flows.md, ux-rubric.md, critique-rubric.md}, /tmp/claude-1000/ux-list-r1/stories/{j1-add-todo,j2-complete-todo,j3-reorder-todo}/*, /tmp/claude-1000/ux-list-r1/list-390.png, list-768.png, list-1440.png.

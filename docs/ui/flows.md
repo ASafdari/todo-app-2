@@ -249,6 +249,6 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
 ## Storyboards (step 9)
 - J1: add a todo, title only (budget 2)
 - J2: complete a todo (budget 1)
-- J3: move a todo down 3 slots without JS (budget 3)
+- J3: move a todo down 3 slots without JS (budget 4)
 - J7: from the overview, open the list with overdue todos (budget 1)
 - J9: set the timezone (budget 3)
