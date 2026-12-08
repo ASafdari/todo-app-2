@@ -64,6 +64,9 @@ default section (the first), and keep accessible names unique enough there
 (e.g. scope by a region landmark) that selectors match one element.
 
 ## Use
+- Link only `screens/app.css` (it imports tokens.css and the font) plus your group CSS.
+- `font-fallback` findings are a known environment blocker (the sandbox cannot load Bricolage Grotesque); ignore them, everything else must pass.
+- The initials circle links to `settings.html` (provisional, pending the owner).
 - Components: header, chip, note, todo row, checkbox, icon buttons, move
   menu, text and date input, phone date popup, buttons, flash, stale panel,
   badge, empty state, limit message. All from `docs/ui/components.html` and

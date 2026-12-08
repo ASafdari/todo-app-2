@@ -47,6 +47,9 @@ state section, and keep its accessible names unique enough there (e.g. scope
 by a region landmark) that selectors match one element.
 
 ## Use
+- Link only `screens/app.css` (it imports tokens.css and the font) plus your group CSS.
+- `font-fallback` findings are a known environment blocker (the sandbox cannot load Bricolage Grotesque); ignore them, everything else must pass.
+- The initials circle links to `settings.html` (provisional, pending the owner).
 - Components: header, buttons (primary, plain, danger), select, flash, stale
   panel, confirm card, from `docs/ui/components.html` and
   `docs/ui/screens/app.css`; don't restyle them.

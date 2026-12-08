@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){function t(){var m=location.hash.match(/theme=(dark|light)/);if(m)document.documentElement.dataset.theme=m[1];}t();addEventListener('hashchange',t);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components: Todo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="screens/app.css">
+<style>
+/* Specimen layout for this page only; the components themselves are app.css. */
+.kit { max-width: calc(var(--size-content) * 1.5); margin: 0 auto; padding: var(--spacing-6) var(--spacing-5) var(--spacing-7); }
+.kit-intro { margin: 0 0 var(--spacing-7); max-width: 60ch; color: var(--color-text-muted); }
+.kit-title { margin: 0 0 var(--spacing-2); font-size: var(--text-6xl); line-height: var(--leading-tight); }
+.kit-section { padding: var(--spacing-6) 0; border-top: var(--border-width-line) solid var(--color-border); }
+.kit-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--spacing-2) var(--spacing-4); margin-bottom: var(--spacing-5); }
+.kit-head h2 { margin: 0; font-size: var(--text-3xl); line-height: var(--leading-snug); }
+.kit-base { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.kit-base b { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--spacing-5) var(--spacing-6); align-items: start; }
+.grid-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
+.spec { margin: 0; display: grid; gap: var(--spacing-2); min-width: 0; }
+.spec figcaption { color: var(--color-text-muted); font-size: var(--text-sm); }
+.spec-row { display: flex; flex-wrap: wrap; gap: var(--spacing-2); align-items: center; }
+.spec.tag-room .top { margin-bottom: var(--spacing-6); }
+.cap-top figcaption { order: -1; }
+.room-below { padding-bottom: calc(var(--spacing-7) * 2.5); }
+.room-above { padding-top: calc(var(--spacing-7) * 3.5); }
+/* A phone-width frame: app.css answers its container, so this shows the phone layout. */
+.phone { width: min(100%, 360px); container-type: inline-size; border: var(--border-width-line) dashed var(--color-border); border-radius: var(--radius-note); padding-block: var(--spacing-1); }
+.phone .top { padding-top: var(--spacing-3); }
+.spec .top, .spec .page { margin: 0; max-width: none; }
+.spec .top { padding-inline: 0; }
+.phone .top { padding-inline: var(--spacing-4); }
+.spec .note, .spec .empty { margin-bottom: var(--spacing-2); }
+.spec .chips { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5v.01"/></g></symbol>
+</svg>
+
+<main class="kit">
+  <h1 class="kit-title display">Components</h1>
+  <p class="kit-intro">Every piece the Todo screens are built from, in each of its states. Screens link screens/app.css and use these as they are. Phone layouts are shown in 360 px frames.</p>
+
+  <!-- ===== Header ===== -->
+  <section class="kit-section" aria-labelledby="h-header">
+    <div class="kit-head"><h2 id="h-header" class="display">Header</h2><p class="kit-base">Builds on <b>custom</b> (a link, a link, a form). AC-004, AC-005</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec">
+        <header class="top">
+          <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+          <span class="who"><a class="avatar" href="#" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+          <form><button class="btn" type="button">Sign out</button></form>
+        </header>
+        <figcaption>Default</figcaption>
+      </figure>
+      <figure class="spec tag-room">
+        <header class="top">
+          <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+          <span class="who"><a class="avatar" href="#" aria-label="Signed in as Ana Marsh" data-demo="focus">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+          <form><button class="btn" type="button">Sign out</button></form>
+        </header>
+        <figcaption>Initials focused: the name shows as a tag</figcaption>
+      </figure>
+      <figure class="spec">
+        <header class="top">
+          <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+          <span class="who"><a class="avatar" href="#" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+          <form><button class="btn" type="button" data-demo="hover">Sign out</button></form>
+        </header>
+        <figcaption>Sign out hovered</figcaption>
+      </figure>
+      <figure class="spec">
+        <header class="top">
+          <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+          <span class="who"><a class="avatar" href="#" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+          <form><button class="btn" type="button" data-demo="focus">Sign out</button></form>
+        </header>
+        <figcaption>Sign out focused</figcaption>
+      </figure>
+      <figure class="spec">
+        <div class="phone">
+          <header class="top">
+            <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+            <span class="who"><a class="avatar" href="#" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+            <form><button class="btn" type="button">Sign out</button></form>
+          </header>
+        </div>
+        <figcaption>360 px</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Buttons ===== -->
+  <section class="kit-section" aria-labelledby="h-buttons">
+    <div class="kit-head"><h2 id="h-buttons" class="display">Buttons</h2><p class="kit-base">Builds on <b>native &lt;button&gt;</b>; Cancel may be a link. AC-028</p></div>
+    <div class="grid">
+      <figure class="spec"><div class="spec-row"><button class="btn btn-primary" type="button">Add</button><button class="btn btn-primary" type="button" data-demo="hover">Add</button><button class="btn btn-primary" type="button" data-demo="focus">Add</button><button class="btn btn-primary" type="button" disabled>Adding…</button></div>
+        <figcaption>Primary: default, hover, focus, in flight</figcaption></figure>
+      <figure class="spec"><div class="spec-row"><button class="btn" type="button">Rename</button><button class="btn" type="button" data-demo="hover">Rename</button><button class="btn" type="button" data-demo="focus">Rename</button><button class="btn" type="button" disabled>Saving…</button></div>
+        <figcaption>Secondary: default, hover, focus, in flight</figcaption></figure>
+      <figure class="spec"><div class="spec-row"><a class="btn btn-plain" href="#">Cancel</a><a class="btn btn-plain" href="#" data-demo="hover">Cancel</a><a class="btn btn-plain" href="#" data-demo="focus">Cancel</a></div>
+        <figcaption>Plain, beside a primary: default, hover, focus</figcaption></figure>
+      <figure class="spec"><div class="spec-row"><button class="btn btn-danger" type="button">Delete list</button><button class="btn btn-danger" type="button" data-demo="hover">Delete list</button><button class="btn btn-danger" type="button" data-demo="focus">Delete list</button><button class="btn btn-danger" type="button" disabled>Deleting…</button></div>
+        <figcaption>Danger: default, hover, focus, in flight</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Icon buttons ===== -->
+  <section class="kit-section" aria-labelledby="h-icons">
+    <div class="kit-head"><h2 id="h-icons" class="display">Icon buttons</h2><p class="kit-base">Builds on <b>native &lt;button&gt;</b> (delete) and <b>&lt;details&gt;</b> (edit, move, calendar). AC-026, AC-040</p></div>
+    <div class="grid">
+      <figure class="spec"><div class="spec-row">
+        <button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Buy milk'"><svg><use href="#i-del"/></svg></button>
+        <button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Buy bread'" data-demo="hover"><svg><use href="#i-del"/></svg></button>
+        <button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Buy eggs'" data-demo="focus"><svg><use href="#i-del"/></svg></button></div>
+        <figcaption>Delete: default, hover, focus</figcaption></figure>
+      <figure class="spec"><div class="spec-row">
+        <button class="btn icon-btn" type="button" aria-label="Edit 'Buy milk'"><svg><use href="#i-edit"/></svg></button>
+        <button class="btn icon-btn" type="button" aria-label="Edit 'Buy bread'" data-demo="hover"><svg><use href="#i-edit"/></svg></button>
+        <button class="btn icon-btn" type="button" aria-label="Edit 'Buy eggs'" data-demo="focus"><svg><use href="#i-edit"/></svg></button>
+        <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Buy jam'"><svg><use href="#i-edit"/></svg></summary></details></div>
+        <figcaption>Edit: default, hover, focus, open</figcaption></figure>
+      <figure class="spec"><div class="spec-row">
+        <button class="btn icon-btn handle" type="button" aria-label="Move 'Buy milk'"><svg><use href="#i-grip"/></svg></button>
+        <button class="btn icon-btn handle" type="button" aria-label="Move 'Buy bread'" data-demo="hover"><svg><use href="#i-grip"/></svg></button>
+        <button class="btn icon-btn handle" type="button" aria-label="Move 'Buy eggs'" data-demo="focus"><svg><use href="#i-grip"/></svg></button>
+        <details class="pop-anchor" open><summary class="btn icon-btn handle" aria-label="Move 'Buy jam'"><svg><use href="#i-grip"/></svg></summary></details></div>
+        <figcaption>Move handle: default, hover, focus, open (sky)</figcaption></figure>
+      <figure class="spec"><div class="spec-row">
+        <button class="btn icon-btn" type="button" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></button>
+        <button class="btn icon-btn" type="button" aria-label="Add a due date, hovered" data-demo="hover"><svg><use href="#i-cal"/></svg></button>
+        <button class="btn icon-btn" type="button" aria-label="Add a due date, focused" data-demo="focus"><svg><use href="#i-cal"/></svg></button>
+        <details class="pop-anchor" open><summary class="btn icon-btn" aria-label="Add a due date, open"><svg><use href="#i-cal"/></svg></summary></details></div>
+        <figcaption>Calendar: default, hover, focus, open (sky)</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Inputs ===== -->
+  <section class="kit-section" aria-labelledby="h-inputs">
+    <div class="kit-head"><h2 id="h-inputs" class="display">Text input</h2><p class="kit-base">Builds on <b>native &lt;input&gt;</b> in a Base UI <b>Field</b> (label, error). R1, R2, R6</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec"><div class="field"><label class="field-label" for="t1">Title</label><input class="input" id="t1" type="text" value="Return library books"></div>
+        <figcaption>Default</figcaption></figure>
+      <figure class="spec"><div class="field"><label class="field-label" for="t2">Title</label><input class="input" id="t2" type="text" value="Return library books" data-demo="focus"></div>
+        <figcaption>Focused</figcaption></figure>
+      <figure class="spec"><div class="field"><label class="field-label" for="t3">Title</label><input class="input" id="t3" type="text" value="" aria-invalid="true" aria-describedby="t3-err"><p class="field-error" id="t3-err">Enter 1–200 characters.</p></div>
+        <figcaption>Error: empty or over 200 characters (R1)</figcaption></figure>
+      <figure class="spec"><div class="field"><label class="field-label" for="t4">Title</label><input class="input" id="t4" type="text" value="Buy milk	and eggs" aria-invalid="true" aria-describedby="t4-err"><p class="field-error" id="t4-err">Remove line breaks and control characters.</p></div>
+        <figcaption>Error: control character (R1)</figcaption></figure>
+      <figure class="spec"><div class="field"><label class="field-label" for="t5">Title</label>
+        <div class="field-row"><input class="input" id="t5" type="text" value="Return library books and pay the fine" aria-describedby="t5-cur"><p class="field-current" id="t5-cur">Current value: <b>Return library books</b></p></div></div>
+        <figcaption>Stale: your input kept, the current value beside it (R6)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="kit-section" aria-labelledby="h-date">
+    <div class="kit-head"><h2 id="h-date" class="display">Date input</h2><p class="kit-base">Builds on <b>native &lt;input type=date&gt;</b> in a Field. AC-023</p></div>
+    <div class="grid">
+      <figure class="spec"><div class="field"><label class="field-label" for="d1">Due date</label><input class="input" id="d1" type="date" value="2026-12-12"></div>
+        <figcaption>Default</figcaption></figure>
+      <figure class="spec"><div class="field"><label class="field-label" for="d2">Due date</label><input class="input" id="d2" type="date" data-demo="focus"></div>
+        <figcaption>Focused, empty (the date is optional)</figcaption></figure>
+      <figure class="spec"><div class="field"><label class="field-label" for="d3">Due date</label><input class="input" id="d3" type="date" aria-invalid="true" aria-describedby="d3-err"><p class="field-error" id="d3-err">Enter a date between 1900-01-01 and 9999-12-31.</p></div>
+        <figcaption>Error (AC-023)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="kit-section" aria-labelledby="h-select">
+    <div class="kit-head"><h2 id="h-select" class="display">Select: timezone</h2><p class="kit-base">Builds on <b>native &lt;select&gt;</b> with &lt;optgroup&gt; per region, in a Field. AC-060, AC-061</p></div>
+    <div class="grid">
+      <figure class="spec"><div class="field"><label class="field-label" for="z1">Timezone</label>
+        <span class="select"><select class="input" id="z1"><optgroup label="Africa"><option>Africa/Lagos</option><option>Africa/Nairobi</option></optgroup><optgroup label="Europe"><option>Europe/Amsterdam</option><option selected>Europe/London</option><option>Europe/Lisbon</option></optgroup><optgroup label="Other"><option>UTC</option></optgroup></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span></div>
+        <figcaption>Default, current zone selected</figcaption></figure>
+      <figure class="spec"><div class="field"><label class="field-label" for="z2">Timezone</label>
+        <span class="select"><select class="input" id="z2" data-demo="focus"><optgroup label="Europe"><option selected>Europe/Amsterdam</option><option>Europe/London</option></optgroup></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span></div>
+        <figcaption>Focused</figcaption></figure>
+      <figure class="spec"><div class="field"><label class="field-label" for="z3">Timezone</label>
+        <span class="select"><select class="input" id="z3" aria-invalid="true" aria-describedby="z3-err"><optgroup label="Europe"><option selected>Europe/Amsterdam</option></optgroup></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span><p class="field-error" id="z3-err">Choose a timezone from the list.</p></div>
+        <figcaption>Error (AC-061)</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Chips ===== -->
+  <section class="kit-section" aria-labelledby="h-chips">
+    <div class="kit-head"><h2 id="h-chips" class="display">Chips: list nav</h2><p class="kit-base">Builds on <b>custom</b> (links in a &lt;nav&gt;; aria-current on the open list). AC-010</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec">
+        <nav class="chips" aria-label="Lists">
+          <a class="chip" href="#">All lists</a>
+          <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span>Home<span class="chip-count">5</span></a>
+          <a class="chip note-mint" href="#" data-demo="hover"><span class="chip-dot" aria-hidden="true"></span>Work<span class="chip-count">12</span></a>
+          <a class="chip note-sky" href="#" data-demo="focus"><span class="chip-dot" aria-hidden="true"></span>Groceries<span class="chip-count">8</span></a>
+          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span>Garden<span class="chip-count">0</span></a>
+        </nav>
+        <figcaption>All lists, current (lime), hover (Work), focus (Groceries), default (Garden); the count is open todos</figcaption>
+      </figure>
+      <figure class="spec">
+        <div class="phone"><div class="page">
+          <nav class="chips" aria-label="Lists on phone">
+            <a class="chip" href="#">All lists</a>
+            <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span>Home<span class="chip-count">5</span></a>
+            <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span>Work<span class="chip-count">12</span></a>
+            <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span>Groceries<span class="chip-count">8</span></a>
+            <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span>Trip to Lisbon<span class="chip-count">4</span></a>
+          </nav>
+        </div></div>
+        <figcaption>360 px: one line, scrolls sideways</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Notes ===== -->
+  <section class="kit-section" aria-labelledby="h-notes">
+    <div class="kit-head"><h2 id="h-notes" class="display">Note</h2><p class="kit-base">Builds on <b>custom</b>. Pastel and black ink in both modes. AC-010, AC-020</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec">
+        <div class="note note-lavender"><h3 class="note-title">Home</h3><p class="note-sub">5 open, <span class="note-overdue">1 overdue</span></p></div>
+        <figcaption>The list's header note, with an overdue count</figcaption>
+      </figure>
+      <figure class="spec">
+        <div class="note note-mint"><h3 class="note-title">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</h3><p class="note-sub">12 open</p></div>
+        <figcaption>A 200-character name wraps</figcaption>
+      </figure>
+      <figure class="spec">
+        <div class="phone"><div class="page"><div class="note note-sky"><h3 class="note-title">Groceries</h3><p class="note-sub">8 open</p></div></div></div>
+        <figcaption>360 px</figcaption>
+      </figure>
+    </div>
+    <figure class="spec" style="margin-top: var(--spacing-6)">
+      <ul class="notes">
+        <li><a class="card note-lavender" href="#"><span class="card-title">Home</span><span class="card-meta">5 open <span class="badge">1 overdue</span></span></a></li>
+        <li><a class="card note-mint" href="#"><span class="card-title">Work</span><span class="card-meta">12 open</span></a></li>
+        <li><a class="card note-sky" href="#" data-demo="hover"><span class="card-title">Groceries</span><span class="card-meta">8 open</span></a></li>
+        <li><a class="card note-peach" href="#" data-demo="focus"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open <span class="badge">2 overdue</span></span></a></li>
+        <li><a class="card note-lavender" href="#"><span class="card-title">Garden</span><span class="card-meta">0 open</span></a></li>
+        <li><a class="card note-mint" href="#"><span class="card-title">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span class="card-meta">12 open</span></a></li>
+      </ul>
+      <figcaption>Overview cards: tilt alternates; overdue as a labelled count; hover (Groceries), focus (Trip to Lisbon); a 200-character name wraps</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== Badge ===== -->
+  <section class="kit-section" aria-labelledby="h-badge">
+    <div class="kit-head"><h2 id="h-badge" class="display">Overdue badge</h2><p class="kit-base">Builds on <b>custom</b>. Always a word, never colour alone. AC-050</p></div>
+    <div class="grid">
+      <figure class="spec"><div class="spec-row"><span class="row-meta">Due 5 Dec <span class="badge">Overdue</span></span></div><figcaption>In a row</figcaption></figure>
+      <figure class="spec"><div class="card note-peach tilt-alt" style="min-height:0"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open <span class="badge">2 overdue</span></span></div><figcaption>On a note: alarm ink on pastel, in both modes</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Checkbox ===== -->
+  <section class="kit-section" aria-labelledby="h-check">
+    <div class="kit-head"><h2 id="h-check" class="display">Checkbox: done toggle</h2><p class="kit-base">Builds on <b>native &lt;button&gt;</b> in a one-field form that posts the target state and version. AC-025</p></div>
+    <div class="spec-row" style="gap: var(--spacing-6)">
+      <figure class="spec"><form><button class="check" type="button" aria-label="Mark 'Buy milk' done"><svg><use href="#i-check"/></svg></button></form><figcaption>Not done</figcaption></figure>
+      <figure class="spec"><form><button class="check" type="button" aria-label="Mark 'Buy bread' done" data-demo="hover"><svg><use href="#i-check"/></svg></button></form><figcaption>Hover: previews the tick</figcaption></figure>
+      <figure class="spec"><form><button class="check" type="button" aria-label="Mark 'Buy eggs' done" data-demo="focus"><svg><use href="#i-check"/></svg></button></form><figcaption>Focus</figcaption></figure>
+      <figure class="spec"><form><button class="check" type="button" data-done aria-label="Mark 'Buy jam' not done"><svg><use href="#i-check"/></svg></button></form><figcaption>Done</figcaption></figure>
+      <figure class="spec"><form><button class="check" type="button" data-done data-demo="hover" aria-label="Mark 'Buy tea' not done"><svg><use href="#i-check"/></svg></button></form><figcaption>Done, hover</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Todo row ===== -->
+  <section class="kit-section" aria-labelledby="h-row">
+    <div class="kit-head"><h2 id="h-row" class="display">Todo row</h2><p class="kit-base">Builds on <b>custom</b>; edit and move are <b>&lt;details&gt;</b>; with JS the handle also drags. AC-020, AC-024–026, AC-040, AC-041, AC-050</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec">
+        <ul class="rows" aria-label="Open todos">
+          <li class="row" id="todo-1">
+            <form><button class="check" type="button" aria-label="Mark 'Call the plumber about the kitchen tap' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Call the plumber about the kitchen tap</div><div class="row-meta">Due 7 Dec <span class="badge">Overdue</span></div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Call the plumber about the kitchen tap'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Call the plumber about the kitchen tap'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Call the plumber about the kitchen tap'"><svg><use href="#i-grip"/></svg></summary>
+                <div class="popup move-menu"><button class="btn" type="button">Move down</button></div></details>
+            </div>
+          </li>
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Return library books' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Return library books</div><div class="row-meta">Due 12 Dec 2026</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary>
+                <div class="popup move-menu"><button class="btn" type="button">Move up</button><button class="btn" type="button">Move down</button></div></details>
+            </div>
+          </li>
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Sort the winter clothes' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Sort the winter clothes into keep and donate piles, wash the jumpers that smell of the loft, take the donate bag to the charity shop on Saturday morning, and put the summer things in the vacuum bags.</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Sort the winter clothes'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Sort the winter clothes'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Sort the winter clothes'"><svg><use href="#i-grip"/></svg></summary>
+                <div class="popup move-menu"><button class="btn" type="button">Move up</button><button class="btn" type="button">Move down</button></div></details>
+            </div>
+          </li>
+          <li class="row row-highlight">
+            <form><button class="check" type="button" aria-label="Mark 'Buy milk' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Buy milk</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Buy milk'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Buy milk'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Buy milk'"><svg><use href="#i-grip"/></svg></summary>
+                <div class="popup move-menu"><button class="btn" type="button">Move up</button></div></details>
+            </div>
+          </li>
+        </ul>
+        <figcaption>Open with overdue badge; open with due date; no date, a 200-character title wraps; just added (highlight)</figcaption>
+      </figure>
+
+      <figure class="spec">
+        <div class="phone"><div class="page">
+          <ul class="rows" aria-label="Open todos on phone">
+            <li class="row">
+              <form><button class="check" type="button" aria-label="Mark 'Book dentist appointment' done"><svg><use href="#i-check"/></svg></button></form>
+              <div class="row-body"><div class="row-title">Book dentist appointment</div><div class="row-meta">Due 15 Dec 2026</div></div>
+              <div class="row-actions">
+                <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Book dentist appointment'"><svg><use href="#i-del"/></svg></button></form>
+                <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Book dentist appointment'"><svg><use href="#i-edit"/></svg></summary></details>
+                <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Book dentist appointment'"><svg><use href="#i-grip"/></svg></summary>
+                  <div class="popup move-menu"><button class="btn" type="button">Move down</button></div></details>
+              </div>
+            </li>
+            <li class="row">
+              <form><button class="check" type="button" aria-label="Mark 'Water the plants' done"><svg><use href="#i-check"/></svg></button></form>
+              <div class="row-body"><div class="row-title">Water the plants</div></div>
+              <div class="row-actions">
+                <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Water the plants'"><svg><use href="#i-del"/></svg></button></form>
+                <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Water the plants'"><svg><use href="#i-edit"/></svg></summary></details>
+                <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Water the plants'"><svg><use href="#i-grip"/></svg></summary>
+                  <div class="popup move-menu"><button class="btn" type="button">Move up</button></div></details>
+              </div>
+            </li>
+          </ul>
+        </div></div>
+        <figcaption>360 px: the icons sit right-aligned on their own line</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid grid-wide" style="margin-top: var(--spacing-6)">
+      <figure class="spec room-below cap-top">
+        <ul class="rows" aria-label="Move menu, first row">
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Pay the window cleaner' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Pay the window cleaner</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Pay the window cleaner'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Pay the window cleaner'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" open><summary class="btn icon-btn handle" aria-label="Move 'Pay the window cleaner'"><svg><use href="#i-grip"/></svg></summary>
+                <div class="popup move-menu"><form><button class="btn" type="button" aria-label="Move 'Pay the window cleaner' down">Move down</button></form></div></details>
+            </div>
+          </li>
+        </ul>
+        <figcaption>Move menu open on the first row: no Move up</figcaption>
+      </figure>
+      <figure class="spec room-below cap-top">
+        <ul class="rows" aria-label="Move menu, middle row">
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Fix the squeaky hinge' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Fix the squeaky hinge</div><div class="row-meta">Due 20 Dec 2026</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Fix the squeaky hinge'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Fix the squeaky hinge'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" open><summary class="btn icon-btn handle" aria-label="Move 'Fix the squeaky hinge'"><svg><use href="#i-grip"/></svg></summary>
+                <div class="popup move-menu"><form><button class="btn" type="button" aria-label="Move 'Fix the squeaky hinge' up" data-demo="hover">Move up</button></form><form><button class="btn" type="button" aria-label="Move 'Fix the squeaky hinge' down">Move down</button></form></div></details>
+            </div>
+          </li>
+        </ul>
+        <figcaption>Move menu open on a middle row, Move up hovered</figcaption>
+      </figure>
+      <figure class="spec room-below cap-top">
+        <ul class="rows" aria-label="Move menu, last row">
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Order new bike light' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Order new bike light</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Order new bike light'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Order new bike light'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor" open><summary class="btn icon-btn handle" aria-label="Move 'Order new bike light'"><svg><use href="#i-grip"/></svg></summary>
+                <div class="popup move-menu"><form><button class="btn" type="button" aria-label="Move 'Order new bike light' up">Move up</button></form></div></details>
+            </div>
+          </li>
+        </ul>
+        <figcaption>Move menu open on the last row: no Move down</figcaption>
+      </figure>
+      <figure class="spec">
+        <ul class="rows" aria-label="Edit open: an inline disclosure; title and due date prefilled; later rows move down">
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Renew bus pass' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Renew bus pass</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Renew bus pass'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Renew bus pass'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Renew bus pass'"><svg><use href="#i-grip"/></svg></summary></details>
+            </div>
+          </li>
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Return library books on Friday' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Return library books on Friday</div><div class="row-meta">Due 12 Dec 2026</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books on Friday'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Return library books on Friday'"><svg><use href="#i-edit"/></svg></summary>
+                <form class="edit-form">
+                  <div class="field"><label class="field-label" for="e1a">Title</label><input class="input" id="e1a" type="text" value="Return library books on Friday"></div>
+                  <div class="field edit-date"><label class="field-label" for="e1b">Due date</label><input class="input" id="e1b" type="date" value="2026-12-12"></div>
+                  <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
+                </form></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Return library books on Friday'"><svg><use href="#i-grip"/></svg></summary></details>
+            </div>
+          </li>
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Defrost the freezer' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Defrost the freezer</div><div class="row-meta">Due 20 Dec 2026</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Defrost the freezer'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Defrost the freezer'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Defrost the freezer'"><svg><use href="#i-grip"/></svg></summary></details>
+            </div>
+          </li>
+        </ul>
+        <figcaption>Edit open: an inline disclosure; title and due date prefilled; later rows move down</figcaption>
+      </figure>
+      <figure class="spec">
+        <ul class="rows" aria-label="Edit with an error: title emptied (R1)">
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Return library books' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Return library books</div><div class="row-meta">Due 12 Dec 2026</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary>
+                <form class="edit-form">
+                  <div class="field"><label class="field-label" for="e3a">Title</label><input class="input" id="e3a" type="text" value="" aria-invalid="true" aria-describedby="e3a-err"><p class="field-error" id="e3a-err">Enter 1–200 characters.</p></div>
+                  <div class="field edit-date"><label class="field-label" for="e3b">Due date</label><input class="input" id="e3b" type="date" value="2026-12-12"></div>
+                  <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
+                </form></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary></details>
+            </div>
+          </li>
+        </ul>
+        <figcaption>Edit with an error: title emptied (R1)</figcaption>
+      </figure>
+      <figure class="spec">
+        <ul class="rows" aria-label="Edit, stale: your input kept, the current value beside it (R6)">
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Return library books' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Return library books</div><div class="row-meta">Due 12 Dec 2026</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary>
+                <form class="edit-form">
+                  <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div>
+                  <div class="field"><label class="field-label" for="e5a">Title</label><div class="field-row"><input class="input" id="e5a" type="text" value="Return library books and pay the fine" aria-describedby="e5a-cur"><p class="field-current" id="e5a-cur">Current value: <b>Return library books</b></p></div></div>
+                  <div class="field edit-date"><label class="field-label" for="e5b">Due date</label><input class="input" id="e5b" type="date" value="2026-12-12"></div>
+                  <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
+                </form></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Return library books'"><svg><use href="#i-grip"/></svg></summary></details>
+            </div>
+          </li>
+        </ul>
+        <figcaption>Edit, stale: your input kept, the current value beside it (R6)</figcaption>
+      </figure>
+      <figure class="spec">
+        <div class="phone"><ul class="rows" aria-label="360 px: the fields span the row under the icons">
+          <li class="row">
+            <form><button class="check" type="button" aria-label="Mark 'Water the plants' done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Water the plants</div><div class="row-meta">Due 15 Dec 2026</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Water the plants'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit" open><summary class="btn icon-btn" aria-label="Edit 'Water the plants'"><svg><use href="#i-edit"/></svg></summary>
+                <form class="edit-form">
+                  <div class="field"><label class="field-label" for="e7a">Title</label><input class="input" id="e7a" type="text" value="Water the plants"></div>
+                  <div class="field edit-date"><label class="field-label" for="e7b">Due date</label><input class="input" id="e7b" type="date" value="2026-12-15"></div>
+                  <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
+                </form></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Water the plants'"><svg><use href="#i-grip"/></svg></summary></details>
+            </div>
+          </li>
+        </ul></div>
+        <figcaption>360 px: the fields span the row under the icons</figcaption>
+      </figure>
+    </div>
+
+    <figure class="spec" style="margin-top: var(--spacing-4); max-width: var(--size-content)">
+      <div class="done-group">
+        <h3 class="done-head">Completed</h3>
+        <ul class="rows" aria-label="Completed todos">
+          <li class="row row-done">
+            <form><button class="check" type="button" data-done aria-label="Mark 'Pay electricity bill' not done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Pay electricity bill</div><div class="row-meta">Due 1 Dec 2026</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Pay electricity bill'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Pay electricity bill'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Pay electricity bill'"><svg><use href="#i-grip"/></svg></summary>
+                <div class="popup move-menu"><button class="btn" type="button">Move down</button></div></details>
+            </div>
+          </li>
+          <li class="row row-done">
+            <form><button class="check" type="button" data-done aria-label="Mark 'Take out recycling' not done"><svg><use href="#i-check"/></svg></button></form>
+            <div class="row-body"><div class="row-title">Take out recycling</div></div>
+            <div class="row-actions">
+              <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Take out recycling'"><svg><use href="#i-del"/></svg></button></form>
+              <details class="row-edit"><summary class="btn icon-btn" aria-label="Edit 'Take out recycling'"><svg><use href="#i-edit"/></svg></summary></details>
+              <details class="pop-anchor"><summary class="btn icon-btn handle" aria-label="Move 'Take out recycling'"><svg><use href="#i-grip"/></svg></summary>
+                <div class="popup move-menu"><button class="btn" type="button">Move up</button></div></details>
+            </div>
+          </li>
+        </ul>
+        <a class="more" href="#">Hide 2 completed</a>
+      </div>
+      <figcaption>Done (struck, soft ink) in the Completed group, reorderable within it</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== Add form + phone date popup ===== -->
+  <section class="kit-section" aria-labelledby="h-add">
+    <div class="kit-head"><h2 id="h-add" class="display">Add form</h2><p class="kit-base">Builds on <b>native</b> form, input and date; on phone the date is a <b>&lt;details&gt;</b> popup. Flows J1, AC-021–023, AC-028</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec">
+        <form class="add" style="margin:0">
+          <div class="add-fields">
+            <label class="sr-only" for="a1">New todo</label><input class="input" id="a1" type="text" placeholder="Add a todo">
+            <span class="add-date"><label class="sr-only" for="a1d">Due date</label><input class="input" id="a1d" type="date"></span>
+            <button class="btn btn-primary" type="button">Add</button>
+          </div>
+        </form>
+        <figcaption>Desktop: title, optional date, Add</figcaption>
+      </figure>
+      <figure class="spec">
+        <form class="add" style="margin:0">
+          <div class="add-fields">
+            <label class="sr-only" for="a2">New todo</label><input class="input" id="a2" type="text" value="Buy oat milk">
+            <span class="add-date"><label class="sr-only" for="a2d">Due date</label><input class="input" id="a2d" type="date"></span>
+            <button class="btn btn-primary" type="button" disabled>Adding…</button>
+          </div>
+        </form>
+        <figcaption>In flight (JS): the button is disabled until the page loads</figcaption>
+      </figure>
+      <figure class="spec">
+        <form class="add" style="margin:0">
+          <div class="add-fields">
+            <label class="sr-only" for="a3">New todo</label><input class="input" id="a3" type="text" value="Buy oat milk" aria-describedby="a3-err">
+            <span class="add-date"><label class="sr-only" for="a3d">Due date</label><input class="input" id="a3d" type="date"></span>
+            <button class="btn btn-primary" type="button">Add</button>
+          </div>
+          <p class="form-error" id="a3-err"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>A list can hold at most 500 todos.</p>
+        </form>
+        <figcaption>Limit message (AC-022), input kept</figcaption>
+      </figure>
+      <figure class="spec">
+        <form class="add" style="margin:0">
+          <div class="add-fields">
+            <label class="sr-only" for="a5">New list</label><input class="input" id="a5" type="text" value="Birthday party" aria-describedby="a5-err">
+            <span></span>
+            <button class="btn btn-primary" type="button">Add list</button>
+          </div>
+          <p class="form-error" id="a5-err"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>You can have at most 50 lists.</p>
+        </form>
+        <figcaption>Limit message on the new-list form (AC-012)</figcaption>
+      </figure>
+      <figure class="spec">
+        <form class="add" style="margin:0">
+          <div class="add-fields">
+            <label class="sr-only" for="a4">New todo</label><input class="input" id="a4" type="text" value="" aria-invalid="true" aria-describedby="a4-err">
+            <span class="add-date"><label class="sr-only" for="a4d">Due date</label><input class="input" id="a4d" type="date"></span>
+            <button class="btn btn-primary" type="button">Add</button>
+          </div>
+          <p class="field-error" id="a4-err" style="margin-top: var(--spacing-1)">Enter 1–200 characters.</p>
+        </form>
+        <figcaption>Title error (R1)</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="done-head" style="margin-top: var(--spacing-6)">Phone date popup</h3>
+    <div class="grid grid-wide">
+      <figure class="spec">
+        <div class="phone"><div class="page" style="padding-bottom: var(--spacing-4)">
+          <form class="add" style="margin:0"><div class="add-fields">
+            <label class="sr-only" for="p1">New todo</label><input class="input" id="p1" type="text" placeholder="Add a todo">
+            <span class="add-date-pop"><details class="pop-anchor"><summary class="btn icon-btn" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></summary>
+              <div class="popup popup-up"><label class="field-label" for="p1d">Due date</label><input class="input" id="p1d" type="date"><button class="btn" type="button">Clear date</button></div></details></span>
+            <button class="btn btn-primary" type="button">Add</button>
+          </div></form>
+        </div></div>
+        <figcaption>Closed: a calendar icon between the title and Add</figcaption>
+      </figure>
+      <figure class="spec">
+        <div class="phone"><div class="page room-above" style="padding-bottom: var(--spacing-4)">
+          <form class="add" style="margin:0"><div class="add-fields">
+            <label class="sr-only" for="p2">New todo</label><input class="input" id="p2" type="text" value="Renew passport">
+            <span class="add-date-pop"><details class="pop-anchor" open><summary class="btn icon-btn" aria-label="Add a due date"><svg><use href="#i-cal"/></svg></summary>
+              <div class="popup popup-up"><label class="field-label" for="p2d">Due date</label><input class="input" id="p2d" type="date" value="2026-12-18"><button class="btn" type="button">Clear date</button></div></details></span>
+            <button class="btn btn-primary" type="button">Add</button>
+          </div></form>
+        </div></div>
+        <figcaption>Open: date field and Clear date (works without JS)</figcaption>
+      </figure>
+      <figure class="spec">
+        <div class="phone"><div class="page" style="padding-bottom: var(--spacing-4)">
+          <form class="add" style="margin:0"><div class="add-fields">
+            <label class="sr-only" for="p3">New todo</label><input class="input" id="p3" type="text" value="Renew passport">
+            <span class="add-date-pop"><details class="pop-anchor"><summary class="btn icon-btn" aria-label="Due date: 18 Dec 2026, change"><svg><use href="#i-cal"/></svg></summary>
+              <div class="popup popup-up"><label class="field-label" for="p3d">Due date</label><input class="input" id="p3d" type="date" value="2026-12-18"><button class="btn" type="button">Clear date</button></div></details><span class="date-chosen" aria-hidden="true">18 Dec</span></span>
+            <button class="btn btn-primary" type="button">Add</button>
+          </div></form>
+        </div></div>
+        <figcaption>Date chosen: shown beside the icon</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Flash ===== -->
+  <section class="kit-section" aria-labelledby="h-flash">
+    <div class="kit-head"><h2 id="h-flash" class="display">Flash</h2><p class="kit-base">Builds on <b>custom</b>, server-rendered (not Base UI Toast: it must work without JS). Mint for success, peach for notices. R5, AC-029</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec"><div class="flash" role="status"><span class="flash-text">Todo added</span></div><figcaption>Success</figcaption></figure>
+      <figure class="spec"><div class="flash" role="status"><span class="flash-text">Todo deleted: Buy milk</span><form><button class="btn btn-small" type="button">Undo</button></form></div><figcaption>After a delete, with Undo (no timer)</figcaption></figure>
+      <figure class="spec"><div class="flash" role="status"><span class="flash-text">Todo deleted: Buy milk</span><form><button class="btn btn-small" type="button" data-demo="focus">Undo</button></form></div><figcaption>Undo focused</figcaption></figure>
+      <figure class="spec"><div class="flash flash-notice" role="status"><span class="flash-text">This can no longer be undone.</span></div><figcaption>Late or repeated Undo</figcaption></figure>
+      <figure class="spec"><div class="flash flash-notice" role="status"><span class="flash-text">That item no longer exists.</span></div><figcaption>Deleted elsewhere (R6)</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Stale panel ===== -->
+  <section class="kit-section" aria-labelledby="h-stale">
+    <div class="kit-head"><h2 id="h-stale" class="display">Stale panel</h2><p class="kit-base">Builds on <b>custom</b>; re-rendered with the current data. R6</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec"><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div><figcaption>On its own (a move, a toggle)</figcaption></figure>
+      <figure class="spec"><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p>
+        <div class="field"><label class="field-label" for="s1">Title</label><div class="field-row"><input class="input" id="s1" type="text" value="Return library books and pay the fine" aria-describedby="s1-cur"><p class="field-current" id="s1-cur">Current value: <b>Return library books</b></p></div></div>
+        <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div></div>
+        <figcaption>With a field: your input kept, the current value beside it</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Confirm ===== -->
+  <section class="kit-section" aria-labelledby="h-confirm">
+    <div class="kit-head"><h2 id="h-confirm" class="display">Confirm card</h2><p class="kit-base">Builds on <b>custom</b>: its own page, not a modal (R4). AC-015, AC-030, AC-032</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Mark 5 todos as done?</h3>
+        <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Mark 5 done</button></form></div>
+        <figcaption>Default</figcaption></figure>
+      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete 'Home'?</h3><p class="confirm-detail">12 todos will be deleted. This can't be undone.</p>
+        <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Delete list</button></form></div>
+        <figcaption>Destructive: the label says what goes</figcaption></figure>
+      <figure class="spec"><div class="confirm">
+        <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This list changed. Review and confirm again.</p></div>
+        <h3 class="confirm-q">Mark 6 todos as done?</h3>
+        <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Mark 6 done</button></form></div>
+        <figcaption>Stale re-confirm, with the new count</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Empty ===== -->
+  <section class="kit-section" aria-labelledby="h-empty">
+    <div class="kit-head"><h2 id="h-empty" class="display">Empty state</h2><p class="kit-base">Builds on <b>custom</b>: a blank note, dashed. AC-010, AC-020</p></div>
+    <div class="grid grid-wide">
+      <figure class="spec"><div class="empty"><h3 class="empty-title">No lists yet</h3><p class="empty-text">Name your first list in the field below, then press Enter.</p></div><figcaption>No lists (first sign-in)</figcaption></figure>
+      <figure class="spec"><div class="empty"><h3 class="empty-title">No todos yet</h3><p class="empty-text">Type your first todo in the field below, then press Enter.</p></div><figcaption>No todos in this list</figcaption></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
