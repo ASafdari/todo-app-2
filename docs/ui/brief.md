@@ -80,6 +80,23 @@ Direction approved 2026-12-08: A, Sticky desk (`directions/a-sticky-desk.html`)
   and the initials circle only (no name); phone row icons right-aligned; phone
   due date as a calendar-icon popup; shown done todos in a separate
   "Completed" group (late spec question).
+- Decided after gate 1 (Ali's late-question answers and `docs/DESIGN.md`,
+  2026-12-08), not open for review:
+  - One centred column, 46 rem at most, at every width. There is no sidebar or
+    tablet-specific layout.
+  - Only notes and the brand mark tilt or cast a shadow. Rows, inputs, buttons
+    and the edit card stay flat (the edit card is a raised surface with a 2 px
+    outline).
+  - Irreversible confirms (Clear completed, Delete list, Delete my data) use
+    the Danger button: alarm-red text and outline on paper. Alarm red is the
+    token for overdue, errors, delete and the stale panel. Lime is only on the
+    primary button, the current chip and the brand mark.
+  - Display type (3.5 rem desktop, 2.75 rem phone) for the list's name and the
+    one headline on Settings, signed-out and error. Headline (2 rem) for the
+    confirm question. Overview note names are 1.75 rem condensed.
+  - Row icons: delete, edit, move handle, at 36 px.
+  - No Undo after Mark all done. Undo exists after completing or deleting a
+    single todo only. Delete list is irreversible.
 
 ## Motion spec (after the screens pass)
 | Element | Trigger | Property | Duration token | Easing token | Reduced motion |
