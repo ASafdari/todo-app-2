@@ -18,7 +18,9 @@
 
 <!-- Each confirm is its own page (R4): one outlined card and a plain Cancel.
      Irreversible confirms use the Danger button and start focus on Cancel;
-     Mark all done uses lime and starts focus on it. Labels say what goes. -->
+     Mark all done uses lime and starts focus on it. Labels say what goes.
+     The dot before a list's name carries that list's note hue (data-hue, keyed
+     to the list's id), the same as its note on the overview and list page. -->
 
 <section class="state" id="delete-list" aria-labelledby="delete-list-l">
   <p class="state-label" id="delete-list-l">Delete list: <b>default</b></p>
@@ -29,9 +31,9 @@
   </header>
   <main class="page">
     <div class="confirm">
-      <h1 class="confirm-q">Delete ‘Home’?</h1>
+      <h1 class="confirm-q">Delete <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h1>
       <p class="confirm-detail">12 todos will be deleted.</p>
-      <p class="confirm-final">This can't be undone.</p>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="overview.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit">Delete list</button></form>
     </div>
   </main>
@@ -46,9 +48,9 @@
   </header>
   <div class="page">
     <div class="confirm">
-      <h2 class="confirm-q">Delete ‘Home’?</h2>
+      <h2 class="confirm-q">Delete <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h2>
       <p class="confirm-detail">12 todos will be deleted.</p>
-      <p class="confirm-final">This can't be undone.</p>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="overview.html"><a class="btn btn-plain" href="list.html" data-demo="focus">Cancel</a><button class="btn btn-danger" type="submit">Delete list</button></form>
     </div>
   </div>
@@ -64,9 +66,9 @@
   <div class="page">
     <div class="confirm">
       <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This list changed. Review and confirm again.</p></div>
-      <h2 class="confirm-q">Delete ‘Home’?</h2>
+      <h2 class="confirm-q">Delete <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h2>
       <p class="confirm-detail"><b class="new-count">14</b> todos will be deleted.</p>
-      <p class="confirm-final">This can't be undone.</p>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="overview.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit">Delete list</button></form>
     </div>
   </div>
@@ -81,9 +83,9 @@
   </header>
   <div class="page">
     <div class="confirm">
-      <h2 class="confirm-q">Delete ‘Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.’?</h2>
+      <h2 class="confirm-q">Delete <span class="list-dot" data-hue="2" aria-hidden="true"></span>‘Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.’?</h2>
       <p class="confirm-detail">12 todos will be deleted.</p>
-      <p class="confirm-final">This can't be undone.</p>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="overview.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit">Delete list</button></form>
     </div>
   </div>
@@ -98,9 +100,9 @@
   </header>
   <div class="page">
     <div class="confirm">
-      <h2 class="confirm-q">Delete ‘Home’?</h2>
+      <h2 class="confirm-q">Delete <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h2>
       <p class="confirm-detail">500 todos will be deleted.</p>
-      <p class="confirm-final">This can't be undone.</p>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="overview.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit">Delete list</button></form>
     </div>
   </div>
@@ -115,16 +117,16 @@
   </header>
   <div class="page">
     <div class="confirm">
-      <h2 class="confirm-q">Delete ‘Garden’?</h2>
+      <h2 class="confirm-q">Delete <span class="list-dot" data-hue="4" aria-hidden="true"></span>‘Garden’?</h2>
       <p class="confirm-detail">1 todo will be deleted.</p>
-      <p class="confirm-final">This can't be undone.</p>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="overview.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit">Delete list</button></form>
     </div>
   </div>
 </section>
 
 <section class="state" id="delete-list-flight" aria-labelledby="delete-list-flight-l">
-  <p class="state-label" id="delete-list-flight-l">Delete list: <b>in flight</b> (Confirm pressed; disabled until the page loads, AC-028)</p>
+  <p class="state-label" id="delete-list-flight-l">Delete list: <b>in flight</b> (Confirm pressed; Cancel and the confirm are both disabled until the page loads, AC-028)</p>
   <header class="top">
     <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
     <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
@@ -132,10 +134,10 @@
   </header>
   <div class="page">
     <div class="confirm">
-      <h2 class="confirm-q">Delete ‘Home’?</h2>
+      <h2 class="confirm-q">Delete <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h2>
       <p class="confirm-detail">12 todos will be deleted.</p>
-      <p class="confirm-final">This can't be undone.</p>
-      <form class="confirm-bar" action="overview.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit" disabled>Deleting…</button></form>
+      <p class="confirm-final">This can’t be undone.</p>
+      <form class="confirm-bar" action="overview.html"><button class="btn btn-plain" type="button" disabled>Cancel</button><button class="btn btn-danger" type="submit" disabled>Deleting…</button></form>
     </div>
   </div>
 </section>
@@ -150,7 +152,7 @@
   <div class="page">
     <div class="confirm">
       <h2 class="confirm-q">Mark 5 todos as done?</h2>
-      <p class="confirm-detail">They stay in ‘Home’, under Completed.</p>
+      <p class="confirm-detail">They stay in <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’, under Completed.</p>
       <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit">Mark 5 done</button></form>
     </div>
   </div>
@@ -166,7 +168,7 @@
   <div class="page">
     <div class="confirm">
       <h2 class="confirm-q">Mark 5 todos as done?</h2>
-      <p class="confirm-detail">They stay in ‘Home’, under Completed.</p>
+      <p class="confirm-detail">They stay in <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’, under Completed.</p>
       <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit" data-demo="focus">Mark 5 done</button></form>
     </div>
   </div>
@@ -183,7 +185,7 @@
     <div class="confirm">
       <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This list changed. Review and confirm again.</p></div>
       <h2 class="confirm-q">Mark <b class="new-count">6</b> todos as done?</h2>
-      <p class="confirm-detail">They stay in ‘Home’, under Completed.</p>
+      <p class="confirm-detail">They stay in <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’, under Completed.</p>
       <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit">Mark 6 done</button></form>
     </div>
   </div>
@@ -199,14 +201,14 @@
   <div class="page">
     <div class="confirm">
       <h2 class="confirm-q">Mark 1 todo as done?</h2>
-      <p class="confirm-detail">It stays in ‘Home’, under Completed.</p>
+      <p class="confirm-detail">It stays in <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’, under Completed.</p>
       <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit">Mark 1 done</button></form>
     </div>
   </div>
 </section>
 
 <section class="state" id="mark-done-flight" aria-labelledby="mark-done-flight-l">
-  <p class="state-label" id="mark-done-flight-l">Mark all done: <b>in flight</b> (Confirm pressed; disabled until the page loads)</p>
+  <p class="state-label" id="mark-done-flight-l">Mark all done: <b>in flight</b> (Confirm pressed; Cancel and the confirm are both disabled until the page loads, AC-028)</p>
   <header class="top">
     <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
     <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
@@ -215,8 +217,8 @@
   <div class="page">
     <div class="confirm">
       <h2 class="confirm-q">Mark 5 todos as done?</h2>
-      <p class="confirm-detail">They stay in ‘Home’, under Completed.</p>
-      <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-primary" type="submit" disabled>Marking…</button></form>
+      <p class="confirm-detail">They stay in <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’, under Completed.</p>
+      <form class="confirm-bar" action="list.html"><button class="btn btn-plain" type="button" disabled>Cancel</button><button class="btn btn-primary" type="submit" disabled>Marking…</button></form>
     </div>
   </div>
 </section>
@@ -230,8 +232,8 @@
   </header>
   <div class="page">
     <div class="confirm">
-      <h2 class="confirm-q">Delete 3 completed todos from ‘Home’?</h2>
-      <p class="confirm-final">This can't be undone.</p>
+      <h2 class="confirm-q">Delete 3 completed todos from <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h2>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit">Delete 3 todos</button></form>
     </div>
   </div>
@@ -247,8 +249,8 @@
   <div class="page">
     <div class="confirm">
       <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This list changed. Review and confirm again.</p></div>
-      <h2 class="confirm-q">Delete <b class="new-count">4</b> completed todos from ‘Home’?</h2>
-      <p class="confirm-final">This can't be undone.</p>
+      <h2 class="confirm-q">Delete <b class="new-count">4</b> completed todos from <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h2>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit">Delete 4 todos</button></form>
     </div>
   </div>
@@ -263,8 +265,8 @@
   </header>
   <div class="page">
     <div class="confirm">
-      <h2 class="confirm-q">Delete 48 completed todos from ‘Home’?</h2>
-      <p class="confirm-final">This can't be undone.</p>
+      <h2 class="confirm-q">Delete 48 completed todos from <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h2>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit">Delete 48 todos</button></form>
     </div>
   </div>
@@ -279,15 +281,15 @@
   </header>
   <div class="page">
     <div class="confirm">
-      <h2 class="confirm-q">Delete 1 completed todo from ‘Home’?</h2>
-      <p class="confirm-final">This can't be undone.</p>
+      <h2 class="confirm-q">Delete 1 completed todo from <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h2>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit">Delete 1 todo</button></form>
     </div>
   </div>
 </section>
 
 <section class="state" id="clear-done-flight" aria-labelledby="clear-done-flight-l">
-  <p class="state-label" id="clear-done-flight-l">Clear completed: <b>in flight</b> (Confirm pressed; disabled until the page loads)</p>
+  <p class="state-label" id="clear-done-flight-l">Clear completed: <b>in flight</b> (Confirm pressed; Cancel and the confirm are both disabled until the page loads, AC-028)</p>
   <header class="top">
     <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
     <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
@@ -295,9 +297,9 @@
   </header>
   <div class="page">
     <div class="confirm">
-      <h2 class="confirm-q">Delete 3 completed todos from ‘Home’?</h2>
-      <p class="confirm-final">This can't be undone.</p>
-      <form class="confirm-bar" action="list.html"><a class="btn btn-plain" href="list.html">Cancel</a><button class="btn btn-danger" type="submit" disabled>Deleting…</button></form>
+      <h2 class="confirm-q">Delete 3 completed todos from <span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</h2>
+      <p class="confirm-final">This can’t be undone.</p>
+      <form class="confirm-bar" action="list.html"><button class="btn btn-plain" type="button" disabled>Cancel</button><button class="btn btn-danger" type="submit" disabled>Deleting…</button></form>
     </div>
   </div>
 </section>
@@ -318,15 +320,15 @@
         <li>all your todos</li>
         <li>your settings, including your timezone</li>
       </ul>
-      <p class="confirm-detail">You'll be signed out in every browser. Your sign-in account stays, so you can sign in again and start fresh.</p>
-      <p class="confirm-final">This can't be undone.</p>
+      <p class="confirm-detail">You’ll be signed out in every browser. Your sign-in account stays, so you can sign in again and start fresh.</p>
+      <p class="confirm-final">This can’t be undone.</p>
       <form class="confirm-bar" action="signed-out.html#data-deleted"><a class="btn btn-plain" href="settings.html">Cancel</a><button class="btn btn-danger" type="submit">Delete my data</button></form>
     </div>
   </div>
 </section>
 
 <section class="state" id="delete-data-flight" aria-labelledby="delete-data-flight-l">
-  <p class="state-label" id="delete-data-flight-l">Delete my data: <b>in flight</b> (Confirm pressed; disabled until the page loads)</p>
+  <p class="state-label" id="delete-data-flight-l">Delete my data: <b>in flight</b> (Confirm pressed; Cancel and the confirm are both disabled until the page loads, AC-028)</p>
   <header class="top">
     <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
     <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
@@ -341,9 +343,9 @@
         <li>all your todos</li>
         <li>your settings, including your timezone</li>
       </ul>
-      <p class="confirm-detail">You'll be signed out in every browser. Your sign-in account stays, so you can sign in again and start fresh.</p>
-      <p class="confirm-final">This can't be undone.</p>
-      <form class="confirm-bar" action="signed-out.html#data-deleted"><a class="btn btn-plain" href="settings.html">Cancel</a><button class="btn btn-danger" type="submit" disabled>Deleting…</button></form>
+      <p class="confirm-detail">You’ll be signed out in every browser. Your sign-in account stays, so you can sign in again and start fresh.</p>
+      <p class="confirm-final">This can’t be undone.</p>
+      <form class="confirm-bar" action="signed-out.html#data-deleted"><button class="btn btn-plain" type="button" disabled>Cancel</button><button class="btn btn-danger" type="submit" disabled>Deleting…</button></form>
     </div>
   </div>
 </section>

@@ -188,7 +188,7 @@
         <figcaption>Default</figcaption></figure>
       <figure class="spec"><div class="field"><label class="field-label" for="d2">Due date</label><input class="input" id="d2" type="date" data-demo="focus"></div>
         <figcaption>Focused, empty (the date is optional)</figcaption></figure>
-      <figure class="spec"><div class="field"><label class="field-label" for="d3">Due date</label><input class="input" id="d3" type="date" aria-invalid="true" aria-describedby="d3-err"><p class="field-error" id="d3-err">Enter a date between 1900-01-01 and 9999-12-31.</p></div>
+      <figure class="spec"><div class="field"><label class="field-label" for="d3">Due date</label><input class="input" id="d3" type="date" aria-invalid="true" aria-describedby="d3-err"><p class="field-error" id="d3-err">Enter a date between <span class="nowrap">1 Jan 1900</span> and <span class="nowrap">31 Dec 9999</span>.</p></div>
         <figcaption>Error (AC-023)</figcaption></figure>
     </div>
   </section>
@@ -215,10 +215,10 @@
       <figure class="spec">
         <nav class="chips" aria-label="Lists">
           <a class="chip" href="#"><span class="chip-name">All lists</span></a>
-          <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#" data-demo="hover"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#" data-demo="focus"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garden</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#" data-demo="hover"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#" data-demo="focus"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garden</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
         </nav>
         <figcaption>All lists, current (lime), hover (Work), focus (Groceries), default (Garden); the count is open todos</figcaption>
       </figure>
@@ -226,10 +226,10 @@
         <div class="phone"><div class="page">
           <nav class="chips" aria-label="Lists on phone">
             <a class="chip" href="#"><span class="chip-name">All lists</span></a>
-            <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
-            <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
-            <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
-            <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Trip to Lisbon</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
+            <a class="chip" data-hue="1" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+            <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+            <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+            <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Trip to Lisbon</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
           </nav>
         </div></div>
         <figcaption>360 px: one line, scrolls sideways</figcaption>
@@ -237,64 +237,64 @@
       <figure class="spec">
         <nav class="chips" aria-label="Lists, long name">
           <a class="chip" href="#"><span class="chip-name">All lists</span></a>
-          <a class="chip note-mint" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
         </nav>
         <figcaption>Long name: capped width, one line with an ellipsis; the link keeps the full name as its accessible name</figcaption>
       </figure>
       <figure class="spec">
         <nav class="chips" aria-label="Lists, 50 lists">
           <a class="chip" href="#"><span class="chip-name">All lists</span></a>
-          <a class="chip note-lavender" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">7<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">1<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garden</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Trip to Lisbon</span><span class="chip-count">2<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Books to read</span><span class="chip-count">9<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Birthday gifts</span><span class="chip-count">3<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Car</span><span class="chip-count">10<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Bills</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Recipes</span><span class="chip-count">11<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Gym</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Kids school</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Holiday packing</span><span class="chip-count">6<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Plants</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Taxes</span><span class="chip-count">7<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Bike</span><span class="chip-count">1<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Dentist</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Wedding</span><span class="chip-count">2<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Flat move</span><span class="chip-count">9<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Reading group</span><span class="chip-count">3<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Allotment</span><span class="chip-count">10<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Christmas</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Spanish</span><span class="chip-count">11<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Running</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Insurance</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Office</span><span class="chip-count">6<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Side project</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Podcast</span><span class="chip-count">7<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Cleaning</span><span class="chip-count">1<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Laundry</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Pets</span><span class="chip-count">2<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Vet</span><span class="chip-count">9<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Mum</span><span class="chip-count">3<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Dad</span><span class="chip-count">10<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Gifts</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Films</span><span class="chip-count">11<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Music</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Camping</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Weekend</span><span class="chip-count">6<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Ideas</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Shopping</span><span class="chip-count">7<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">DIY</span><span class="chip-count">1<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garage</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Bathroom</span><span class="chip-count">2<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Kitchen</span><span class="chip-count">9<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Paperwork</span><span class="chip-count">3<span class="sr-only"> open</span></span></a>
-          <a class="chip note-sky" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Pension</span><span class="chip-count">10<span class="sr-only"> open</span></span></a>
-          <a class="chip note-peach" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Charity</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
-          <a class="chip note-lavender" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Volunteering</span><span class="chip-count">11<span class="sr-only"> open</span></span></a>
-          <a class="chip note-mint" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Newsletter</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">7<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">1<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garden</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Trip to Lisbon</span><span class="chip-count">2<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Books to read</span><span class="chip-count">9<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Birthday gifts</span><span class="chip-count">3<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Car</span><span class="chip-count">10<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Bills</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Recipes</span><span class="chip-count">11<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Gym</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Kids school</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Holiday packing</span><span class="chip-count">6<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Plants</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Taxes</span><span class="chip-count">7<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Bike</span><span class="chip-count">1<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Dentist</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Wedding</span><span class="chip-count">2<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Flat move</span><span class="chip-count">9<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Reading group</span><span class="chip-count">3<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Allotment</span><span class="chip-count">10<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Christmas</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Spanish</span><span class="chip-count">11<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Running</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Insurance</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Office</span><span class="chip-count">6<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Side project</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Podcast</span><span class="chip-count">7<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Cleaning</span><span class="chip-count">1<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Laundry</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Pets</span><span class="chip-count">2<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Vet</span><span class="chip-count">9<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Mum</span><span class="chip-count">3<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Dad</span><span class="chip-count">10<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Gifts</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Films</span><span class="chip-count">11<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Music</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Camping</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Weekend</span><span class="chip-count">6<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Ideas</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Shopping</span><span class="chip-count">7<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">DIY</span><span class="chip-count">1<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garage</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Bathroom</span><span class="chip-count">2<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Kitchen</span><span class="chip-count">9<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Paperwork</span><span class="chip-count">3<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Pension</span><span class="chip-count">10<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Charity</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Volunteering</span><span class="chip-count">11<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Newsletter</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
         </nav>
         <figcaption>50 lists (the limit): one line at every width, scrolls sideways under a right-edge fade</figcaption>
       </figure>
@@ -306,31 +306,31 @@
     <div class="kit-head"><h2 id="h-notes" class="display">Note</h2><p class="kit-base">Builds on <b>custom</b>. Pastel and black ink in both modes. AC-010, AC-020</p></div>
     <div class="grid grid-wide">
       <figure class="spec">
-        <div class="note note-lavender"><h3 class="note-title">Home</h3><p class="note-sub">5 open, <span class="note-overdue">1 overdue</span></p></div>
-        <figcaption>The list's header note, with an overdue count</figcaption>
+        <div class="note" data-hue="1"><h3 class="note-title">Home</h3><p class="note-sub">5 open, <span class="note-overdue">1 overdue</span></p></div>
+        <figcaption>The list’s header note, with an overdue count</figcaption>
       </figure>
       <figure class="spec">
-        <div class="phone"><div class="page"><div class="note note-sky"><h3 class="note-title">Groceries</h3><p class="note-sub">8 open</p></div></div></div>
+        <div class="phone"><div class="page"><div class="note" data-hue="3"><h3 class="note-title">Groceries</h3><p class="note-sub">8 open</p></div></div></div>
         <figcaption>360 px: the same −1.5° tilt and shadow</figcaption>
       </figure>
     </div>
     <figure class="spec">
       <ul class="notes">
-        <li><a class="card note-lavender" href="#"><span class="card-title">Home</span><span class="card-meta">5 open <span class="badge">1 overdue</span></span></a></li>
-        <li><a class="card note-mint" href="#"><span class="card-title">Work</span><span class="card-meta">12 open</span></a></li>
-        <li><a class="card note-sky" href="#" data-demo="hover"><span class="card-title">Groceries</span><span class="card-meta">8 open</span></a></li>
-        <li><a class="card note-peach" href="#" data-demo="focus"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open <span class="badge">2 overdue</span></span></a></li>
-        <li><a class="card note-lavender" href="#"><span class="card-title">Garden</span><span class="card-meta">0 open</span></a></li>
+        <li><a class="card" data-hue="1" href="#"><span class="card-title">Home</span><span class="card-meta">5 open <span class="badge">1 overdue</span></span></a></li>
+        <li><a class="card" data-hue="2" href="#"><span class="card-title">Work</span><span class="card-meta">12 open</span></a></li>
+        <li><a class="card" data-hue="3" href="#" data-demo="hover"><span class="card-title">Groceries</span><span class="card-meta">8 open</span></a></li>
+        <li><a class="card" data-hue="1" href="#" data-demo="focus"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open <span class="badge">2 overdue</span></span></a></li>
+        <li><a class="card" data-hue="4" href="#"><span class="card-title">Garden</span><span class="card-meta">0 open</span></a></li>
       </ul>
       <figcaption>Overview cards: tilt alternates −1.5° / +1.2°; overdue as a labelled count; hover (Groceries), focus (Trip to Lisbon)</figcaption>
     </figure>
     <figure class="spec">
       <div class="phone"><div class="page">
         <ul class="notes">
-          <li><a class="card note-lavender" href="#"><span class="card-title">Home</span><span class="card-meta">5 open <span class="badge">1 overdue</span></span></a></li>
-          <li><a class="card note-mint" href="#"><span class="card-title">Work</span><span class="card-meta">12 open</span></a></li>
-          <li><a class="card note-sky" href="#"><span class="card-title">Groceries</span><span class="card-meta">8 open</span></a></li>
-          <li><a class="card note-peach" href="#"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open</span></a></li>
+          <li><a class="card" data-hue="1" href="#"><span class="card-title">Home</span><span class="card-meta">5 open <span class="badge">1 overdue</span></span></a></li>
+          <li><a class="card" data-hue="2" href="#"><span class="card-title">Work</span><span class="card-meta">12 open</span></a></li>
+          <li><a class="card" data-hue="3" href="#"><span class="card-title">Groceries</span><span class="card-meta">8 open</span></a></li>
+          <li><a class="card" data-hue="1" href="#"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open</span></a></li>
         </ul>
       </div></div>
       <figcaption>360 px overview: two notes across, still alternating −1.5° / +1.2°</figcaption>
@@ -338,12 +338,12 @@
     <h3 class="kit-sub">Long name (200 characters)</h3>
     <div class="grid grid-wide">
       <figure class="spec">
-        <div class="note note-mint"><h3 class="note-title note-title-long">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</h3><p class="note-sub">12 open</p></div>
+        <div class="note" data-hue="2"><h3 class="note-title note-title-long">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</h3><p class="note-sub">12 open</p></div>
         <figcaption>Header note: over ~60 characters the name steps down to the Headline role (2 rem) and wraps in full, never clipped</figcaption>
       </figure>
       <figure class="spec">
-        <ul class="notes" style="grid-template-columns: minmax(0, 18rem)"><li><a class="card note-mint" href="#"><span class="card-title">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span class="card-meta">12 open</span></a></li></ul>
-        <figcaption>Overview card: the name is clamped to 3 lines; the full name is on the list page and in the link's accessible name</figcaption>
+        <ul class="notes" style="grid-template-columns: minmax(0, 18rem)"><li><a class="card" data-hue="2" href="#"><span class="card-title">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span class="card-meta">12 open</span></a></li></ul>
+        <figcaption>Overview card: the name is clamped to 3 lines; the full name is on the list page and in the link’s accessible name</figcaption>
       </figure>
     </div>
   </section>
@@ -353,7 +353,7 @@
     <div class="kit-head"><h2 id="h-badge" class="display">Overdue badge</h2><p class="kit-base">Builds on <b>custom</b>. Always a word, never colour alone. AC-050</p></div>
     <div class="grid">
       <figure class="spec"><div class="spec-row"><span class="row-meta">Due 5 Dec <span class="badge">Overdue</span></span></div><figcaption>In a row</figcaption></figure>
-      <figure class="spec"><div class="card note-peach tilt-alt" style="min-height:0"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open <span class="badge">2 overdue</span></span></div><figcaption>On a note: alarm ink on pastel, in both modes</figcaption></figure>
+      <figure class="spec"><div class="card tilt-alt" data-hue="1" style="min-height:0"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open <span class="badge">2 overdue</span></span></div><figcaption>On a note: alarm ink on pastel, in both modes</figcaption></figure>
     </div>
   </section>
 
@@ -562,7 +562,7 @@
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books'"><svg><use href="#i-del"/></svg></button></form>
               <details class="row-edit" role="group" aria-label="Edit 'Return library books'" open><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary>
                 <form class="edit-form">
-                  <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div>
+                  <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Someone changed this in another tab. Compare with the current values below, then save again.</p></div>
                   <div class="field"><label class="field-label" for="e5a">Title</label><div class="field-row"><input class="input" id="e5a" type="text" value="Return library books and pay the fine" aria-describedby="e5a-cur"><p class="field-current" id="e5a-cur">Current value: <b>Return library books</b></p></div></div>
                   <div class="field edit-date"><label class="field-label" for="e5b">Due date</label><input class="input" id="e5b" type="date" value="2026-12-12"></div>
                   <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
@@ -640,7 +640,7 @@
           </ul>
           <a class="more" href="#">Show 2 completed</a>
         </div>
-        <figcaption>Collapsed (the default on every visit): a "Show N completed" link, works without JS (AC-027)</figcaption>
+        <figcaption>Collapsed (the default on every visit): a “Show N completed” link, works without JS (AC-027)</figcaption>
       </figure>
       <figure class="spec">
         <div class="actions" style="margin: 0">
@@ -738,7 +738,7 @@
             <span class="add-date"><label class="sr-only" for="a9d">Due date</label><input class="input" id="a9d" type="date" value="2026-12-18"></span>
             <button class="btn btn-primary" type="button">Add</button>
           </div>
-          <p class="form-error" id="a9-err" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Couldn't save. Try again.</p>
+          <p class="form-error" id="a9-err" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Couldn’t save. Try again.</p>
         </form>
         <figcaption>Save failed (R7): nothing saved, input kept, form-level message announced</figcaption>
       </figure>
@@ -801,7 +801,7 @@
       <figure class="spec"><div class="flash" role="status"><span class="flash-text">List created: Groceries</span></div><figcaption>Success naming the item</figcaption></figure>
       <figure class="spec"><div class="flash" role="status"><span class="flash-text">Todo updated: Buy milk</span></div><figcaption>After an edit</figcaption></figure>
       <figure class="spec"><div class="flash" role="status"><span class="flash-text">List deleted: Groceries</span></div><figcaption>After Delete list (no Undo)</figcaption></figure>
-      <figure class="spec"><div class="flash" role="status"><span class="flash-text">'Buy milk' marked done</span><form><button class="btn btn-small" type="button">Undo</button></form></div><figcaption>After completing one todo, with Undo (AC-025, AC-029)</figcaption></figure>
+      <figure class="spec"><div class="flash" role="status"><span class="flash-text">‘Buy milk’ marked done</span><form><button class="btn btn-small" type="button">Undo</button></form></div><figcaption>After completing one todo, with Undo (AC-025, AC-029)</figcaption></figure>
       <figure class="spec"><div class="flash" role="status"><span class="flash-text">Todo deleted: Sort the winter clothes into keep and donate piles, wash the jumpers that smell of the loft, take the donate bag to the charity shop on Saturday morning, and put the summer things in the vacuum bags.</span><form><button class="btn btn-small" type="button">Undo</button></form></div><figcaption>A long title: clamped to 2 lines, Undo stays in reach</figcaption></figure>
       <figure class="spec"><div class="flash" role="status"><span class="flash-text">Todo deleted: Buy milk</span><form><button class="btn btn-small" type="button">Undo</button></form></div><figcaption>After a delete, with Undo (no timer)</figcaption></figure>
       <figure class="spec"><div class="flash" role="status"><span class="flash-text">Todo deleted: Buy milk</span><form><button class="btn btn-small" type="button" data-demo="focus">Undo</button></form></div><figcaption>Undo focused</figcaption></figure>
@@ -814,8 +814,8 @@
   <section class="kit-section" id="c-stale" aria-labelledby="h-stale">
     <div class="kit-head"><h2 id="h-stale" class="display">Stale panel</h2><p class="kit-base">Builds on <b>custom</b>; re-rendered with the current data. R6</p></div>
     <div class="grid grid-wide">
-      <figure class="spec"><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div><figcaption>On its own (a move, a toggle)</figcaption></figure>
-      <figure class="spec"><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p>
+      <figure class="spec"><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Someone changed this in another tab. Compare with the current values below, then save again.</p></div><figcaption>On its own (a move, a toggle)</figcaption></figure>
+      <figure class="spec"><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Someone changed this in another tab. Compare with the current values below, then save again.</p>
         <div class="field"><label class="field-label" for="s1">Title</label><div class="field-row"><input class="input" id="s1" type="text" value="Return library books and pay the fine" aria-describedby="s1-cur"><p class="field-current" id="s1-cur">Current value: <b>Return library books</b></p></div></div>
         <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div></div>
         <figcaption>With a field: your input kept, the current value beside it</figcaption></figure>
@@ -829,10 +829,10 @@
       <figure class="spec"><div class="confirm"><h3 class="confirm-q">Mark 5 todos as done?</h3>
         <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Mark 5 done</button></form></div>
         <figcaption>Reversible (Mark all done): the lime primary</figcaption></figure>
-      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete 'Home'?</h3><p class="confirm-detail">12 todos will be deleted. This can't be undone.</p>
+      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete ‘Home’?</h3><p class="confirm-detail">12 todos will be deleted. This can’t be undone.</p>
         <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-danger" type="button">Delete list</button></form></div>
         <figcaption>Irreversible (Delete list, Clear completed, Delete my data): the danger button, alarm text and outline on paper; the label says what goes</figcaption></figure>
-      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete 3 completed todos from ‘Home’?</h3><p class="confirm-detail">This can't be undone.</p>
+      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete 3 completed todos from ‘Home’?</h3><p class="confirm-detail">This can’t be undone.</p>
         <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-danger" type="button" data-demo="hover">Delete 3 todos</button></form></div>
         <figcaption>Irreversible, hover: the alarm wash</figcaption></figure>
       <figure class="spec"><div class="confirm">

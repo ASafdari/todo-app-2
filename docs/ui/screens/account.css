@@ -42,6 +42,21 @@ body { min-height: 100dvh; }
   min-width: calc(var(--spacing-6) * 5);
   white-space: nowrap;
 }
+/* The list a confirm acts on carries its note hue as a dot (the card itself
+   stays paper; DESIGN.md: only paper notes lift). */
+.list-dot {
+  display: inline-block;
+  width: var(--spacing-4);
+  height: var(--spacing-4);
+  margin-right: var(--spacing-2);
+  vertical-align: baseline;
+  background: var(--note, var(--color-note-lavender));
+  border: var(--border-width-line) solid var(--color-on-note);
+  border-radius: 50%;
+}
+:root[data-theme="dark"] .list-dot { border-color: var(--color-border); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .list-dot { border-color: var(--color-border); } }
+
 /* DESIGN.md Buttons > Danger: alarm text and outline on paper, alarm-wash on
    hover. Overrides app.css's solid fill; in flight it stays Disabled. */
 .confirm-bar .btn-danger:not(:disabled) { color: var(--color-danger); background: var(--color-surface); border-color: var(--color-danger); }
@@ -57,6 +72,10 @@ body { min-height: 100dvh; }
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;
 }
+.back-link { padding-inline: 0; }
+.page > .back-link + .flash,
+.page > .back-link + .stale { margin-top: var(--spacing-4); }
+.page > .back-link + .settings-head { margin-top: var(--spacing-6); }
 .page > .flash + .settings-head,
 .page > .stale + .settings-head { margin-top: var(--spacing-6); }
 .panel {
@@ -85,7 +104,7 @@ body { min-height: 100dvh; }
 }
 .danger-zone p { margin: 0; max-width: 46ch; }
 
-.use-zone { justify-self: start; margin-top: var(--spacing-2); }
+.use-zone { justify-self: start; max-width: 100%; margin-top: var(--spacing-2); white-space: normal; overflow-wrap: anywhere; text-align: start; }
 
 /* ---------- Signed out and error: one 46rem column, notes in flow ---------- */
 .state-full { overflow-x: clip; }
@@ -117,6 +136,13 @@ body { min-height: 100dvh; }
 }
 .out-head-long { font-size: var(--text-3xl); line-height: var(--leading-snug); text-wrap: pretty; }
 .lede { margin: 0; font-size: var(--text-lg); max-width: 40ch; }
+/* The page's actions: the primary first, the way back secondary beside it. */
+.out-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3); max-width: 100%; }
+.out-actions form { margin: 0; max-width: 100%; }
+/* R7: the request's OpenTelemetry trace id, an id only (AC-063). */
+.ref { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.out .flash-notice { display: grid; gap: var(--spacing-1); }
+.out .flash-notice p { margin: 0; }
 
 /* A 200-character list name in a button: one line, ellipsis; the full name
    stays in the DOM, so the accessible name is whole. */
@@ -185,7 +211,15 @@ body { min-height: 100dvh; }
   .out { padding: var(--spacing-6) var(--spacing-4) var(--spacing-6); }
   .out-head { font-size: var(--text-5xl); }
   .out-head-long { font-size: var(--text-2xl); }
-  /* Cancel sits on the card's text edge, the primary on the right. */
-  .confirm .confirm-bar { justify-content: space-between; }
-  .confirm .confirm-bar .btn-plain { padding-inline: 0; }
+  /* Cancel and the primary split the row in two equal halves; when a half
+     is too narrow for its label (200% text), they stack full width instead. */
+  .confirm .confirm-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--spacing-7) * 2)), 1fr)); }
+  .confirm .confirm-bar > .btn,
+  .confirm .confirm-bar :is(.btn-primary, .btn-danger) { width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Very narrow column (200% text on a phone; never at 100% text above 240 px):
+   the display heading steps down so one word fits the column. */
+@container (max-width: 15rem) {
+  .settings-head { font-size: var(--text-3xl); }
 }

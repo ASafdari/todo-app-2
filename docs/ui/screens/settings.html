@@ -41,6 +41,7 @@
     <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
   </header>
   <main class="page">
+    <a class="btn btn-plain back-link" href="overview.html">Back to lists</a>
     <div class="flash" role="status" hidden id="saved"><span class="flash-text">Timezone saved</span></div>
     <h1 class="settings-head">Settings</h1>
     <form class="panel settings-form" id="tz-form" action="#default">
@@ -48,13 +49,13 @@
         <label class="field-label" for="tz-1">Timezone</label>
         <span class="select"><select class="input" id="tz-1" name="timezone" data-value="UTC" aria-describedby="tz-1-hint"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
         <button class="btn btn-small use-zone" type="button" data-use="tz-1">Use Europe/Amsterdam</button>
-        <p class="field-hint" id="tz-1-hint">A todo counts as overdue from the day after its due date, in this timezone.</p>
+        <p class="field-hint" id="tz-1-hint">A todo counts as overdue from the day after its due date, in this timezone. Overdue badges update when you save.</p>
       </div>
       <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save timezone</button></div>
     </form>
     <section class="panel danger-zone" aria-labelledby="dz-1">
       <h2 id="dz-1">Delete my data</h2>
-      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <p>Deletes all your lists, todos and settings, and signs you out. You’ll confirm on the next page.</p>
       <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
     </section>
   </main>
@@ -68,6 +69,7 @@
     <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
   </header>
   <div class="page">
+    <a class="btn btn-plain back-link" href="overview.html">Back to lists</a>
     <h2 class="settings-head">Settings</h2>
     <form class="panel settings-form" action="#invalid">
       <div class="field">
@@ -75,13 +77,13 @@
         <span class="select"><select class="input" id="tz-2" name="timezone" data-value="UTC" aria-invalid="true" aria-describedby="tz-2-err tz-2-hint"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
         <p class="field-error" id="tz-2-err">Choose a timezone from the list.</p>
         <button class="btn btn-small use-zone" type="button" data-use="tz-2">Use Europe/Amsterdam</button>
-        <p class="field-hint" id="tz-2-hint">A todo counts as overdue from the day after its due date, in this timezone.</p>
+        <p class="field-hint" id="tz-2-hint">A todo counts as overdue from the day after its due date, in this timezone. Overdue badges update when you save.</p>
       </div>
       <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save timezone</button></div>
     </form>
     <section class="panel danger-zone" aria-labelledby="dz-2">
       <h3 id="dz-2">Delete my data</h3>
-      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <p>Deletes all your lists, todos and settings, and signs you out. You’ll confirm on the next page.</p>
       <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
     </section>
   </div>
@@ -95,7 +97,8 @@
     <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
   </header>
   <div class="page">
-    <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div>
+    <a class="btn btn-plain back-link" href="overview.html">Back to lists</a>
+    <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Someone changed this in another tab. Compare with the current values below, then save again.</p></div>
     <h2 class="settings-head">Settings</h2>
     <form class="panel settings-form" action="#stale">
       <div class="field">
@@ -108,34 +111,58 @@
     </form>
     <section class="panel danger-zone" aria-labelledby="dz-3">
       <h3 id="dz-3">Delete my data</h3>
-      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <p>Deletes all your lists, todos and settings, and signs you out. You’ll confirm on the next page.</p>
       <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
     </section>
   </div>
 </section>
 
 <section class="state" id="flash" aria-labelledby="flash-l">
-  <p class="state-label" id="flash-l">Settings: <b>flash after Save timezone</b></p>
+  <p class="state-label" id="flash-l">Settings: <b>flash after Save timezone</b> (the saved zone is now the browser’s, so “Use Europe/Amsterdam” is gone)</p>
   <header class="top">
     <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
     <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh" aria-current="page">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
     <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
   </header>
   <div class="page">
+    <a class="btn btn-plain back-link" href="overview.html">Back to lists</a>
     <div class="flash" role="status"><span class="flash-text">Timezone saved</span></div>
     <h2 class="settings-head">Settings</h2>
     <form class="panel settings-form" action="#flash">
       <div class="field">
         <label class="field-label" for="tz-4">Timezone</label>
         <span class="select"><select class="input" id="tz-4" name="timezone" data-value="Europe/Amsterdam" aria-describedby="tz-4-hint"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
-        <button class="btn btn-small use-zone" type="button" data-use="tz-4">Use Europe/Amsterdam</button>
-        <p class="field-hint" id="tz-4-hint">A todo counts as overdue from the day after its due date, in this timezone.</p>
+        <p class="field-hint" id="tz-4-hint">A todo counts as overdue from the day after its due date, in this timezone. Overdue badges update when you save.</p>
       </div>
       <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save timezone</button></div>
     </form>
     <section class="panel danger-zone" aria-labelledby="dz-4">
       <h3 id="dz-4">Delete my data</h3>
-      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <p>Deletes all your lists, todos and settings, and signs you out. You’ll confirm on the next page.</p>
+      <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
+    </section>
+
+<section class="state" id="same-zone" aria-labelledby="same-zone-l">
+  <p class="state-label" id="same-zone-l">Settings: <b>the browser’s zone is the saved zone</b> (AC-060: no “Use &lt;zone&gt;” button)</p>
+  <header class="top">
+    <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
+    <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh" aria-current="page">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
+    <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
+  </header>
+  <div class="page">
+    <a class="btn btn-plain back-link" href="overview.html">Back to lists</a>
+    <h2 class="settings-head">Settings</h2>
+    <form class="panel settings-form" action="#same-zone">
+      <div class="field">
+        <label class="field-label" for="tz-7">Timezone</label>
+        <span class="select"><select class="input" id="tz-7" name="timezone" data-value="Europe/Amsterdam" aria-describedby="tz-7-hint"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
+        <p class="field-hint" id="tz-7-hint">A todo counts as overdue from the day after its due date, in this timezone. Overdue badges update when you save.</p>
+      </div>
+      <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save timezone</button></div>
+    </form>
+    <section class="panel danger-zone" aria-labelledby="dz-7">
+      <h3 id="dz-7">Delete my data</h3>
+      <p>Deletes all your lists, todos and settings, and signs you out. You’ll confirm on the next page.</p>
       <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
     </section>
   </div>
@@ -149,20 +176,21 @@
     <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
   </header>
   <div class="page">
+    <a class="btn btn-plain back-link" href="overview.html">Back to lists</a>
     <h2 class="settings-head">Settings</h2>
     <form class="panel settings-form" action="#save-failed">
       <div class="field">
         <label class="field-label" for="tz-6">Timezone</label>
         <span class="select"><select class="input" id="tz-6" name="timezone" data-value="Europe/Amsterdam" aria-describedby="tz-6-err tz-6-hint"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
-        <p class="field-error" id="tz-6-err" role="alert">Couldn't save. Try again.</p>
+        <p class="field-error" id="tz-6-err" role="alert">Couldn’t save. Try again.</p>
         <button class="btn btn-small use-zone" type="button" data-use="tz-6">Use Europe/Amsterdam</button>
-        <p class="field-hint" id="tz-6-hint">A todo counts as overdue from the day after its due date, in this timezone.</p>
+        <p class="field-hint" id="tz-6-hint">A todo counts as overdue from the day after its due date, in this timezone. Overdue badges update when you save.</p>
       </div>
       <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save timezone</button></div>
     </form>
     <section class="panel danger-zone" aria-labelledby="dz-6">
       <h3 id="dz-6">Delete my data</h3>
-      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <p>Deletes all your lists, todos and settings, and signs you out. You’ll confirm on the next page.</p>
       <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
     </section>
   </div>
@@ -176,19 +204,20 @@
     <form action="signed-out.html"><button class="btn" type="submit">Sign out</button></form>
   </header>
   <div class="page">
+    <a class="btn btn-plain back-link" href="overview.html">Back to lists</a>
     <h2 class="settings-head">Settings</h2>
     <form class="panel settings-form" action="#longest">
       <div class="field">
         <label class="field-label" for="tz-5">Timezone</label>
         <span class="select"><select class="input" id="tz-5" name="timezone" data-value="America/Argentina/ComodRivadavia" aria-describedby="tz-5-hint"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
         <button class="btn btn-small use-zone" type="button" data-use="tz-5">Use Europe/Amsterdam</button>
-        <p class="field-hint" id="tz-5-hint">A todo counts as overdue from the day after its due date, in this timezone.</p>
+        <p class="field-hint" id="tz-5-hint">A todo counts as overdue from the day after its due date, in this timezone. Overdue badges update when you save.</p>
       </div>
       <div class="confirm-bar"><button class="btn btn-primary" type="submit">Save timezone</button></div>
     </form>
     <section class="panel danger-zone" aria-labelledby="dz-5">
       <h3 id="dz-5">Delete my data</h3>
-      <p>Deletes all your lists, todos and settings, and signs you out. You'll confirm on the next page.</p>
+      <p>Deletes all your lists, todos and settings, and signs you out. You’ll confirm on the next page.</p>
       <a class="btn btn-danger" href="confirm.html#delete-data">Delete my data</a>
     </section>
   </div>
@@ -213,6 +242,9 @@ document.querySelectorAll('[data-use]').forEach(function (b) {
 document.getElementById('tz-form').addEventListener('submit', function (e) {
   e.preventDefault();
   document.getElementById('saved').hidden = false;
+  /* The button shows only while the browser's zone differs from the saved one. */
+  var use = document.querySelector('[data-use="tz-1"]');
+  if (use && document.getElementById('tz-1').value === 'Europe/Amsterdam') use.remove();
 });
 </script>
 </body>

@@ -55,7 +55,7 @@
 
     <section class="state" id="s-rename" aria-labelledby="s-rename-h">
       <div class="state-head"><h2 class="state-name" id="s-rename-h">Rename a list</h2>
-        <p class="state-ids">The pencil in Home&#x27;s corner turns the card into its name field, prefilled; Save or Cancel. AC-014, J8</p></div>
+        <p class="state-ids">The pencil in Home’s corner turns the card into its name field, prefilled; Save or Cancel. AC-014, J8</p></div>
       <div class="frame">
         <header class="top" data-header></header>
         <div class="page"><nav class="chips" aria-label="Lists" data-chips="base"></nav><h3 class="display lists-head" id="lists-rename">Your lists</h3><ul class="notes" aria-labelledby="lists-rename" data-cards="base" data-rename='{&quot;name&quot;: &quot;Home&quot;}'></ul><div data-new-list></div></div>
@@ -112,22 +112,36 @@
         <p class="state-ids">Garden was moved up after lists changed in another tab; nothing moved, the current order is shown. R6, AC-040</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page"><nav class="chips" aria-label="Lists" data-chips="stale"></nav><h3 class="display lists-head" id="lists-stale">Your lists</h3><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This changed elsewhere. Review and try again.</p></div><ul class="notes" aria-labelledby="lists-stale" data-cards="stale" data-open-move="Garden"></ul><div data-new-list></div></div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="stale"></nav><h3 class="display lists-head" id="lists-stale">Your lists</h3><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Someone changed this in another tab. Compare with the current values below, then save again.</p></div><ul class="notes" aria-labelledby="lists-stale" data-cards="stale" data-open-move="Garden"></ul><div data-new-list></div></div>
+      </div>
+    </section>
+
+    <!-- R5 return position: after a create the app redirects to #add, after a
+         rename to #list-<id>, and renders the flash directly above that item;
+         both carry scroll-margin-top. Gallery ids get a per-state suffix
+         (list-1--renamed); the app renders one page and uses the bare id.
+         A delete has no item left to sit by, so its flash stays at the top. -->
+    <section class="state" id="s-renamed" aria-labelledby="s-renamed-h">
+      <div class="state-head"><h2 class="state-name" id="s-renamed-h">Flash: list renamed</h2>
+        <p class="state-ids">Home was renamed to Home and garden: the page returns to its card (#list-1) with the flash directly above it; card and chip show the new name. AC-014, R5</p></div>
+      <div class="frame">
+        <header class="top" data-header></header>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="renamed"></nav><h3 class="display lists-head" id="lists-renamed">Your lists</h3><ul class="notes" aria-labelledby="lists-renamed" data-cards="renamed" data-flash-above='{&quot;name&quot;: &quot;Home and garden&quot;, &quot;text&quot;: &quot;List renamed to Home and garden&quot;}'></ul><div data-new-list></div></div>
       </div>
     </section>
 
     <section class="state" id="s-created" aria-labelledby="s-created-h">
       <div class="state-head"><h2 class="state-name" id="s-created-h">Flash: list created</h2>
-        <p class="state-ids">Groceries was just created: it lands at the bottom, right above the field; the user stays on the overview. AC-011, R5</p></div>
+        <p class="state-ids">Groceries was just created: it lands at the bottom, right above the field; the user stays on the overview, back at the field (#add) with the flash directly above it. AC-011, R5</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page"><nav class="chips" aria-label="Lists" data-chips="created"></nav><div class="flash flash-top" role="status"><span class="flash-text">List created: Groceries</span></div><h3 class="display lists-head" id="lists-created">Your lists</h3><ul class="notes" aria-labelledby="lists-created" data-cards="created"></ul><div data-new-list></div></div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="created"></nav><h3 class="display lists-head" id="lists-created">Your lists</h3><ul class="notes" aria-labelledby="lists-created" data-cards="created"></ul><div data-new-list data-flash="List created: Groceries"></div></div>
       </div>
     </section>
 
     <section class="state" id="s-deleted" aria-labelledby="s-deleted-h">
       <div class="state-head"><h2 class="state-name" id="s-deleted-h">Flash: list deleted</h2>
-        <p class="state-ids">After confirming Delete list on Groceries. AC-015, R5</p></div>
+        <p class="state-ids">After confirming Delete list on Groceries; no item is left to sit by, so the flash stays at the top. AC-015, R5</p></div>
       <div class="frame">
         <header class="top" data-header></header>
         <div class="page"><nav class="chips" aria-label="Lists" data-chips="deleted"></nav><div class="flash flash-top" role="status"><span class="flash-text">List deleted: Groceries</span></div><h3 class="display lists-head" id="lists-deleted">Your lists</h3><ul class="notes" aria-labelledby="lists-deleted" data-cards="deleted"></ul><div data-new-list></div></div>
@@ -170,16 +184,20 @@
   var icon = function (id, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#i-' + id + '"/></svg>'; };
   var uid = 0;
   var nid = function (p) { uid += 1; return p + '-' + uid; };
-  var NOTES = ['lavender', 'mint', 'sky', 'peach'];
-  var STALE = '<div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + 'This changed elsewhere. Review and try again.</p></div>';
+  // A list's note hue comes from its id (id mod 4, plus 1), never its position,
+  // so a list keeps its colour when it moves (same map on list.html and confirm.html).
+  var hue = function (id) { return ((id - 1) % 4) + 1; };
+  var sfx = '';   // per-frame id suffix: the gallery repeats the page, the app renders it once
+  var nextId = 100;
+  var STALE = '<div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + 'Someone changed this in another tab. Compare with the current values below, then save again.</p></div>';
 
   var LONG = 'Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.';
   var BASE = [
-    { name: 'Home', open: 5, overdue: 1, href: 'list.html' },
-    { name: 'Work', open: 12 },
-    { name: 'Groceries', open: 8 },
-    { name: 'Garden', open: 0 },
-    { name: 'Trip to Lisbon', open: 4, overdue: 2 }
+    { id: 1, name: 'Home', open: 5, overdue: 1, href: 'list.html' },
+    { id: 2, name: 'Work', open: 12 },
+    { id: 3, name: 'Groceries', open: 8 },
+    { id: 4, name: 'Garden', open: 0 },
+    { id: 5, name: 'Trip to Lisbon', open: 4, overdue: 2 }
   ];
   var copy = function (a) { return a.map(function (l) { return Object.assign({}, l); }); };
   var named = function (n) { return function (l) { return l.name === n; }; };
@@ -195,23 +213,21 @@
     none: [],
     base: copy(BASE),
     overdue: [
-      { name: 'Home', open: 5, overdue: 1, href: 'list.html' },
-      { name: 'Work', open: 12, overdue: 3 },
-      { name: 'Groceries', open: 8 },
-      { name: 'Garden', open: 0 },
-      { name: 'Trip to Lisbon', open: 4, overdue: 4 }
+      { id: 1, name: 'Home', open: 5, overdue: 1, href: 'list.html' },
+      { id: 2, name: 'Work', open: 12, overdue: 3 },
+      { id: 3, name: 'Groceries', open: 8 },
+      { id: 4, name: 'Garden', open: 0 },
+      { id: 5, name: 'Trip to Lisbon', open: 4, overdue: 4 }
     ],
-    many: copy(BASE).map(function (l) { return l.name === 'Work' ? { name: 'Work', open: 120, overdue: 3 } : l; }),
+    many: copy(BASE).map(function (l) { return l.name === 'Work' ? { id: 2, name: 'Work', open: 120, overdue: 3 } : l; }),
     house: copy(BASE).map(function (l) { return l.name === 'Home' ? Object.assign(l, { name: 'House' }) : l; }),
+    renamed: copy(BASE).map(function (l) { return l.name === 'Home' ? Object.assign(l, { name: 'Home and garden' }) : l; }),
     stale: [BASE[0], BASE[3], BASE[1], BASE[2], BASE[4]].map(function (l) { return Object.assign({}, l); }),
-    created: notGroceries.concat([{ name: 'Groceries', open: 0 }]),
+    created: notGroceries.concat([{ id: 6, name: 'Groceries', open: 0 }]),
     deleted: notGroceries,
-    long: copy(BASE).concat([{ name: LONG, open: 12 }]),
-    fifty: copy(BASE).concat(MORE.map(function (n, i) { return { name: n, open: (i * 7) % 11 }; }))
+    long: copy(BASE).concat([{ id: 6, name: LONG, open: 12 }]),
+    fifty: copy(BASE).concat(MORE.map(function (n, i) { return { id: 6 + i, name: n, open: (i * 7) % 11 }; }))
   };
-  // A list keeps the colour of its position in the order, except where a move is shown.
-  Object.keys(SETS).forEach(function (k) { SETS[k].forEach(function (l, i) { l.note = NOTES[i % 4]; }); });
-  SETS.stale.forEach(function (l) { l.note = NOTES[BASE.map(function (x) { return x.name; }).indexOf(l.name) % 4]; });
 
   function header() {
     return '<a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true">' + icon('check') + '</span>Todo</a>'
@@ -221,7 +237,7 @@
 
   function chips(lists) {
     return '<a class="chip" href="overview.html" aria-current="page">All lists</a>' + lists.map(function (l) {
-      return '<a class="chip note-' + l.note + '" href="' + (l.href || '#') + '"><span class="chip-dot" aria-hidden="true"></span>'
+      return '<a class="chip" data-hue="' + hue(l.id) + '" href="' + (l.href || '#') + '"><span class="chip-dot" aria-hidden="true"></span>'
         + '<span class="chip-name">' + esc(l.name) + '</span> <span class="chip-count">' + l.open + '<span class="sr-only"> open</span></span></a>';
     }).join('');
   }
@@ -236,11 +252,11 @@
   // r: the rename disclosure's state, when this card's is open
   function card(l, i, n, openMove, r) {
     var q = "'" + esc(l.name) + "'";
-    var id = nid('list'), a = nid('name');
+    var id = 'list-' + l.id + sfx, a = nid('name');
     var value = r && r.value !== undefined ? r.value : l.name;
     var desc = r && r.error ? ' aria-invalid="true" aria-describedby="' + a + '-err"' : (r && r.current ? ' aria-describedby="' + a + '-cur"' : '');
     var meta = l.open + ' open' + (l.overdue ? ' <span class="badge">' + l.overdue + ' overdue</span>' : '');
-    return '<li class="list-item note-' + l.note + '" id="' + id + '" data-name="' + esc(l.name) + '">'
+    return '<li class="list-item" data-hue="' + hue(l.id) + '" id="' + id + '" data-name="' + esc(l.name) + '">'
       + '<a class="card" href="' + (l.href || '#') + '"><span class="card-title">' + esc(l.name) + '</span> <span class="card-meta">' + meta + '</span></a>'
       + '<details class="row-edit"' + (r ? ' open' : '') + '><summary class="btn icon-btn" aria-label="Rename ' + q + '">' + icon('edit') + '</summary>'
       + '<form class="edit-form" method="post" data-act="rename">'
@@ -255,6 +271,11 @@
       + '<div class="popup move-menu">' + moveMenu(l.name, i, n) + '</div></details></li>';
   }
 
+  // R5: a flash naming a surviving item renders directly above it; on the grid
+  // it takes a full-width slot before the card.
+  function flashAbove(text) { return '<div class="flash flash-above" role="status"><span class="flash-text">' + esc(text) + '</span></div>'; }
+  function flashSlot(text) { return '<li class="flash-slot">' + flashAbove(text) + '</li>'; }
+
   // The "New list" field, at the bottom under the last card (J8).
   function newList(el) {
     var id = nid('new-list'), err = nid('new-list-err');
@@ -265,7 +286,8 @@
       + (fieldErr ? ' aria-invalid="true" aria-describedby="' + err + '"' : '')
       + (limit ? ' aria-describedby="' + err + '" disabled' : '')
       + (el.hasAttribute('data-autofocus') ? ' autofocus' : '');
-    return '<form class="add lists-new" method="post" data-act="add-list"><div class="add-fields">'
+    var fl = el.getAttribute('data-flash');
+    return (fl ? flashAbove(fl) : '') + '<form class="add lists-new" id="add' + sfx + '" method="post" data-act="add-list"><div class="add-fields">'
       + '<label class="sr-only" for="' + id + '">New list</label><input class="input" id="' + id + '" name="name" type="text" placeholder="Add a list"' + attrs + '>'
       + '<span></span><button class="btn btn-primary" type="submit"' + (busy || limit ? ' disabled' : '') + '>Add list</button></div>'
       + (fieldErr ? '<p class="field-error" id="' + err + '">' + esc(fieldErr) + '</p>' : '')
@@ -275,12 +297,18 @@
 
   $$('[data-header]').forEach(function (el) { el.innerHTML = header(); });
   $$('[data-chips]').forEach(function (el) { el.innerHTML = chips(SETS[el.getAttribute('data-chips')]); });
+  var frameSfx = function (el) { var st = el.closest('.state'); return st ? '--' + st.id.replace(/^s-/, '') : ''; };
   $$('[data-cards]').forEach(function (el) {
     var set = SETS[el.getAttribute('data-cards')], openMove = el.getAttribute('data-open-move');
     var r = el.getAttribute('data-rename'); r = r ? JSON.parse(r) : null;
-    el.innerHTML = set.map(function (l, i) { return card(l, i, set.length, l.name === openMove, r && r.name === l.name ? r : null); }).join('');
+    var fa = el.getAttribute('data-flash-above'); fa = fa ? JSON.parse(fa) : null;
+    sfx = frameSfx(el);
+    el.innerHTML = set.map(function (l, i) {
+      return (fa && fa.name === l.name ? flashSlot(fa.text) : '') + card(l, i, set.length, l.name === openMove, r && r.name === l.name ? r : null);
+    }).join('');
   });
-  $$('[data-new-list]').forEach(function (el) { el.outerHTML = newList(el); });
+  $$('[data-new-list]').forEach(function (el) { sfx = frameSfx(el); el.outerHTML = newList(el); });
+  sfx = '';
   var af = document.querySelector('[autofocus]');
   if (af) af.focus({ preventScroll: true });
 
@@ -289,9 +317,10 @@
     var items = $$('.list-item', ul);
     items.forEach(function (li, i) { li.querySelector('.move-menu').innerHTML = moveMenu(li.getAttribute('data-name'), i, items.length); });
   }
-  function flashTop(page, text) {
+  // Each reload drops the last flash (and any stale panel outside a form).
+  function clearFlashes(page) {
+    $$('.flash-slot', page).forEach(function (x) { x.remove(); });
     $$('.flash, .stale', page).forEach(function (f) { if (!f.closest('.edit-form')) f.remove(); });
-    page.querySelector('.chips').insertAdjacentHTML('afterend', '<div class="flash flash-top" role="status"><span class="flash-text">' + esc(text) + '</span></div>');
   }
   // With JS, opening Rename puts the cursor in the name.
   document.addEventListener('click', function (e) {
@@ -307,20 +336,26 @@
     if (act === 'add-list') {
       var input = f.querySelector('input[name=name]'), name = input.value.trim();
       if (!name || !ul) return;
-      var n = ul.children.length;
-      ul.insertAdjacentHTML('beforeend', card({ name: name, open: 0, note: NOTES[n % 4] }, n, n + 1, false, null));
+      clearFlashes(page);
+      var n = $$('.list-item', ul).length;
+      nextId += 1;
+      ul.insertAdjacentHTML('beforeend', card({ id: nextId, name: name, open: 0 }, n, n + 1, false, null));
       refreshMoves(ul);
       input.value = '';
-      flashTop(page, 'List created: ' + name);
+      f.insertAdjacentHTML('beforebegin', flashAbove('List created: ' + name));
       input.focus();
     } else if (act === 'rename') {
       var item = f.closest('.list-item'), nn = f.querySelector('input[name=name]').value.trim();
       if (!nn) return;
       item.querySelector('.card-title').textContent = nn;
       f.closest('details').open = false;
-      flashTop(page, 'List renamed');
+      clearFlashes(page);
+      item.insertAdjacentHTML('beforebegin', flashSlot('List renamed to ' + nn));
+      item.setAttribute('data-name', nn);
+      refreshMoves(ul);
     } else if (act === 'up' || act === 'down') {
       var li = f.closest('.list-item');
+      clearFlashes(page);
       if (act === 'up' && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
       if (act === 'down' && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
       refreshMoves(ul);

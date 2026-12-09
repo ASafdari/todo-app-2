@@ -42,9 +42,15 @@
   </header>
   <div class="out">
     <div class="out-text">
-      <div class="flash flash-notice" role="status"><span class="flash-text">You may still be signed in to Keycloak.</span><form action="#signed-out"><button class="btn btn-small" type="submit">Try signing out again</button></form></div>
-      <h2 class="out-head">You’re<br>signed out.</h2>
-      <a class="btn btn-primary" href="overview.html">Sign in again</a>
+      <!-- AC-005 fallback: the app session is gone but the Keycloak one may not
+           be, so the heading doesn't claim a full sign-out, and the retry is the
+           primary action. The notice keeps the spec's sentence verbatim. -->
+      <h2 class="out-head">Signed out of Todo</h2>
+      <div class="flash flash-notice" role="status"><p class="flash-text">You may still be signed in to Keycloak.</p><p>We couldn’t reach the sign-in server. Try again, or close your browser to finish.</p></div>
+      <div class="out-actions">
+        <form action="#signed-out"><button class="btn btn-primary" type="submit">Try signing out again</button></form>
+        <a class="btn btn-plain" href="overview.html">Sign in again</a>
+      </div>
     </div>
     <div class="desk" aria-hidden="true">
       <div class="desk-note note-lavender"><span class="desk-row desk-done"><span class="desk-check"><svg><use href="#i-check"/></svg></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span></div>

@@ -47,6 +47,19 @@
 .add-card { margin-top: var(--spacing-2); }
 .add-card + .more { margin-top: var(--spacing-6); }
 
+/* R5 return position: every POST/redirect/GET lands on the affected item's
+   fragment (#todo-<id>, #list-<id>, or #add after a create) and the flash is
+   rendered directly above it, so both are in view without JS. The margin keeps
+   the flash above the anchor clear of the viewport's top edge. */
+.row, .list-item, .note-wrap, .add, .flash-slot { scroll-margin-top: var(--spacing-4); }
+.flash-above { margin: 0 0 var(--spacing-2); }
+/* Inside the rows: the flash takes the slot just above its todo, or the slot
+   the todo left (deleted, or completed into the collapsed group). */
+.rows > .flash-slot { padding: var(--spacing-2); border-top: var(--border-width-line) solid var(--color-border); }
+.rows > .flash-slot:first-child { border-top: 0; }
+/* On the overview the flash spans the grid's row above its card. */
+.notes > .flash-slot { grid-column: 1 / -1; }
+
 /* Flash: app.css follows DESIGN.md (mint in light, raised with a side bar in dark). */
 .page .flash :is(:focus-visible, [data-demo="focus"]) { outline-color: var(--color-focus); }
 .add .field-error,
@@ -68,7 +81,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: var(--spacing-4);
-  padding: var(--spacing-4) calc(var(--spacing-6) + var(--size-icon-button)) var(--spacing-4) var(--spacing-5);
+  padding: var(--spacing-4) calc(var(--spacing-6) + max(var(--size-icon-button), calc(var(--spacing-6) + var(--spacing-1)))) var(--spacing-4) var(--spacing-5);
 }
 .note-wrap .note-title { min-width: 0; }
 .note-wrap .note-sub { margin: 0; }
@@ -127,7 +140,7 @@
 /* Rename and Move sit inside the card's bottom-right corner. The card is a
    link, so the tools are siblings placed over it, and stay straight. */
 .list-item { position: relative; }
-.list-item .card { height: 100%; padding-bottom: calc(var(--spacing-3) * 2 + var(--size-icon-button)); }
+.list-item .card { height: 100%; padding-bottom: calc(var(--spacing-3) * 2 + max(var(--size-icon-button), calc(var(--spacing-6) + var(--spacing-1)))); }
 .list-item .card-meta { margin-top: 0; font-size: var(--text-base); }
 .list-item .row-edit { display: contents; }
 .list-item .row-edit > summary,
@@ -136,7 +149,7 @@
   bottom: var(--spacing-3);
 }
 .list-item > .pop-anchor { right: var(--spacing-3); }
-.list-item .row-edit > summary { right: calc(var(--spacing-3) + var(--size-icon-button) + var(--spacing-1)); }
+.list-item .row-edit > summary { right: calc(var(--spacing-3) + max(var(--size-icon-button), calc(var(--spacing-6) + var(--spacing-1))) + var(--spacing-1)); }
 
 /* Rename open: the card turns into its form, two columns wide. */
 .notes { align-items: start; }
@@ -151,7 +164,7 @@
   border: var(--border-width-line) solid var(--color-on-note);
   border-radius: var(--radius-note);
 }
-.list-item .edit-form .confirm-bar { padding-right: calc(var(--size-icon-button) * 2 + var(--spacing-1) + var(--spacing-3)); }
+.list-item .edit-form .confirm-bar { padding-right: calc(max(var(--size-icon-button), calc(var(--spacing-6) + var(--spacing-1))) * 2 + var(--spacing-1) + var(--spacing-3)); }
 .list-item .edit-form .field-current { color: var(--color-on-note); }
 .list-item .edit-form .field-current b { color: var(--color-on-note); }
 .list-item .edit-form .btn-plain { color: var(--color-on-note); }
@@ -164,10 +177,11 @@
   .note-edit .edit-form { padding: var(--spacing-3) var(--spacing-4); }
   .rows > .row:has(.row-edit[open]) { padding: var(--spacing-3) var(--spacing-4); }
 
-  /* Two notes across, ~165 px each, a 12 px gutter. */
-  .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4) var(--spacing-3); }
-  .list-item .card { padding-bottom: calc(var(--spacing-3) * 2 + var(--size-control)); }
-  .list-item :is(.row-edit > summary, .pop-anchor > summary) { width: var(--size-control); height: var(--size-control); }
-  .list-item .row-edit > summary { right: calc(var(--spacing-3) + var(--size-control) + var(--spacing-1)); }
-  .list-item .edit-form .confirm-bar { padding-right: calc(var(--size-control) * 2 + var(--spacing-1) + var(--spacing-3)); }
+  /* Two notes across, ~165 px each, a 12 px gutter; one across when a half is
+     under 9rem (large text), so the corner tools stay inside the card. */
+  .notes { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, calc((100% - var(--spacing-3)) / 2))), 1fr)); gap: var(--spacing-4) var(--spacing-3); }
+  .list-item .card { padding-bottom: calc(var(--spacing-3) * 2 + max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3)))); }
+  .list-item :is(.row-edit > summary, .pop-anchor > summary) { width: max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3))); height: max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3))); }
+  .list-item .row-edit > summary { right: calc(var(--spacing-3) + max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3))) + var(--spacing-1)); }
+  .list-item .edit-form .confirm-bar { padding-right: calc(max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3))) * 2 + var(--spacing-1) + var(--spacing-3)); }
 }

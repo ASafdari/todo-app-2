@@ -26,7 +26,14 @@
     <div class="out-text">
       <h1 class="out-head">Couldn’t delete the list ‘Home’.</h1>
       <p class="lede">Nothing was changed.</p>
-      <a class="btn btn-primary" href="list.html">Back to the list ‘Home’</a>
+      <!-- Try again re-sends the same fields, including the list's version, so R6
+           still applies: if the list changed meanwhile, the retry lands on the
+           stale confirm instead of deleting blind. -->
+      <div class="out-actions">
+        <form method="post" action="overview.html"><input type="hidden" name="list_id" value="1"><input type="hidden" name="version" value="7"><button class="btn btn-primary" type="submit">Try again</button></form>
+        <a class="btn" href="list.html">Back to the list ‘Home’</a>
+      </div>
+      <p class="ref">Reference: 7d3a91c0e5f24b8a9c61f02b4e8d53a7</p>
     </div>
     <div class="desk desk-one" aria-hidden="true">
       <div class="desk-note note-lavender"><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span></div>
@@ -45,7 +52,14 @@
     <div class="out-text">
       <h2 class="out-head out-head-long">Couldn’t delete the list ‘Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.’.</h2>
       <p class="lede">Nothing was changed.</p>
-      <a class="btn btn-primary btn-clamp" href="list.html"><span>Back to the list ‘</span><span class="btn-name">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span>’</span></a>
+      <!-- Try again re-sends the same fields, including the list's version, so R6
+           still applies: if the list changed meanwhile, the retry lands on the
+           stale confirm instead of deleting blind. -->
+      <div class="out-actions">
+        <form method="post" action="overview.html"><input type="hidden" name="list_id" value="6"><input type="hidden" name="version" value="7"><button class="btn btn-primary" type="submit">Try again</button></form>
+        <a class="btn btn-clamp" href="list.html"><span>Back to the list ‘</span><span class="btn-name">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span>’</span></a>
+      </div>
+      <p class="ref">Reference: 7d3a91c0e5f24b8a9c61f02b4e8d53a7</p>
     </div>
     <div class="desk desk-one" aria-hidden="true">
       <div class="desk-note note-lavender"><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span></div>
@@ -54,7 +68,7 @@
 </section>
 
 <section class="state state-full" id="not-found" aria-labelledby="not-found-l">
-  <p class="state-label" id="not-found-l">Error: <b>not found</b> (404, the same page for a missing id and another user's)</p>
+  <p class="state-label" id="not-found-l">Error: <b>not found</b> (404, the same page for a missing id and another user’s)</p>
   <header class="top">
     <a class="brand" href="overview.html"><span class="brand-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Todo</a>
     <span class="who"><a class="avatar" href="settings.html" aria-label="Signed in as Ana Marsh">AM</a><span class="who-tag" aria-hidden="true">Signed in as Ana Marsh</span></span>
@@ -63,8 +77,8 @@
   <div class="out">
     <div class="out-text">
       <h2 class="out-head">Not found.</h2>
-      <p class="lede">There's nothing at this address.</p>
-      <a class="btn btn-primary" href="overview.html">Go to your lists</a>
+      <p class="lede">There’s nothing at this address.</p>
+      <a class="btn btn-primary" href="overview.html">Back to lists</a>
     </div>
     <div class="desk desk-one" aria-hidden="true">
       <div class="desk-note note-lavender"><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span><span class="desk-row"><span class="desk-check"></span><span class="desk-line"></span></span></div>

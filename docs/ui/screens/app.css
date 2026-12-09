@@ -202,8 +202,9 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .icon-btn {
   display: inline-grid;
   place-items: center;
-  width: var(--size-icon-button);
-  height: var(--size-icon-button);
+  /* Grows with text like .btn: 36 px at 100 %, the rem term wins at 200 %. */
+  width: max(var(--size-icon-button), calc(var(--spacing-6) + var(--spacing-1)));
+  height: max(var(--size-icon-button), calc(var(--spacing-6) + var(--spacing-1)));
   min-height: 0;
   padding: 0;
   border-radius: var(--radius-icon);
@@ -346,11 +347,18 @@ details[open] > summary.icon-btn:hover {
 .chip-count { color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
 .chip[aria-current] .chip-count { color: var(--color-on-brand-muted); }
 
-/* ---------- Note colours (by list position) ---------- */
-.note-lavender { --note: var(--color-note-lavender); }
-.note-mint { --note: var(--color-note-mint); }
-.note-sky { --note: var(--color-note-sky); }
-.note-peach { --note: var(--color-note-peach); }
+/* ---------- Note colours ----------
+   A list's hue is keyed to the list (its id mod 4, plus 1), never to its
+   position, so it keeps its colour when lists move or one is deleted. The same
+   data-hue goes on its card, note, chip and anywhere else the list is named.
+   The .note-* classes are for decoration that isn't a list (the desk notes). */
+[data-hue="1"], .note-lavender { --note: var(--color-note-lavender); }
+[data-hue="2"], .note-mint { --note: var(--color-note-mint); }
+[data-hue="3"], .note-sky { --note: var(--color-note-sky); }
+[data-hue="4"], .note-peach { --note: var(--color-note-peach); }
+
+/* Keeps a short run (a date in a message) on one line. */
+.nowrap { white-space: nowrap; }
 
 /* ---------- The list's note (signature) ---------- */
 .note {
@@ -452,7 +460,7 @@ details[open] > summary.icon-btn:hover {
 }
 .row {
   display: grid;
-  grid-template-columns: auto 1fr auto auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
   grid-template-areas:
     "check body del edit move"
     ".     edit-panel edit-panel edit-panel edit-panel";
@@ -505,8 +513,8 @@ details[open] > summary.icon-btn:hover {
 .check {
   display: inline-grid;
   place-items: center;
-  width: var(--size-check);
-  height: var(--size-check);
+  width: max(var(--size-check), calc(var(--spacing-5) + var(--spacing-1)));
+  height: max(var(--size-check), calc(var(--spacing-5) + var(--spacing-1)));
   margin-top: var(--spacing-1);
   padding: 0;
   color: transparent;
@@ -659,6 +667,15 @@ details[open] > summary.icon-btn:hover {
   .note { padding: var(--spacing-4) var(--spacing-5); }
   .note-title { font-size: var(--text-5xl); }
   .note-title-long { font-size: var(--text-3xl); }
+  /* At most 3 lines on a phone; the full name stays in the DOM (read whole),
+     in <title> and in the rename field. */
+  .note-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
   /* Phone overview: two notes across. */
   .notes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: var(--spacing-4) var(--spacing-3); }
   .card { padding: var(--spacing-3); }
@@ -674,6 +691,25 @@ details[open] > summary.icon-btn:hover {
   .add-date-pop { display: flex; }
   .empty { padding: var(--spacing-4) var(--spacing-5); }
   .confirm { padding: var(--spacing-4); }
+}
+
+/* Very narrow column (in rem, so it holds at 200% text on a phone and never at
+   100% text above 240 px): the actions row starts under the title, Delete at
+   its left edge, and the row's side padding tightens, so the three buttons
+   and whole words fit without a sideways scroll. */
+@container (max-width: 15rem) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "check body body body"
+      ".     del  edit move"
+      "edit-panel edit-panel edit-panel edit-panel";
+    padding-inline: var(--spacing-2);
+  }
+  .row-body { margin-inline: 0; }
+  .row .row-actions > form { margin-right: 0; justify-self: start; }
+  /* Long one-word names keep whole words where the fallback face runs wide. */
+  .card-title { font-size: var(--text-xl); }
 }
 
 @media (prefers-reduced-motion: reduce) {
