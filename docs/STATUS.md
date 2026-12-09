@@ -5,19 +5,17 @@
      change. -->
 
 - **Phase:** ui-design
-- **State:** review round 2 (step 10) done: all 16 verdicts "changes
-  required" (UX 26–32/40, no UX blockers except error's retry question).
-  Builders are fixing for round 3, the last one. Branch
-  `worktree-docs+ui-screens-todo-pilot`
+- **State:** gate 2 (awaiting Ali). Review rounds done (3 of 3; all
+  verdicts "changes required", UX 27–33/40). After round 3 I fixed the shared
+  200%-text reflow defects and the overview column width (no token change);
+  audit done. Branch `worktree-docs+ui-screens-todo-pilot`
 - **Feature:** Todo pilot · spec `docs/spec.md` · design `docs/design.md` (not written)
 - **Approvals:** Spec approved 2026-12-07 · UI gate 1 approved 2026-12-08 (direction A, Sticky desk; flows); gate 2 pending · Design pending · Test report pending
 - **Slice PRs:** none
 - **Next command:** `/ui-design`
-- **Next step:** when builders report, run round 3 (`shots/r3`, fonts
-  allowed) and stage one image per state (crop by id; 360/390/1440, dark,
-  200% text). Then the step 11 audit and gate 2 (`shots/final`, `gate`,
-  `review`). Behaviour and copy questions from round 2 are listed in
-  `docs/ui/rounds.md` "For Ali at gate 2".
+- **Next step:** Ali reviews `docs/ui/review.html` (gate 2) and answers
+  the "For Ali at gate 2" lists in `docs/ui/rounds.md` (rounds 2 and 3).
+  On approval: mark the brief `Screens approved`, then `/design`.
 
 ## Open decisions
 - App name "Todo" is a placeholder (TBD, owner: Ali; in brief.md).

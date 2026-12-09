@@ -88,3 +88,93 @@ Packets live in `packets/`, not `build/`: a permission rule denies every
   - The story runner checks expectations 50 ms after an action, so it races navigation.
   - The UX critic expected `shots/`, but `stage` puts the shots at the folder root.
   - Judges don't get DESIGN.md, so they re-raise decided rules every round.
+
+## Round 3 (2026-12-09), the last in the budget
+- Command: `capture.cjs round docs/ui docs/ui/shots/r3 --tokens-css docs/ui/tokens.css --dark`. overview and signed-out timed out on `page.goto` and were recaptured with `--only overview,signed-out --do shots,checks` into `shots/r3b`.
+- Per-state images for reviewers: built by hand with ad hoc crop scripts into `shots/r3s/<screen>/<state>--<variant>.png` (390, 360, 1440, light and dark, 390 at 200% text, tiled when tall).
+- Checks: only `font-fallback` (components 768 light and dark, confirm, edit, list). No overflow, contrast, target or token findings. Detect: ok.
+- Stories: J1 2/2, J2 1/1, J3 4/4, J7 1/1, J9 2/3. All pass.
+- Verdicts: all `changes required`, in `verdicts/*-r3-*.md`.
+  - UX scores: confirm 33/40, settings 30/40, signed-out 29/40, edit 28/40, overview 28/40, list 27/40, error 27/32 (H7 and H10 n/a).
+  - Judge quality scores (reference, distinctiveness, rhythm, restraint, copy, usability):
+    - signed-out 4/4/4/4/4/4
+    - confirm 3/3/4/4/4/4
+    - overview 3/4/3/4/4/3
+    - components 3/4/3/4/3/3
+    - list 3/3/3/4/4/3
+    - consistency 3/3/3/4/4/3
+    - edit 3/3/3/4/3/3
+    - settings 3/3/3/4/3/3
+    - error 3/3/3/3/4/3
+- The shared BLOCKING: 200% text did not reflow on any screen. Symptoms:
+  - header initials spilled out of the circle, and Sign out wrapped
+  - buttons and inputs were fixed-height; the select clipped its value and ran about 30 px past the gutter
+  - the add field shrank to about 50 px
+  - words broke mid-word, from `overflow-wrap: anywhere`
+  - notices were clipped or ellipsised, and the confirm and edit cards overflowed
+  - the signed-out notice overflowed at 360
+  - the long-name note was pushed off the edge
+  - the date popup was clipped at 360
+- Also BLOCKING (consistency judge): the overview widened its column to about 880 px, against DESIGN.md's single 46 rem column.
+- Fixed after the round (defects against DESIGN.md and WCAG 1.4.4 and 1.4.10; no token values changed):
+  - px-token boxes grow with text as `max(<token>, <rem equivalent>)`, so 100% is unchanged: avatar, brand mark, button and input min-height
+  - header wraps; buttons wrap their label
+  - grids get `minmax(0, 1fr)` tracks: field, edit form, confirm, the signed-out/error column, the sheet's spec figures
+  - `overflow-wrap: break-word` instead of `anywhere` on titles and names
+  - add form is flex-wrap: date and Add drop under the field
+  - overview notes use `minmax(min(100%, …), 1fr)`: 2 across on phones, 1 at 200% text
+  - notice flashes are never clamped (only quoted titles are)
+  - on phones, popups and the name tag anchor to the row, form or header and are capped to the column; a long-name note stays straight on phones
+  - the overview's wide column is removed; the notes grid uses `align-items: start` and an open rename spans the full row
+  - the stale "lighter muted tick" comment and caption now say filled ink (DESIGN.md Row)
+- Verified by a scripted overflow probe on every screen and the components sheet: no visible element past the viewport at 360, at 390 with 200% text, or at 1440. Crops at 390 with 200% text of the add form, header, timezone field and open edit card.
+- Not re-reviewed: the budget was three rounds. Gate 2 shows the fixed build.
+- Declined, with reason (DESIGN.md or gate 1 decides):
+  - 44 px or rem-scaled icon buttons: DESIGN.md says 36 px. WCAG 1.4.4 covers text, not icons.
+  - a tablet layout: one 46 rem column
+  - a lifted or pastel edit and confirm card: the Only Paper Lifts Rule; confirm is paper
+  - no tilt on all phone notes: kept, except the long-name note
+  - phone row height (about 110 px vs Todoist): from the decided 36 px icons placed beside the title
+- For Ali at gate 2 (behaviour, copy or a design change), new this round:
+  - clamp a long list name to 3 lines on phones (edit, overview)
+  - return the page at `#todo-<id>` after an edit so the open card is in view; flash placement next to the row for J2, J4, J5 and J8 (was raised in round 2)
+  - disable Cancel while a confirm is in flight
+  - "(was N)" on stale counts (repeat)
+  - the error page's "Reference: <trace id>" line
+  - hide "Use <zone>" when it equals the saved zone
+  - when overdue badges change after a timezone save
+  - a 3-row textarea for long titles
+  - date errors as "1 Jan 1900" instead of ISO
+  - "List renamed to <name>"
+  - a clearer stale-panel sentence
+  - "Back to" vs "Go to" on error
+  - curly apostrophes throughout
+  - the confirm card taking the list's note colour
+  - the confirm primary at half width on phones
+  - colour keyed to the list, not its grid position
+  - a Settings entry point and a way back
+  - the Keycloak state's button weights and the AC-005 heading
+- Gaps for `/retro`:
+  - `round` still has no per-state, 360 or 200%-text capture; I cropped by hand with scripts.
+  - `capture.cjs` doesn't wait for fonts, so some captures render in a fallback face. Reviewers marked it BLOCKING on four screens; other captures of the same screens render Bricolage.
+  - The round still has no 768 capture per state.
+  - Story frames are full gallery sheets, which reviewers can't read.
+  - No storyboard covers signed-out or error.
+  - `checks` didn't catch the 200% reflow failures: it runs at 100% only.
+
+## Audit (step 11, 2026-12-09)
+- `impeccable audit`: 17/20 (Good). Scores: accessibility 3, performance 4, theming 4, responsive 3, integrity 3. P0 0, P1 0, P2 2, P3 2.
+- Evidence:
+  - `detect`: 0 findings on all 8 files
+  - `tokens.py --check --verify`: 32 contrast pairs ok in both modes; tokens.css up to date
+  - scripted semantics check at 100% and 200% text: every control labelled, every button named, no heading skips, `lang` and `main` present, every `aria-describedby` resolves
+  - overflow probe clean at 360, 390 with 200% text, and 1440
+- P2: icon buttons and checkbox stay 36 and 28 px at 200% text (DESIGN.md size; WCAG 1.4.4 is text-only), a design question for Ali. Fonts load from Google at runtime in the mockups; the app must self-host them (PRODUCT.md).
+- P3: `id="add"` repeats across gallery states (mockup only); the reduced-motion rule is a global 0 s (only two hover transitions exist).
+- Motion (step 12): none. No motion was asked for, and the 1 motion round is unused.
+
+## Gate 2 capture (2026-12-09)
+- `round docs/ui docs/ui/shots/final --tokens-css docs/ui/tokens.css --dark`. confirm, edit, error and overview hit `page.goto` timeouts, as did story j7. I recaptured with `--only` into `shots/finalb` and `finalc`, and took overview 1440 with `shots` into `finald`, then copied the files into `shots/final`. `round.json` in `final` still lists the original timeouts.
+- From this sandbox the Google Fonts stylesheet request fails, so the final shots render in the fallback face (system-ui or Arial Narrow), not Bricolage Grotesque. `review.html` renders the live mockups in your browser, where the font loads.
+- Checks: `font-fallback` only. Stories: J1 2/2, J2 1/1, J3 4/4, J7 1/1, J9 2/3. Detect: ok.
+- `gate docs/ui/shots/final docs/ui/shots/gate2`: 29 sheets. `review docs/ui --round docs/ui/shots/final`.
