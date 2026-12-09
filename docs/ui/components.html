@@ -12,13 +12,13 @@
 /* Specimen layout for this page only; the components themselves are app.css. */
 .kit { max-width: calc(var(--size-content) * 1.5); margin: 0 auto; padding: var(--spacing-6) var(--spacing-5) var(--spacing-7); }
 .kit-intro { margin: 0 0 var(--spacing-7); max-width: 60ch; color: var(--color-text-muted); }
-.kit-title { margin: 0 0 var(--spacing-2); font-size: var(--text-6xl); line-height: var(--leading-tight); }
+.kit-title { margin: 0 0 var(--spacing-2); overflow-wrap: break-word; font-size: var(--text-6xl); line-height: var(--leading-tight); }
 .kit-section { padding: var(--spacing-6) 0; border-top: var(--border-width-line) solid var(--color-border); }
 .kit-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--spacing-2) var(--spacing-4); margin-bottom: var(--spacing-5); }
 .kit-head h2 { margin: 0; font-size: var(--text-5xl); line-height: var(--leading-tight); }
 .kit-base { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
 .kit-base b { color: var(--color-text); font-weight: var(--font-weight-semibold); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--spacing-6); align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--spacing-6); align-items: start; }
 .grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
 /* One even gap between variant groups; a sub-heading sits close to what it labels. */
 .kit-section > :is(.grid, .spec) + :is(.grid, .spec, .kit-sub) { margin-top: var(--spacing-6); }
@@ -26,7 +26,8 @@
 .grid-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
 /* One variant per row at the app's content width: rows and forms are as wide as in the app, and the columns never go uneven. */
 .grid-stack { grid-template-columns: minmax(0, var(--size-content)); }
-.spec { margin: 0; display: grid; gap: var(--spacing-2); min-width: 0; }
+.spec { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2); min-width: 0; }
+.kit-head > * { min-width: 0; overflow-wrap: break-word; }
 .spec figcaption { color: var(--color-text-muted); font-size: var(--text-sm); }   /* muted ink, about 70% */
 .spec-row { display: flex; flex-wrap: wrap; gap: var(--spacing-2); align-items: center; }
 .spec.tag-room .top { margin-bottom: var(--spacing-6); }
@@ -363,7 +364,7 @@
       <figure class="spec"><form><button class="check" type="button" aria-label="Mark 'Buy milk' done"><svg><use href="#i-check"/></svg></button></form><figcaption>Not done</figcaption></figure>
       <figure class="spec"><form><button class="check" type="button" aria-label="Mark 'Buy bread' done" data-demo="hover"><svg><use href="#i-check"/></svg></button></form><figcaption>Hover: previews the tick</figcaption></figure>
       <figure class="spec"><form><button class="check" type="button" aria-label="Mark 'Buy eggs' done" data-demo="focus"><svg><use href="#i-check"/></svg></button></form><figcaption>Focus</figcaption></figure>
-      <figure class="spec"><form><button class="check" type="button" data-done aria-label="Mark 'Buy jam' not done"><svg><use href="#i-check"/></svg></button></form><figcaption>Done: a lighter muted tick and ring</figcaption></figure>
+      <figure class="spec"><form><button class="check" type="button" data-done aria-label="Mark 'Buy jam' not done"><svg><use href="#i-check"/></svg></button></form><figcaption>Done: filled ink with a paper tick</figcaption></figure>
       <figure class="spec"><form><button class="check" type="button" data-done data-demo="hover" aria-label="Mark 'Buy tea' not done"><svg><use href="#i-check"/></svg></button></form><figcaption>Done, hover</figcaption></figure>
     </div>
   </section>

@@ -122,8 +122,7 @@
 .edit-form .edit-date { max-width: none; }
 .date-line { display: flex; flex-wrap: wrap; gap: var(--spacing-2); align-items: center; }
 
-/* ---------- Overview: a wider desk, four notes across ---------- */
-.overview :is(.top, .page) { max-width: calc(var(--size-content) + var(--spacing-7) * 4); }
+/* Overview: the same 46rem column as every screen (DESIGN.md). */
 
 /* Rename and Move sit inside the card's bottom-right corner. The card is a
    link, so the tools are siblings placed over it, and stay straight. */
@@ -140,7 +139,8 @@
 .list-item .row-edit > summary { right: calc(var(--spacing-3) + var(--size-icon-button) + var(--spacing-1)); }
 
 /* Rename open: the card turns into its form, two columns wide. */
-.notes > .list-item:has(> .row-edit[open]) { grid-column: span 2; }
+.notes { align-items: start; }
+.notes > .list-item:has(> .row-edit[open]) { grid-column: 1 / -1; }
 .list-item:has(> .row-edit[open]) > .card { display: none; }
 .list-item .edit-form {
   margin: 0;

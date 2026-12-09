@@ -73,11 +73,13 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .top {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;               /* 200% text: initials and Sign out drop under the brand */
   gap: var(--spacing-3);
   max-width: var(--size-content);
   margin: 0 auto;
   padding: var(--spacing-5) var(--spacing-5) var(--spacing-2);
 }
+.top .btn { white-space: nowrap; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -94,8 +96,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .brand-mark {
   display: inline-grid;
   place-items: center;
-  width: var(--size-avatar);
-  height: var(--size-avatar);
+  width: max(var(--size-avatar), calc(var(--spacing-6) + var(--spacing-2)));
+  height: max(var(--size-avatar), calc(var(--spacing-6) + var(--spacing-2)));
   color: var(--color-on-brand);
   background: var(--color-brand);
   border: var(--border-width-line) solid var(--color-on-brand);
@@ -110,8 +112,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .avatar {
   display: inline-grid;
   place-items: center;
-  width: var(--size-avatar);
-  height: var(--size-avatar);
+  width: max(var(--size-avatar), calc(var(--spacing-6) + var(--spacing-2)));
+  height: max(var(--size-avatar), calc(var(--spacing-6) + var(--spacing-2)));
   color: var(--color-on-note);
   background: var(--color-note-peach);
   border: var(--border-width-line) solid var(--color-border);
@@ -143,10 +145,13 @@ a { color: inherit; text-underline-offset: 0.2em; }
   align-items: center;
   justify-content: center;
   gap: var(--spacing-2);
-  min-height: var(--size-control);
-  padding: 0 var(--spacing-4);
+  min-height: max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3)));
+  max-width: 100%;
+  padding: var(--spacing-1) var(--spacing-4);
   color: var(--color-text);
   background: var(--color-surface);
+  text-align: center;
+  overflow-wrap: break-word;
   border: var(--border-width-line) solid var(--color-border);
   border-radius: var(--radius-control);
   font: inherit;
@@ -249,11 +254,13 @@ details[open] > summary.icon-btn:hover {
 
 
 /* ---------- Fields ---------- */
-.field { display: grid; gap: var(--spacing-1); }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-1); }
 .field-label { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); }
 .input {
   width: 100%;
-  min-height: var(--size-control);
+  max-width: 100%;
+  min-width: 0;
+  min-height: max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3)));
   padding: 0 var(--spacing-3);
   color: var(--color-text);
   background: var(--color-surface);
@@ -279,7 +286,7 @@ details[open] > summary.icon-btn:hover {
 .form-error .icon { width: var(--spacing-4); height: var(--spacing-4); }
 
 /* Stale (R6): the user's input, with the current value beside it */
-.field-row { display: grid; gap: var(--spacing-1); }
+.field-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-1); }
 .field-current { margin: 0; color: var(--color-text-muted); font-size: var(--text-base); overflow-wrap: anywhere; }
 .field-current b { color: var(--color-text); font-weight: var(--font-weight-semibold); }
 
@@ -365,7 +372,7 @@ details[open] > summary.icon-btn:hover {
   font-variation-settings: "wdth" var(--font-wdth-display);
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 /* Names over ~60 characters step down to the Headline role, so the note stays a note. */
 .note-title-long { font-size: var(--text-3xl); line-height: var(--leading-snug); }
@@ -375,7 +382,7 @@ details[open] > summary.icon-btn:hover {
 /* ---------- Overview cards (grid of notes, alternating tilt) ---------- */
 .notes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
   gap: var(--spacing-5);
   margin: 0;
   padding: var(--spacing-2);
@@ -406,7 +413,7 @@ details[open] > summary.icon-btn:hover {
   font-variation-settings: "wdth" var(--font-wdth-display);
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   /* At most 3 lines on the overview; the full name is on the list page and in the link's name. */
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -467,6 +474,7 @@ details[open] > summary.icon-btn:hover {
 .row .row-edit:not([open])::details-content { display: none; }
 .edit-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-3);
   margin: var(--spacing-3) var(--spacing-2) 0;
 }
@@ -476,7 +484,7 @@ details[open] > summary.icon-btn:hover {
 .row:only-child { border-radius: calc(var(--radius-control) - var(--border-width-line)); }
 .row-highlight { background: var(--color-surface-hover); box-shadow: inset var(--spacing-1) 0 0 var(--note, var(--color-note-lavender)); }
 .row-body { min-width: 0; padding-top: calc(var(--spacing-1) / 2); }
-.row-title { font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.row-title { font-weight: var(--font-weight-semibold); overflow-wrap: break-word; }
 .row-meta {
   display: flex;
   flex-wrap: wrap;
@@ -511,7 +519,6 @@ details[open] > summary.icon-btn:hover {
 .check svg { width: var(--spacing-4); height: var(--spacing-4); }
 /* Hover previews the tick in ink; lime stays on the primary button, active chip and brand mark. */
 .check:is(:hover, [data-demo="hover"]) { color: var(--color-text); background: var(--color-surface-hover); }
-/* Done: a lighter muted tick and ring, so open rows' ink rings lead the list. */
 /* DESIGN.md Row: a done row has a filled ink checkbox with a paper tick. */
 .check[data-done] { color: var(--color-surface); background: var(--color-text); border-color: var(--color-text); }
 .check[data-done]:is(:hover, [data-demo="hover"]) { color: var(--color-surface-hover); background: var(--color-text-muted); border-color: var(--color-text-muted); }
@@ -527,10 +534,13 @@ details[open] > summary.icon-btn:hover {
 
 /* ---------- Add form (after the last open todo) ---------- */
 .add { margin-top: var(--spacing-4); }
-.add-fields { display: grid; grid-template-columns: 1fr auto auto; gap: var(--spacing-2); align-items: center; }
+.add-fields { display: flex; flex-wrap: wrap; gap: var(--spacing-2); align-items: center; }
+.add-fields > .input,
+.add-fields > :first-child { flex: 1 1 12rem; }
+.add-fields > :not(:first-child) { flex: none; }
 .add-date-pop { display: none; align-items: center; gap: var(--spacing-2); }
 .date-chosen { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); white-space: nowrap; }
-.add-date-pop .popup { width: calc(var(--size-content) / 3); }
+.add-date-pop .popup { width: calc(var(--size-content) / 3); max-width: calc(100vw - var(--spacing-4) * 2); }
 
 /* ---------- Flash (server-rendered toast) ---------- */
 .flash {
@@ -548,6 +558,7 @@ details[open] > summary.icon-btn:hover {
 /* A long title is clamped to 2 lines; the flash names the item, it doesn't reprint it. */
 .flash-text { flex: 1 1 12rem; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .flash form { margin: 0; }
+.flash-notice .flash-text { display: block; overflow: visible; -webkit-line-clamp: none; line-clamp: none; }
 /* Notices that aren't a success: peach */
 .flash-notice { color: var(--color-on-warn); background: var(--color-warn-surface); border-color: var(--color-on-warn); }
 /* The action (Undo, Try again) is the plain secondary button: paper and ink, never a pastel or lime fill. */
@@ -587,6 +598,7 @@ details[open] > summary.icon-btn:hover {
 /* ---------- Confirm card (its own page, R4) ---------- */
 .confirm {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-4);
   padding: var(--spacing-5);
   background: var(--color-surface);
@@ -601,7 +613,7 @@ details[open] > summary.icon-btn:hover {
   font-variation-settings: "wdth" var(--font-wdth-display);
   line-height: var(--leading-snug);
   letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .confirm-detail { margin: 0; }
 .confirm-bar { display: flex; flex-wrap: wrap; gap: var(--spacing-3); justify-content: flex-end; align-items: center; }
@@ -628,6 +640,16 @@ details[open] > summary.icon-btn:hover {
 
 /* ---------- Phone (container under 600 px) ---------- */
 @container (max-width: 37.5rem) {
+  /* Popups and the name tag anchor to the whole row, form or header, so they stay in the column
+     when the trigger sits near the left edge (narrow screens, 200% text). */
+  .row, .add-fields, .top { position: relative; }
+  .pop-anchor, .who { position: static; }
+  .popup { max-width: calc(100cqi - var(--spacing-4) * 2); }
+  .add-fields .popup { max-width: 100%; }
+  .move-menu { min-width: min(calc(var(--size-content) / 5), 100cqi - var(--spacing-4) * 2); }
+  .who-tag { right: var(--spacing-4); top: calc(100% - var(--spacing-1)); max-width: calc(100% - var(--spacing-4) * 2); white-space: normal; }
+  /* A tall long-name note stays straight: its tilt would push the corners past the gutter. */
+  .note:has(.note-title-long) { transform: none; }
   .top { padding: var(--spacing-4) var(--spacing-4) var(--spacing-2); gap: var(--spacing-2); }
   .brand { font-size: calc(var(--text-3xl) - var(--spacing-1) / 2); gap: var(--spacing-2); }
   /* Phone: Sign out goes quiet (text style) so the initials lead; the target stays 44 px tall. */
@@ -638,7 +660,7 @@ details[open] > summary.icon-btn:hover {
   .note-title { font-size: var(--text-5xl); }
   .note-title-long { font-size: var(--text-3xl); }
   /* Phone overview: two notes across. */
-  .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4) var(--spacing-3); }
+  .notes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: var(--spacing-4) var(--spacing-3); }
   .card { padding: var(--spacing-3); }
   .row {
     grid-template-areas:
@@ -648,7 +670,6 @@ details[open] > summary.icon-btn:hover {
     row-gap: var(--spacing-2);
   }
   .edit-form { margin: var(--spacing-1) 0 0; }
-  .add-fields { grid-template-columns: 1fr auto auto; }
   .add-date { display: none; }
   .add-date-pop { display: flex; }
   .empty { padding: var(--spacing-4) var(--spacing-5); }

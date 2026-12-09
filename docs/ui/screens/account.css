@@ -91,6 +91,7 @@ body { min-height: 100dvh; }
 .state-full { overflow-x: clip; }
 .out {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   max-width: var(--size-content);
   margin: 0 auto;
   padding: var(--spacing-7) var(--spacing-5) var(--spacing-7);
