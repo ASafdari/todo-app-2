@@ -23,7 +23,7 @@
       "expect": [
         {
           "selector": "role=region[name=\"Default\"] >> role=status",
-          "text": "'Buy milk' marked done"
+          "text": "‘Buy milk’ marked done"
         },
         {
           "selector": "role=region[name=\"Default\"] >> role=link[name=\"Show 4 completed\"]",

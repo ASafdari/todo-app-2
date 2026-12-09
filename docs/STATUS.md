@@ -5,17 +5,15 @@
      change. -->
 
 - **Phase:** ui-design
-- **State:** gate 2 answered 2026-12-09 (decisions in `docs/ui/rounds.md`
-  "Gate 2 answers"). Not yet approved: the answers must be applied first.
-  Branch `worktree-docs+ui-screens-todo-pilot`
+- **State:** gate 2 re-review: answers applied 2026-12-09, awaiting Ali's
+  approval in `docs/ui/review.html`. Branch `worktree-docs+ui-screens-todo-pilot`
 - **Feature:** Todo pilot · spec `docs/spec.md` · design `docs/design.md` (not written)
 - **Approvals:** Spec approved 2026-12-07 · UI gate 1 approved 2026-12-08 (direction A, Sticky desk; flows); gate 2 pending · Design pending · Test report pending
 - **Slice PRs:** none
 - **Next command:** `/ui-design`
-- **Next step:** spec change for gate-2 answers approved and committed
-  2026-12-09. Builders apply
-  all the answers to the mockups. Re-run the final round, `gate` and
-  `review`, and ask Ali for gate 2 approval. Item 9 (tooling gaps) goes to `/retro`.
+- **Next step:** Ali approves gate 2 (and confirms the AC-005 signed-out
+  heading and line), then mark the brief `Screens approved` and run `/design`.
+  Item 9 tooling gaps → `/retro`.
 
 ## Open decisions
 - App name "Todo" is a placeholder (TBD, owner: Ali; in brief.md).

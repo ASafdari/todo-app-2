@@ -207,3 +207,12 @@ Ali answered the gate-2 questions. Items 1, 2, 6, 7 and 8 were delegated ("whate
    - no storyboard covers signed-out or error
    - `page.goto` waits on the font network, so pages time out
 Spec impact: items 1, 3, 5, 6, 7 and the list colour change behaviour or copy in `docs/spec.md` and `flows.md`. A spec change goes to Ali for approval before the mockups are updated.
+
+## Gate 2 answers applied (2026-12-09)
+- Spec change approved by Ali and committed (`ea03cf2`). One builder applied answers 1–9 to all screens and components.
+- The first pass broke 200% reflow (rows 36–52 px wide at 390 px; settings 14 px; an overview icon button off the left edge), because the icon buttons now grow with text. Fixed: a minmax(0, 1fr) text track, plus a `@container (max-width: 15rem)` rule that stacks the actions under the title; one note per row when half the width is under 9rem. Overflow probe: all 24 lines clean (8 pages at 360, 390 with 200% text, 1440).
+- Deviation: at 200% text the two confirm halves stack full width because "Deleting…" doesn't fit in half a row; at 100% they are equal halves.
+- Signed-out (Keycloak unreachable): heading "Signed out of Todo" and the line "We couldn’t reach the sign-in server. Try again, or close your browser to finish." AC-005 has neither text but doesn't contradict them. Kept under Ali's delegation, and flagged at gate 2.
+- Capture `final2`: checks font-fallback only; detect ok. Stories: J1 2/2, J2 1/1, J3 4/4, J7 1/1, J9 2/3. J2's expected flash text was updated to curly quotes and re-run into `final2b`, then copied into `final2`. `gate` → `shots/gate2b` (29 sheets); `review --round docs/ui/shots/final2`.
+- No reviewer round on these changes: the 3-round budget is spent.
+- `/retro`: `capture.cjs crop` ignores the selector's offset.
