@@ -5,17 +5,17 @@
      change. -->
 
 - **Phase:** ui-design
-- **State:** gate 2 (awaiting Ali). Review rounds done (3 of 3; all
-  verdicts "changes required", UX 27–33/40). After round 3 I fixed the shared
-  200%-text reflow defects and the overview column width (no token change);
-  audit done. Branch `worktree-docs+ui-screens-todo-pilot`
+- **State:** gate 2 answered 2026-12-09 (decisions in `docs/ui/rounds.md`
+  "Gate 2 answers"). Not yet approved: the answers must be applied first.
+  Branch `worktree-docs+ui-screens-todo-pilot`
 - **Feature:** Todo pilot · spec `docs/spec.md` · design `docs/design.md` (not written)
 - **Approvals:** Spec approved 2026-12-07 · UI gate 1 approved 2026-12-08 (direction A, Sticky desk; flows); gate 2 pending · Design pending · Test report pending
 - **Slice PRs:** none
 - **Next command:** `/ui-design`
-- **Next step:** Ali reviews `docs/ui/review.html` (gate 2) and answers
-  the "For Ali at gate 2" lists in `docs/ui/rounds.md` (rounds 2 and 3).
-  On approval: mark the brief `Screens approved`, then `/design`.
+- **Next step:** draft the spec and flows change for gate-2 answers 1, 3,
+  5, 6, 7 and the list colour; get Ali's approval; then have builders apply
+  all the answers to the mockups. Re-run the final round, `gate` and
+  `review`, and ask Ali for gate 2 approval. Item 9 (tooling gaps) goes to `/retro`.
 
 ## Open decisions
 - App name "Todo" is a placeholder (TBD, owner: Ali; in brief.md).

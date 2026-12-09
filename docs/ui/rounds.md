@@ -178,3 +178,32 @@ Packets live in `packets/`, not `build/`: a permission rule denies every
 - From this sandbox the Google Fonts stylesheet request fails, so the final shots render in the fallback face (system-ui or Arial Narrow), not Bricolage Grotesque. `review.html` renders the live mockups in your browser, where the font loads.
 - Checks: `font-fallback` only. Stories: J1 2/2, J2 1/1, J3 4/4, J7 1/1, J9 2/3. Detect: ok.
 - `gate docs/ui/shots/final docs/ui/shots/gate2`: 29 sheets. `review docs/ui --round docs/ui/shots/final`.
+
+## Gate 2 answers (Ali, 2026-12-09)
+Ali answered the gate-2 questions. Items 1, 2, 6, 7 and 8 were delegated ("whatever you think is better UI/UX"); the choices below are mine, made under that delegation.
+1. Flash and position: yes to both. Every POST/redirect/GET returns to the affected item's fragment (`#todo-<id>`, `#list-<id>`, or `#add` after an add), with `scroll-margin-top`. The flash renders directly above that anchor, not at the top of the page, so it is in view after a no-JS submit. Covers J2, J4, J5 and J8 (round 2 question) and the open edit card (round 3).
+2. Long list name on phones: clamp the note title to 3 lines with an ellipsis below 37.5rem. The full name stays in the DOM (screen readers read it whole), in `<title>` and in the rename field.
+3. Disable Cancel while a confirm is in flight: yes (Ali).
+4. "(was N)" on stale counts: no (Ali).
+5. Error page: yes (Ali). Add a "Try again" that re-sends the same POST, and a "Reference: <trace id>" line. The trace id is the OpenTelemetry trace id only, never content.
+6. Settings:
+   - Add a "Back to lists" link at the top of Settings; the initials already link to Settings (AC-004).
+   - Hide "Use <zone>" when the detected zone equals the saved zone.
+   - Add to the hint when overdue badges change (wording follows the spec's overdue job timing).
+7. Copy:
+   - dates in errors read "1 Jan 1900" and "31 Dec 9999", each kept on one line
+   - "List renamed to <name>"
+   - stale panel: "Someone changed this in another tab. Compare with the current values below, then save again."
+   - "Back to <place>" everywhere (not "Go to")
+   - curly apostrophes and quotes throughout
+8. Design changes:
+   - accept: icon buttons and the checkbox grow with text as `max(token, rem)`; a list's note colour is keyed to the list (stable from its id), not its grid position; on phones the confirm buttons split the row in equal halves; swap the Keycloak state's button weights and apply signed-out-r3-ux's AC-005 heading wording
+   - decline: the confirm card stays paper (Only Paper Lifts); the long-title field stays a single-line input (Enter submits without JS)
+9. Tooling gaps, to fix in `/retro`:
+   - `capture.cjs` doesn't wait for fonts, and the fonts request fails from the sandbox; self-host the font
+   - `round` has no per-state, 360, 768 or 200%-text capture
+   - `checks` runs at 100% text only
+   - story frames are captured as full gallery sheets
+   - no storyboard covers signed-out or error
+   - `page.goto` waits on the font network, so pages time out
+Spec impact: items 1, 3, 5, 6, 7 and the list colour change behaviour or copy in `docs/spec.md` and `flows.md`. A spec change goes to Ali for approval before the mockups are updated.
