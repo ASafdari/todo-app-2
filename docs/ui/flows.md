@@ -92,8 +92,9 @@ from captures. Inspo only holds their marketing pages (`references/sources.md`).
   group (AC-027, AC-040).
 - **Budget:** 1 input, 1 page load.
 - **Error path:**
-  - stale version (R6): the page re-renders with the current data and "This
-    changed elsewhere. Review and try again."
+  - stale version (R6): the page re-renders with the current data and "Someone
+    changed this in another tab. Compare with the current values below, then
+    save again."
   - deleted elsewhere: redirect with "That item no longer exists."
   - undo: the flash "'<title>' marked done" offers Undo (AC-029): 1 input.
     Later, show completed and uncomplete: 2 inputs, plus 1 if collapsed.

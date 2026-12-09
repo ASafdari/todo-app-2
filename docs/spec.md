@@ -63,7 +63,11 @@ Every AC below follows these rules.
   place.
 - **R5 After submit.** A successful POST redirects to the page the user acted
   from and shows a one-time flash message naming what happened (e.g. "List
-  created", "3 todos deleted"):
+  created", "3 todos deleted"). The redirect carries the affected item's
+  fragment (`#todo-<id>`, `#list-<id>`, or `#add` after a create), and the
+  flash renders directly above that item, so both are in view after a no-JS
+  submit. Actions with no surviving item (bulk actions, deletes without Undo)
+  return to the top of the page:
   - confirmation steps (AC-030, AC-032) and any separate edit page return to
     their list
   - `?showDone=1` is kept on the redirect if the user had it
@@ -87,7 +91,7 @@ Every AC below follows these rules.
   - Settings carries the settings version
   Delete my data carries none.
   If the version no longer matches, nothing changes and the page re-renders with
-  current data and the message "This changed elsewhere. Review and try again."
+  current data and the message "Someone changed this in another tab. Compare with the current values below, then save again."
   A text field keeps the user's input, with "Current value: …" shown beside it,
   and resubmitting uses the new version. If the user's own item no longer
   exists, but the list in the route still exists and belongs to them, they are
@@ -102,7 +106,9 @@ Every AC below follows these rules.
   page the user came from re-renders with that form open, their input kept,
   and "Couldn't save. Try again." Otherwise the user sees an error page that
   names the action and the item that weren't saved, with a link back to the
-  page they came from.
+  page they came from, a "Try again" button that re-sends the same POST
+  (same fields and versions, so R6 still applies), and a "Reference: <trace
+  id>" line carrying the request's OpenTelemetry trace id (an id only, AC-063).
 - **R8 Public routes.** Only these work without signing in: `/health/live`,
   `/health/ready`, the signed-out page, and the OIDC callback and back-channel
   logout endpoints. Every other route requires a session.
@@ -177,7 +183,7 @@ Every AC below follows these rules.
 - **AC-014** Rename list
   Given a user's list / When they submit a new name that meets R1 with a current
   version (R6) / Then the list shows the new name. Its todos and position don't
-  change. An invalid name behaves as in AC-013, and a stale version as in R6.
+  change. The flash reads "List renamed to <name>". An invalid name behaves as in AC-013, and a stale version as in R6.
 - **AC-015** Delete list
   Given a user's list holding N todos / When they choose "Delete list" / Then a
   confirmation step shows the list name and "N todos will be deleted", and
@@ -209,7 +215,7 @@ Every AC below follows these rules.
 - **AC-023** Due date rule
   Given the create or edit todo form / When the due date is not a calendar date
   `YYYY-MM-DD` with a year from 1900 to 9999 / Then the form shows "Enter a date
-  between 1900-01-01 and 9999-12-31." and nothing is saved. Past dates are
+  between 1 Jan 1900 and 31 Dec 9999." and nothing is saved. Past dates are
   allowed, and the due date may be left empty.
 - **AC-024** Edit todo
   Given a user's todo / When they submit a changed title and/or due date
@@ -254,7 +260,8 @@ Every AC below follows these rules.
 - **AC-028** Creates are not de-duplicated
   Given a create list or create todo form / When it is submitted twice / Then
   two items are created. With JavaScript enabled, the submit button is disabled
-  while a submit is in flight.
+  while a submit is in flight; on a confirmation page (AC-030, AC-032, AC-015,
+  AC-062) Cancel is disabled too.
 
 ### Bulk actions
 - **AC-030** Mark all done
@@ -327,8 +334,10 @@ Every AC below follows these rules.
   overdue flags are recomputed in the same transaction (AC-050). With JS, a
   "Use <zone>" button selects the browser's timezone
   (`Intl.DateTimeFormat().resolvedOptions().timeZone`) when it is one of the
-  options; it only fills the select, and Save still stores it. Without JS
-  there is only the select.
+  options; it only fills the select, and Save still stores it. The button is
+  hidden when the browser's zone is already the saved one. Without JS there
+  is only the select. Settings has a "Back to lists" link to the overview, and
+  its hint says when existing overdue badges change.
   Options: the canonical zone names the Node runtime reports
   (`Intl.supportedValuesOf('timeZone')`). Default for a new user:
   `APP_DEFAULT_TZ`. Value on a fresh install: `UTC`.
@@ -502,6 +511,12 @@ Answered after spec-critic round 2 (2026-12-07):
 - the username is stored
 
 ## Changelog
+- 2026-12-09 (approved by Ali): gate 2 answers. R5: return to the
+  item's fragment with the flash above it. R7: "Try again" re-post and a
+  trace-id reference on the error page. AC-028: Cancel disabled in flight on
+  confirmations. AC-060: hide "Use <zone>" when it equals the saved zone, "Back
+  to lists" link, badge-timing hint. Copy: human dates in date errors, "List
+  renamed to <name>", the stale-panel sentence.
 - 2026-12-07: created from `prompt.md` and the spec interview.
 - 2026-12-07: answered Q1–Q19 and the spec-critic round 1 findings; added R1–R8,
   AC-004, AC-008, AC-027, AC-028, AC-063, AC-064 and QS-008.
