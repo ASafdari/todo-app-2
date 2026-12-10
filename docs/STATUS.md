@@ -5,15 +5,18 @@
      change. -->
 
 - **Phase:** ui-design
-- **State:** gate 2 re-review: answers applied 2026-12-09, awaiting Ali's
-  approval in `docs/ui/review.html`. Branch `worktree-docs+ui-screens-todo-pilot`
+- **State:** round 4 done (16 verdicts in `docs/ui/verdicts/*-r4-*`), its
+  fixes 1–44 applied and captured as `shots/final3`. Gate 2 awaiting Ali in
+  `docs/ui/review.html`, with the held round 4 questions in rounds.md.
+  Branch `worktree-docs+ui-screens-todo-pilot`
 - **Feature:** Todo pilot · spec `docs/spec.md` · design `docs/design.md` (not written)
 - **Approvals:** Spec approved 2026-12-07 · UI gate 1 approved 2026-12-08 (direction A, Sticky desk; flows); gate 2 pending · Design pending · Test report pending
 - **Slice PRs:** none
 - **Next command:** `/ui-design`
-- **Next step:** Ali approves gate 2 (and confirms the AC-005 signed-out
-  heading and line), then mark the brief `Screens approved` and run `/design`.
-  Item 9 tooling gaps → `/retro`.
+- **Next step:** Ali approves gate 2, confirms the AC-005 signed-out heading
+  and line, and answers the round 4 late questions; then mark the brief
+  `Screens approved` and run `/design`. Tooling gaps (gate 2 item 9 and
+  round 4) → `/retro`.
 
 ## Open decisions
 - App name "Todo" is a placeholder (TBD, owner: Ali; in brief.md).
@@ -46,6 +49,22 @@
   AC-011/012, AC-022, AC-025, AC-029, AC-060, Actions, Changelog), flows and
   DESIGN.md updated. Resolved. Phase that should have caught it: spec (1–6,
   9) / ui-design flows (7, 8, 10).
+
+- Round 4 review (2026-12-11), open, owner Ali:
+  1. Retry on the error page for a destructive action: "Try deleting
+     again" in the Danger style, or keep "Try again" in lime?
+  2. Data-deleted signed-out page: add a next step (e.g. "Sign in to
+     start again")?
+  3. Overview at the 50-list limit: add "Delete one to add another"?
+  4. List at the 500 limit: add a "Clear N completed" link?
+  5. Settings flash: name the zone ("Timezone saved: Europe/Amsterdam")?
+  6. Rename: one pattern (field inside the note, as on overview) or keep
+     the separate card on the list screen?
+  7. flows.md gaps: J4 return anchors and date-only budget (4 inputs to
+     change, 3 to clear); J8 storyboard; which actions without a form land
+     on the error page and what a retry shows; signed-out and
+     expired-session renders of 404/R7; J11 vs AC-005 wording.
+  Phase that should have caught it: spec (1–5, 7) / ui-design (6).
 
 ## Blockers
 - Fonts: resolved 2026-12-08. Ali allowed Google Fonts

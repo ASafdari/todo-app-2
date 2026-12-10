@@ -216,3 +216,34 @@ Spec impact: items 1, 3, 5, 6, 7 and the list colour change behaviour or copy in
 - Capture `final2`: checks font-fallback only; detect ok. Stories: J1 2/2, J2 1/1, J3 4/4, J7 1/1, J9 2/3. J2's expected flash text was updated to curly quotes and re-run into `final2b`, then copied into `final2`. `gate` → `shots/gate2b` (29 sheets); `review --round docs/ui/shots/final2`.
 - No reviewer round on these changes: the 3-round budget is spent.
 - `/retro`: `capture.cjs crop` ignores the selector's offset.
+
+## Round 4 (2026-12-10), at Ali's request, beyond the 3-round budget
+- Evidence: per-state crops (`/tmp/claude-1000/statecrops.cjs`: one PNG per top-level state id at 360, 390, 390-dark, 1440, 1440-dark and 390 with 200% text, tiled when tall), sorted into `docs/ui/shots/r4s/<screen>/`; 777 crops, none with a fallback font. Stories from `final2`. The local Bricolage file has a weight axis only, so the condensed width can't render; `capture-notes.md` tells reviewers not to score it. 768 was not captured per state.
+- Three judges (list, consistency, components) stopped on the weekly usage limit and were resumed after it reset.
+
+| Screen | ui-judge | ux-critic |
+|---|---|---|
+| signed-out | approve | approve |
+| error | changes required | approve |
+| confirm | changes required | changes required |
+| edit | changes required | changes required |
+| overview | changes required | changes required |
+| settings | changes required | changes required |
+| list | changes required | changes required |
+| components | changes required | n/a |
+| consistency | changes required | n/a |
+
+- Cross-cutting blockers: `overflow-wrap: anywhere` breaks words in the middle ("Grocerie/s", "Couldn’/t", "appointm/ent", "Amsterda/m"). At 200% text: the list name beside the pencil breaks one letter per line; Edit overlaps Delete in nested 652 px frames; the overview rename card hides Save; the error note card overflows; the long-name Back label shrinks to one glyph. The settings save-failed, browser-zone and longest states are nested inside the flash state again. Confirm body text runs to about 85 characters per line. The stale-move frame has the Move menu open over a neighbour note. On phones, the open edit card sits below the first viewport.
+- Sent to the builder: blockers 1–9, should-fix items 10–18 (mechanical copy fixes, J3 stale copy at the row, settings Use rule and spacing, signed-out indent and padding, bold stale counts, edit heading and Clear date, overview spacing, list many-lists and focus, one Sign out treatment), list items 19–24 (row density, icon gaps, bulk row, date popup, chip inset, flat empty card), consistency items 25–33 (illustration cap, one overdue pill, sheet matches screens, stale slot, flash width, action side, overview add card), components items 34–44 (missing gate 2 states, select, focus rings, chips, 200% padding and icons). Not changed: the confirm card colour (Ali kept it paper), note overlap, and the approved date-range and control-character copy. New question for Ali: one rename pattern (inside the note on overview, a separate card on the list screen).
+- Held for Ali (copy or behaviour): "Try deleting again" in the danger style; a next step on the data-deleted page; the overview limit copy "Delete one to add another"; a "Clear N completed" link at the list limit; a flash that names the timezone; a darker dark-mode error card (a new token); a per-state error illustration.
+- Spec and flows gaps (Late questions): J4 return anchors and the date-only budget; a J8 storyboard; which actions without a form land on the error page and what a retry shows (success and stale); signed-out and expired-session renders of 404 and R7; J10 confirm and signed-out pages missing from the settings evidence; flows J11 vs the AC-005 signed-out copy.
+- `/retro` gaps: `round` has no local-font route, so captures fall back in the sandbox; the local Bricolage has no wdth axis; there is no per-state, 360, 768 or 200% capture; story frames are full sheets; references aren't in the worktree; reviewer folders lack critique.md, notes.md and the tokens; `crop` ignores the selector offset; no signed-out or error stories.
+
+## Round 4 fixes applied (2026-12-11)
+- The builder applied items 1–44. Sign out is now the outlined button at every width. List stale-move uses a row slot, "This changed elsewhere."; overview stale uses a page panel above the heading. Phone frames with an open edit card scroll to it. components.html now links the screens' CSS, so the specimens and the screens are one design. The sheet gained the in-flight confirm, the error card with Try again and Reference, and the chip focus and default states. Declined: item 44's just-added bar is already 4 px (it looks faint only because the sheet has no list hue).
+- Overflow probe at 360, 390 with 200% text, and 1440 on every page: clean, after one follow-up fix (the lifted edit card overhung the 360 kit frame by 6 px).
+- Capture `final3`:
+  - checks: clean apart from 1–2 intermittent `font-fallback` findings on components, edit, overview and signed-out, at a different width on each run. This is the known sandbox font-loading gap.
+  - detect: ok. Stories: J1 2/2, J2 1/1, J3 4/4, J7 1/1, J9 2/3.
+  - `gate` → `shots/gate3` (29 sheets); `review --round docs/ui/shots/final3`.
+- No round 5 review: round 4 was already beyond the budget. The fixes go to Ali at gate 2.
