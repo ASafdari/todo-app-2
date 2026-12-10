@@ -43,7 +43,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 
-.icon { width: var(--size-icon); height: var(--size-icon); flex: none; }
+/* 18 px at 100 % text; the rem term (1.125rem) wins when text is enlarged, so glyphs grow with their boxes. */
+.icon { width: max(var(--size-icon), calc(var(--spacing-4) + var(--spacing-1) / 2)); height: max(var(--size-icon), calc(var(--spacing-4) + var(--spacing-1) / 2)); flex: none; }
 
 /* Display voice: condensed, heavy. Only at 1.75rem and up (DESIGN.md). */
 .display {
@@ -67,6 +68,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   font-variation-settings: "wdth" var(--font-wdth-display);
   line-height: var(--leading-snug);
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 
 /* ---------- Header ---------- */
@@ -196,7 +198,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   cursor: progress;
 }
 
-.btn-small { min-height: var(--size-icon-button); padding: 0 var(--spacing-3); }
+.btn-small { min-height: var(--size-icon-button); padding: var(--spacing-1) var(--spacing-3); }
 
 /* ---------- Icon buttons (button or <details> summary) ---------- */
 .icon-btn {
@@ -209,7 +211,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   padding: 0;
   border-radius: var(--radius-icon);
 }
-.icon-btn svg { width: var(--size-icon); height: var(--size-icon); }
+.icon-btn svg { width: max(var(--size-icon), calc(var(--spacing-4) + var(--spacing-1) / 2)); height: max(var(--size-icon), calc(var(--spacing-4) + var(--spacing-1) / 2)); }
 .icon-btn-danger:is(:hover, :focus-visible, [data-demo]) { color: var(--color-danger); border-color: var(--color-danger); background: var(--color-danger-surface); }
 
 summary.icon-btn { list-style: none; }
@@ -288,14 +290,16 @@ details[open] > summary.icon-btn:hover {
 
 /* Stale (R6): the user's input, with the current value beside it */
 .field-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-1); }
-.field-current { margin: 0; color: var(--color-text-muted); font-size: var(--text-base); overflow-wrap: anywhere; }
+.field-current { margin: 0; color: var(--color-text-muted); font-size: var(--text-base); overflow-wrap: break-word; }
 .field-current b { color: var(--color-text); font-weight: var(--font-weight-semibold); }
 
 .input[type="date"] { width: auto; min-width: 0; }
 
 /* Native select with our chevron */
 .select { position: relative; display: block; }
-.select .input { appearance: none; padding-right: calc(var(--spacing-3) * 2 + var(--size-icon)); cursor: pointer; }
+.select .input { appearance: none; padding-right: calc(var(--spacing-3) * 2 + max(var(--size-icon), calc(var(--spacing-4) + var(--spacing-1) / 2))); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+/* "Current: <zone>": shown under the select only when text is enlarged (narrow column), where a long value is cut. */
+.select-current { display: none; margin: var(--spacing-1) 0 0; color: var(--color-text-muted); font-size: var(--text-base); overflow-wrap: break-word; }
 .select .icon {
   position: absolute;
   right: var(--spacing-3);
@@ -311,10 +315,12 @@ details[open] > summary.icon-btn:hover {
   overflow-x: auto;
   scrollbar-width: thin;
   gap: var(--spacing-2);
-  margin: 0 0 var(--spacing-5);
+  /* The focus-ring room sits outside the column, so the first chip lines up with the column edge. */
+  margin: 0 calc(var(--spacing-1) * -1.5) var(--spacing-5);
   padding: calc(var(--spacing-1) * 1.5) var(--spacing-7) calc(var(--spacing-1) * 1.5) calc(var(--spacing-1) * 1.5);
-  /* Right-edge fade says "more this way"; the end padding lets the last chip scroll clear of it. */
-  mask-image: linear-gradient(to right, black calc(100% - var(--spacing-7) * 2), transparent);
+  scroll-padding-inline: var(--spacing-5);
+  /* A short right-edge fade (16 px) says "more this way"; the end padding lets the last chip scroll clear of it. */
+  mask-image: linear-gradient(to right, black calc(100% - var(--spacing-4)), transparent);
 }
 .chip {
   position: relative;             /* keeps the sr-only count inside the scroller */
@@ -385,7 +391,7 @@ details[open] > summary.icon-btn:hover {
 /* Names over ~60 characters step down to the Headline role, so the note stays a note. */
 .note-title-long { font-size: var(--text-3xl); line-height: var(--leading-snug); }
 .note-sub { margin: var(--spacing-2) 0 0; font-size: var(--text-lg); color: var(--color-on-note); }
-.note-overdue { color: var(--color-on-note-danger); font-weight: var(--font-weight-semibold); }
+.note-sub .badge { vertical-align: 0.1em; }
 
 /* ---------- Overview cards (grid of notes, alternating tilt) ---------- */
 .notes {
@@ -397,6 +403,7 @@ details[open] > summary.icon-btn:hover {
   list-style: none;
 }
 .card {
+  container-type: inline-size;   /* the title's size follows the card's width */
   display: flex;
   flex-direction: column;
   gap: var(--spacing-1);
@@ -416,7 +423,8 @@ details[open] > summary.icon-btn:hover {
 .card-title {
   margin-bottom: var(--spacing-1);
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  /* 1.75rem on a wide card; steps down on a narrow one so a one-word name stays whole. */
+  font-size: clamp(var(--text-lg), 17cqi, var(--text-2xl));
   font-weight: var(--font-weight-display);
   font-variation-settings: "wdth" var(--font-wdth-display);
   line-height: var(--leading-tight);
@@ -464,7 +472,7 @@ details[open] > summary.icon-btn:hover {
   grid-template-areas:
     "check body del edit move"
     ".     edit-panel edit-panel edit-panel edit-panel";
-  column-gap: var(--spacing-1);
+  column-gap: var(--spacing-2);
   align-items: start;
   padding: var(--spacing-3) var(--spacing-4);
   border-top: var(--border-width-line) solid var(--color-border);
@@ -472,10 +480,16 @@ details[open] > summary.icon-btn:hover {
 /* Row parts are placed on the row's grid, so the edit disclosure opens in the
    row's flow under the title and pushes later rows down (flows.md J4). */
 .row > form:first-child { grid-area: check; }
-.row-body { grid-area: body; margin: 0 var(--spacing-2); }
+.row-body { grid-area: body; margin: 0 var(--spacing-1); }
 .row-actions { display: contents; }
-.row .row-actions > form { grid-area: del; margin-right: var(--spacing-3); }   /* a clear gap between delete and the rest */
-.row-actions > .pop-anchor { grid-area: move; }
+/* One 8 px gap between delete, edit and move; delete stays distinct by its alarm glyph, outline and wash on hover and focus. */
+.row .row-actions > form { grid-area: del; }
+/* Move opens in the row's flow, under the title, like edit: it pushes later rows down and never covers them. */
+.row .row-actions > .pop-anchor { display: contents; }
+.row .row-actions > .pop-anchor > summary { grid-area: move; }
+.row .row-actions > .pop-anchor::details-content { grid-area: edit-panel; }
+.row .row-actions > .pop-anchor:not([open])::details-content { display: none; }
+.row .move-menu { position: static; width: fit-content; margin: var(--spacing-2) 0 0 auto; grid-auto-flow: column; }
 .row .row-edit { display: contents; }
 .row .row-edit > summary { grid-area: edit; }
 .row .row-edit::details-content { grid-area: edit-panel; }
@@ -484,7 +498,7 @@ details[open] > summary.icon-btn:hover {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-3);
-  margin: var(--spacing-3) var(--spacing-2) 0;
+  margin: var(--spacing-4) var(--spacing-2) 0;   /* 16 px from the due date to the Title label, as between fields */
 }
 .edit-date { max-width: calc(var(--size-content) / 3); }
 .row:first-child { border-top: 0; border-radius: calc(var(--radius-control) - var(--border-width-line)) calc(var(--radius-control) - var(--border-width-line)) 0 0; }
@@ -528,14 +542,14 @@ details[open] > summary.icon-btn:hover {
 /* Hover previews the tick in ink; lime stays on the primary button, active chip and brand mark. */
 .check:is(:hover, [data-demo="hover"]) { color: var(--color-text); background: var(--color-surface-hover); }
 /* DESIGN.md Row: a done row has a filled ink checkbox with a paper tick. */
-.check[data-done] { color: var(--color-surface); background: var(--color-text); border-color: var(--color-text); }
-.check[data-done]:is(:hover, [data-demo="hover"]) { color: var(--color-surface-hover); background: var(--color-text-muted); border-color: var(--color-text-muted); }
+/* A done row: the ink ring keeps its tick (outlined, the same in both modes). */
+.check[data-done] { color: var(--color-text); background: var(--color-surface); border-color: var(--color-text); }
+.check[data-done]:is(:hover, [data-demo="hover"]) { color: var(--color-text-muted); background: var(--color-surface-hover); border-color: var(--color-text-muted); }
 
 /* ---------- Groups under the rows ---------- */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); margin: 0 0 var(--spacing-5); }
 .actions form { margin: 0; }
-/* Delete list stands apart from the safe actions: at least 24 px, more on wide screens. */
-.actions-danger { margin-left: auto; padding-left: var(--spacing-5); }
+/* One left-aligned row with 8 px gaps; Delete list stands apart by its alarm outline, last in the row. */
 .more { display: inline-block; margin-top: var(--spacing-4); font-weight: var(--font-weight-semibold); }
 .done-group { margin-top: var(--spacing-6); }
 .done-head { margin: 0 0 var(--spacing-2); font-size: var(--text-base); font-weight: var(--font-weight-semibold); }
@@ -546,9 +560,11 @@ details[open] > summary.icon-btn:hover {
 .add-fields > .input,
 .add-fields > :first-child { flex: 1 1 12rem; }
 .add-fields > :not(:first-child) { flex: none; }
+.add-fields > .btn-primary { min-width: calc(var(--spacing-6) * 3); }   /* room for "Adding…", so it doesn't jump */
 .add-date-pop { display: none; align-items: center; gap: var(--spacing-2); }
 .date-chosen { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); white-space: nowrap; }
 .add-date-pop .popup { width: calc(var(--size-content) / 3); max-width: calc(100vw - var(--spacing-4) * 2); }
+.add-date-pop .field-error { margin: 0; }
 
 /* ---------- Flash (server-rendered toast) ---------- */
 .flash {
@@ -564,7 +580,7 @@ details[open] > summary.icon-btn:hover {
   border-radius: var(--radius-control);
 }
 /* A long title is clamped to 2 lines; the flash names the item, it doesn't reprint it. */
-.flash-text { flex: 1 1 12rem; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.flash-text { flex: 1 1 12rem; overflow-wrap: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .flash form { margin: 0; }
 .flash-notice .flash-text { display: block; overflow: visible; -webkit-line-clamp: none; line-clamp: none; }
 /* Notices that aren't a success: peach */
@@ -600,7 +616,8 @@ details[open] > summary.icon-btn:hover {
   border: var(--border-width-line) solid var(--color-danger);
   border-radius: var(--radius-control);
 }
-.stale-msg { display: flex; gap: var(--spacing-2); align-items: start; margin: 0; font-weight: var(--font-weight-semibold); }
+.stale-msg { display: flex; gap: var(--spacing-2); align-items: start; margin: 0; min-width: 0; font-weight: var(--font-weight-semibold); overflow-wrap: break-word; }
+.stale-msg > * { min-width: 0; }
 .stale-msg .icon { margin-top: calc(var(--spacing-1) / 2); color: var(--color-danger); }
 
 /* ---------- Confirm card (its own page, R4) ---------- */
@@ -624,7 +641,8 @@ details[open] > summary.icon-btn:hover {
   overflow-wrap: break-word;
 }
 .confirm-detail { margin: 0; }
-.confirm-bar { display: flex; flex-wrap: wrap; gap: var(--spacing-3); justify-content: flex-end; align-items: center; }
+/* Cancel then the primary, on the left, everywhere (edit, settings, confirm). */
+.confirm-bar { display: flex; flex-wrap: wrap; gap: var(--spacing-3); justify-content: flex-start; align-items: center; }
 .confirm-bar form { margin: 0; }
 
 /* ---------- Empty state: a blank note waiting to be written ---------- */
@@ -633,7 +651,6 @@ details[open] > summary.icon-btn:hover {
   padding: var(--spacing-5) var(--spacing-6);
   border: var(--border-width-line) dashed var(--color-border);
   border-radius: var(--radius-note);
-  transform: rotate(calc(var(--tilt-note) * 1deg));
 }
 .empty-title {
   margin: 0;
@@ -643,6 +660,7 @@ details[open] > summary.icon-btn:hover {
   font-variation-settings: "wdth" var(--font-wdth-display);
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 .empty-text { margin: var(--spacing-2) 0 0; color: var(--color-text-muted); max-width: 36ch; }
 
@@ -660,9 +678,7 @@ details[open] > summary.icon-btn:hover {
   .note:has(.note-title-long) { transform: none; }
   .top { padding: var(--spacing-4) var(--spacing-4) var(--spacing-2); gap: var(--spacing-2); }
   .brand { font-size: calc(var(--text-3xl) - var(--spacing-1) / 2); gap: var(--spacing-2); }
-  /* Phone: Sign out goes quiet (text style) so the initials lead; the target stays 44 px tall. */
-  .top .btn { padding-inline: var(--spacing-2); border-color: transparent; background: none; font-weight: var(--font-weight-regular); text-decoration: underline; text-underline-offset: 0.2em; }
-  .top .btn:is(:hover, [data-demo="hover"]) { background: none; text-decoration-thickness: var(--border-width-focus); }
+  /* Sign out keeps its outlined secondary button at every width (it fits the header at 360). */
   .page { padding: var(--spacing-4) var(--spacing-4) var(--spacing-7); }
   .note { padding: var(--spacing-4) var(--spacing-5); }
   .note-title { font-size: var(--text-5xl); }
@@ -679,18 +695,25 @@ details[open] > summary.icon-btn:hover {
   /* Phone overview: two notes across. */
   .notes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: var(--spacing-4) var(--spacing-3); }
   .card { padding: var(--spacing-3); }
+  /* Rows: the icons share the title line (about 64 px for one line, 84 px with a date);
+     an open edit or move panel takes the row's full width under it. */
   .row {
     grid-template-areas:
-      "check body body body body"
-      ".     .    del  edit move"
+      "check body del edit move"
       "edit-panel edit-panel edit-panel edit-panel edit-panel";
-    row-gap: var(--spacing-2);
+    padding: var(--spacing-3);
   }
-  .edit-form { margin: var(--spacing-1) 0 0; }
+  .row-body { padding-top: calc(var(--spacing-1) * 1.5); }
+  .edit-form { margin: var(--spacing-4) 0 0; }
   .add-date { display: none; }
-  .add-date-pop { display: flex; }
+  .add > .add-date-err { display: none; }
+  /* The date popup opens in the card's flow, under the fields: it never covers the rows above. */
+  .add-date-pop, .add-date-pop > .pop-anchor { display: contents; }
+  .add-date-pop .pop-anchor::details-content { order: 1; flex: 1 0 100%; }
+  .add-date-pop .popup { position: static; width: auto; max-width: none; box-shadow: none; }
   .empty { padding: var(--spacing-4) var(--spacing-5); }
   .confirm { padding: var(--spacing-4); }
+  .note-title { font-size: clamp(var(--text-4xl), 11cqi, var(--text-5xl)); }
 }
 
 /* Very narrow column (in rem, so it holds at 200% text on a phone and never at
@@ -698,18 +721,44 @@ details[open] > summary.icon-btn:hover {
    its left edge, and the row's side padding tightens, so the three buttons
    and whole words fit without a sideways scroll. */
 @container (max-width: 15rem) {
+  /* The gutters tighten so whole words fit. */
+  .page { padding-inline: var(--spacing-2); }
+  .top { padding-inline: var(--spacing-2); }
+  /* Header: the brand on its own line, then the initials and Sign out on one start-aligned row. */
+  .brand { flex: 1 0 100%; margin-right: 0; }
+  .who-tag { left: var(--spacing-2); right: auto; }
+  /* Rows: the actions are one wrapping group under the title (8 px gaps, never overlapping);
+     an open edit or move panel takes the full width under them. */
   .row {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
-      "check body body body"
-      ".     del  edit move"
-      "edit-panel edit-panel edit-panel edit-panel";
+      "check body"
+      "acts  acts"
+      "edit-panel edit-panel";
+    row-gap: var(--spacing-2);
     padding-inline: var(--spacing-2);
   }
   .row-body { margin-inline: 0; }
-  .row .row-actions > form { margin-right: 0; justify-self: start; }
-  /* Long one-word names keep whole words where the fallback face runs wide. */
-  .card-title { font-size: var(--text-xl); }
+  .row .row-actions { grid-area: acts; display: flex; flex-wrap: wrap; gap: var(--spacing-2); }
+  .row .row-actions > :is(.row-edit, .pop-anchor)::details-content { order: 1; flex: 1 0 100%; }
+  .row .move-menu { width: auto; margin: 0; grid-auto-flow: row; }
+  .row .edit-form { margin-top: 0; }
+  /* Display headings follow the column, so one word fits it whole. */
+  .note-title { font-size: clamp(var(--text-2xl), 12cqi, var(--text-5xl)); }
+  .note-title-long { font-size: var(--text-xl); }
+  .headline, .confirm-q { font-size: clamp(var(--text-xl), 9cqi, var(--text-3xl)); }
+  .empty-title { font-size: var(--text-xl); }
+  /* Cards: 12 px inside, the icon above the text. */
+  .stale, .empty { padding: calc(var(--spacing-3) / 2); }
+  .stale-msg { flex-direction: column; }
+  .select-current { display: block; }
+  /* Whole words first; only here, where a word can be wider than the column,
+     a display title hyphenates instead of splitting bare. Short questions
+     (confirm) never hyphenate. */
+  :is(.headline, .note-title, .card-title, .empty-title, .lists-head) { hyphens: auto; }
+  /* Stacked actions: the primary first, then Cancel, both full width. */
+  .confirm-bar { flex-direction: column-reverse; align-items: stretch; }
+  .confirm-bar > * { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

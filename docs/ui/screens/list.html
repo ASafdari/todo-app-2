@@ -103,7 +103,7 @@
 
     <section class="state" id="s-stale-move" aria-labelledby="s-stale-move-h">
       <div class="state-head"><h2 class="state-name" id="s-stale-move-h">Stale move</h2>
-        <p class="state-ids">Buy milk was moved after the list changed elsewhere; the current order is shown, the handle still open. R6, AC-040</p></div>
+        <p class="state-ids">Buy milk was moved after the list changed elsewhere: the current order is shown, with J3’s “This changed elsewhere.” at the row. R6, AC-040</p></div>
       <div class="frame" data-state="stale-move"></div>
     </section>
 
@@ -209,6 +209,7 @@
     'Check the expenses claim', 'Update my out-of-office', 'Answer the recruiter', 'Draft the budget for Q1', 'Read the security policy',
     'Test the new VPN client', 'Share the meeting notes', 'Renew the parking permit', 'Clean up the shared drive', 'Thank Omar for the cover',
     'Order business cards', 'Plan the offsite agenda', 'Back up the laptop', 'Sign the NDA'].map(function (t, i) { return i === 3 ? { t: t, due: '2026-12-04' } : { t: t }; }));
+  var KITCHEN_OPEN = [{ t: 'Measure the window wall' }, { t: 'Choose the worktop', due: '2026-12-15' }, { t: 'Book the electrician' }, { t: 'Order the tiles' }];
   var LONG_LIST = 'Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.';
   var LONG_TODO = 'Sort the winter clothes into keep and donate piles, wash the jumpers that smell of the loft, take the donate bag to the charity shop on Saturday morning, and put the summer things in the vacuum bags.';
 
@@ -223,12 +224,12 @@
     'save-failed': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, add: { value: 'Buy oat milk', failed: true } },
     'stale-title': { list: 'Home', open: [HOME_OPEN[0], HOME_OPEN[1], { t: 'Return library books by Friday', due: '2026-12-11' }, HOME_OPEN[3], HOME_OPEN[4]], done: HOME_DONE,
       edit: { t: 'Return library books by Friday', value: 'Return library books and pay the fine', date: '2026-12-12', current: 'Return library books by Friday', currentDate: '2026-12-11' } },
-    'many-lists': { list: 'Home', manyLists: true, open: HOME_OPEN, done: HOME_DONE },
+    'many-lists': { list: 'Kitchen refit', manyLists: true, open: KITCHEN_OPEN, done: [] },
     'thirty': { list: 'Work', open: WORK_30, done: [] },
     'add-title-error': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, add: { value: '', error: 'Enter 1–200 characters.' } },
     'add-date-error': { list: 'Trip to Lisbon', open: LISBON_OPEN, done: [], add: { value: 'Check in online', date: '0202-12-20', dateError: DATE_ERR, popOpen: true } },
-    'stale-move': { list: 'Home', open: [HOME_OPEN[1], HOME_OPEN[0], HOME_OPEN[2], HOME_OPEN[3], HOME_OPEN[4]], done: HOME_DONE, stale: true, moveOpen: 'Buy milk' },
-    'flash-added': { list: 'Home', open: HOME_OPEN.concat([{ t: 'Buy oat milk' }]), done: HOME_DONE, highlight: 'Buy oat milk', addFlash: 'Todo added', add: { autofocus: true } },
+    'stale-move': { list: 'Home', open: [HOME_OPEN[1], HOME_OPEN[0], HOME_OPEN[2], HOME_OPEN[3], HOME_OPEN[4]], done: HOME_DONE, staleAt: 'Buy milk' },
+    'flash-added': { list: 'Home', open: HOME_OPEN.concat([{ t: 'Buy oat milk' }]), done: HOME_DONE, highlight: 'Buy oat milk', addFlash: 'Todo added', add: { autofocus: true, ring: true } },
     'flash-done': { list: 'Home', open: without(HOME_OPEN, 'Buy milk'), done: [{ t: 'Buy milk' }].concat(HOME_DONE), flash: { html: cq('Buy milk') + ' marked done', undo: true, gone: 'Buy milk', at: 0 } },
     'flash-deleted': { list: 'Home', open: without(HOME_OPEN, 'Buy milk'), done: HOME_DONE, flash: { text: 'Todo deleted: Buy milk', undo: true, gone: 'Buy milk', at: 0 } },
     'flash-restored': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, flash: { text: 'Todo restored', above: 'Buy milk' }, highlight: 'Buy milk' },
@@ -238,7 +239,7 @@
     'flash-updated-long': { list: 'Home', open: HOME_OPEN.slice(0, 3).concat([{ t: LONG_TODO }], HOME_OPEN.slice(4)), done: HOME_DONE, flash: { text: 'Todo updated: ' + LONG_TODO, above: LONG_TODO }, highlight: LONG_TODO },
     // Edit (J4)
     'edit-todo': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, edit: { t: 'Return library books', focus: true } },
-    'edit-long': { list: 'Home', open: HOME_OPEN.slice(0, 3).concat([{ t: 'Book dentist appointment' }], HOME_OPEN.slice(4)), done: HOME_DONE, edit: { t: 'Book dentist appointment', value: LONG_TODO } },
+    'edit-long': { list: 'Home', open: HOME_OPEN.slice(0, 3).concat([{ t: LONG_TODO }], HOME_OPEN.slice(4)), done: HOME_DONE, edit: { t: LONG_TODO } },
     'edit-failed': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, edit: { t: 'Return library books', value: 'Return library books and pay the fine', failed: true } },
     'edit-title-error': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, edit: { t: 'Return library books', value: '', error: 'Enter 1–200 characters.' } },
     'edit-cc-error': { list: 'Home', open: HOME_OPEN, done: HOME_DONE, edit: { t: 'Water the plants', value: 'Water the plants\tand the herbs', error: 'Remove line breaks and control characters.' } },
@@ -282,7 +283,9 @@
 
   var FAILED = 'Couldn\u2019t save. Try again.';
   var alertP = function (id, text) { return '<p class="form-error" id="' + id + '">' + icon('alert', 'icon') + esc(text) + '</p>'; };
-  var staleMsg = '<div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + 'Someone changed this in another tab. Compare with the current values below, then save again.</p></div>';
+  // J3 error path: a stale move re-renders the current order with this line at the moved row.
+  var staleRow = function () { return '<li class="flash-slot stale-slot"><div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + '<span>This changed elsewhere.</span></p></div></li>'; };
+  var staleMsg = '<div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + '<span>Someone changed this in another tab. Compare with the current values below, then save again.</span></p></div>';
 
   // The edit disclosure's form. cancelTo: the row's anchor, so a no-JS Cancel reloads a clean form.
   function editForm(todo, e, cancelTo) {
@@ -301,7 +304,7 @@
       + '</div>'
       + '<div class="field edit-date"><label class="field-label" for="' + b + '">Due date</label>'
       + '<div class="date-line"><input class="input" id="' + b + '" name="due" type="date" value="' + esc(date) + '"' + (e.dateError ? ' aria-invalid="true"' : '') + (dDesc ? ' aria-describedby="' + dDesc + '"' : '') + '>'
-      + '<button class="btn" type="button" data-clear-date>Clear date</button></div>'
+      + (date ? '<button class="btn" type="button" data-clear-date>Clear date</button>' : '') + '</div>'
       + (e.dateError ? '<p class="field-error" id="' + b + '-err">' + e.dateError + '</p>' : '')
       + (e.currentDate ? '<p class="field-current" id="' + b + '-cur">Current value: <b>' + fmt(e.currentDate) + '</b></p>' : '')
       + '</div>'
@@ -334,7 +337,7 @@
     var desc = [r && r.error ? a + '-err' : '', r && r.current ? a + '-cur' : ''].filter(Boolean).join(' ');
     return (st.flash && st.flash.note ? flash(st.flash, true) : '')
       + '<div class="note-wrap" id="' + id + '"><div class="note" data-hue="' + l.hue + '"><h3 class="note-title' + (st.list.length > 60 ? ' note-title-long' : '') + '">' + esc(st.list) + '</h3>'
-      + '<p class="note-sub">' + st.open.length + ' open' + (od ? ', <span class="note-overdue">' + od + ' overdue</span>' : '') + '</p></div>'
+      + '<p class="note-sub">' + st.open.length + ' open' + (od ? ' <span class="badge">' + od + ' overdue</span>' : '') + '</p></div>'
       + '<details class="note-edit"' + (r ? ' open' : '') + '><summary class="btn icon-btn" aria-label="Rename ' + q(st.list) + '">' + icon('edit') + '</summary>'
       + '<form class="edit-form" method="post" data-act="rename">'
       + (r && r.current ? staleMsg : '')
@@ -346,7 +349,7 @@
       + '<div class="confirm-bar"><a class="btn btn-plain" href="#' + id + '" data-cancel>Cancel</a><button class="btn btn-primary" type="submit">Save</button></div></form></details></div>';
   }
 
-  // Delete list stands apart, far right (app.css .actions-danger).
+  // One left-aligned wrapping row; Delete list last, in its alarm outline.
   function actions(st) {
     return '<div class="actions">'
       + (st.open.length ? '<a class="btn" href="confirm.html#mark-done">Mark all done</a>' : '')
@@ -360,18 +363,20 @@
     var off = o.limit ? ' disabled' : '';
     var titleAttrs = (o.value !== undefined ? ' value="' + esc(o.value) + '"' : '')
       + (o.error ? ' aria-invalid="true" aria-describedby="' + err + '"' : '') + (o.limit || o.failed ? ' aria-describedby="' + err + '"' : '')
-      + (o.autofocus ? ' autofocus' : '') + off;
-    var dateAttrs = function (id) { return ' id="' + id + '" name="due" type="date"' + (o.date ? ' value="' + o.date + '"' : '') + (o.dateError ? ' aria-invalid="true" aria-describedby="' + derr + '"' : '') + off; };
+      + (o.autofocus ? ' autofocus' : '') + (o.ring ? ' data-demo="focus"' : '') + off;
+    var dateAttrs = function (id, e) { return ' id="' + id + '" name="due" type="date"' + (o.date ? ' value="' + o.date + '"' : '') + (o.dateError ? ' aria-invalid="true" aria-describedby="' + e + '"' : '') + off; };
     var chosen = o.date ? fmt(o.date) : '';
     return '<form class="add add-card" id="add' + sfx + '" method="post" data-act="add"><div class="add-fields">'
       + '<label class="sr-only" for="' + a + '">New todo</label><input class="input" id="' + a + '" name="title" type="text" placeholder="Add a todo"' + titleAttrs + '>'
-      + '<span class="add-date"><label class="sr-only" for="' + d + '">Due date</label><input class="input"' + dateAttrs(d) + '></span>'
+      + '<span class="add-date"><label class="sr-only" for="' + d + '">Due date</label><input class="input"' + dateAttrs(d, derr) + '></span>'
       + '<span class="add-date-pop"><details class="pop-anchor"' + (o.popOpen ? ' open' : '') + '><summary class="btn icon-btn" aria-label="' + (chosen ? 'Due date: ' + chosen + ', change' : 'Add a due date') + '">' + icon('cal') + '</summary>'
-      + '<div class="popup popup-up"><label class="field-label" for="' + p + '">Due date</label><input class="input"' + dateAttrs(p) + '><button class="btn" type="button" data-clear-date>Clear date</button></div></details>'
+      + '<div class="popup"><label class="field-label" for="' + p + '">Due date</label><input class="input"' + dateAttrs(p, derr + '-pop') + '>'
+      + (o.dateError ? '<p class="field-error" id="' + derr + '-pop">' + o.dateError + '</p>' : '')
+      + (o.date ? '<button class="btn" type="button" data-clear-date>Clear date</button>' : '') + '</div></details>'
       + (chosen && !o.dateError ? '<span class="date-chosen" aria-hidden="true">' + fmt(o.date, true) + '</span>' : '') + '</span>'
       + '<button class="btn btn-primary" type="submit"' + off + '>Add</button></div>'
       + (o.error ? '<p class="field-error" id="' + err + '">' + esc(o.error) + '</p>' : '')
-      + (o.dateError ? '<p class="field-error" id="' + derr + '">' + o.dateError + '</p>' : '')
+      + (o.dateError ? '<p class="field-error add-date-err" id="' + derr + '">' + o.dateError + '</p>' : '')
       + (o.limit ? alertP(err, o.limit) : '')
       + (o.failed ? alertP(err, FAILED) : '')
       + '</form>';
@@ -405,7 +410,7 @@
   function openRows(st) {
     var n = st.open.length, f = st.flash || {};
     var out = st.open.map(function (td, i) {
-      return (f.above === td.t ? slot(f) : '') + (f.gone && f.at === i ? slot(f, 'todo-' + tid(f.gone) + sfx) : '') + row(td, i, n, false, st);
+      return (st.staleAt === td.t ? staleRow() : '') + (f.above === td.t ? slot(f) : '') + (f.gone && f.at === i ? slot(f, 'todo-' + tid(f.gone) + sfx) : '') + row(td, i, n, false, st);
     });
     if (f.gone && f.at >= n) out.push(slot(f, 'todo-' + tid(f.gone) + sfx));
     return out.join('');
@@ -418,7 +423,7 @@
     return '<header class="top">' + header() + '</header><' + tag + ' class="page">'
       + '<nav class="chips" aria-label="Lists">' + chips(st, all) + '</nav>'
       + (st.flash && !(st.flash.above || st.flash.gone || st.flash.note) ? flash(st.flash) : '')
-      + (st.stale ? '<div class="stale stale-top" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + 'Someone changed this in another tab. Compare with the current values below, then save again.</p></div>' : '')
+      + (st.stale ? '<div class="stale stale-top" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + '<span>Someone changed this in another tab. Compare with the current values below, then save again.</span></p></div>' : '')
       + note(st, all)
       + actions(st)
       + (!n && !st.done.length ? '<div class="empty"><h4 class="empty-title">No todos yet</h4><p class="empty-text">Type your first todo in the field below, then press Enter.</p></div>' : '')
@@ -436,6 +441,18 @@
     frame.innerHTML = page(STATES[frame.getAttribute('data-state')], live);
   });
   sfx = '';
+  $$('.chips').forEach(function (nav) {
+    var c = nav.querySelector('[aria-current]');
+    if (!c) return;
+    var inset = parseFloat(getComputedStyle(nav).scrollPaddingInlineStart) || 0;
+    if (c.offsetLeft + c.offsetWidth > nav.clientWidth - inset) nav.scrollLeft = c.offsetLeft - inset;
+  });
+  $$('[data-state]').forEach(function (frame) {
+    var at = frame.querySelector('.row:has(> .row-actions > .row-edit[open]), .note-wrap:has(> .note-edit[open])');
+    if (!at) return;
+    frame.classList.add('frame-anchor');
+    frame.scrollTop = at.getBoundingClientRect().top - frame.getBoundingClientRect().top - parseFloat(getComputedStyle(at).scrollMarginTop || 0);
+  });
   var af = document.querySelector('[autofocus]');
   if (af) af.focus({ preventScroll: true });
 
@@ -448,7 +465,7 @@
     var ul = pg.querySelector('.rows[aria-label="Open todos"]');
     var n = ul ? $$(':scope > .row', ul).length : 0;
     var od = ul ? $$('.badge', ul).length : 0;
-    pg.querySelector('.note-sub').innerHTML = n + ' open' + (od ? ', <span class="note-overdue">' + od + ' overdue</span>' : '');
+    pg.querySelector('.note-sub').innerHTML = n + ' open' + (od ? ' <span class="badge">' + od + ' overdue</span>' : '');
     var cur = pg.querySelector('.chip[aria-current] .chip-count');
     if (cur) cur.innerHTML = n + '<span class="sr-only"> open</span>';
   }

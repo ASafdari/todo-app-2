@@ -70,6 +70,9 @@
 .lists-head { margin: 0 0 var(--spacing-6); font-size: var(--text-6xl); line-height: var(--leading-tight); }
 .lists-head + .stale { margin: 0 0 var(--spacing-6); }
 .lists-new { margin: var(--spacing-6) 0 0; }
+/* The created flash keeps the grid's 24 px step above it and sits 8 px over the field. */
+.notes + .flash-above { margin-top: var(--spacing-6); }
+.flash-above + .lists-new { margin-top: 0; }
 .empty + .lists-new { margin-top: var(--spacing-3); }
 
 /* ---------- The list's note: about 60 % of the card's old height ----------
@@ -171,7 +174,14 @@
 .list-item .edit-form .field-error { color: var(--color-on-note-danger); }
 
 @container (max-width: 37.5rem) {
-  .screen { padding: var(--spacing-6) var(--spacing-4); }
+  /* Phone: each state's frame is the phone's own width (no review gutter
+     around it), so a 390 frame shows exactly what a 390 phone shows. */
+  .screen { padding: var(--spacing-6) 0; }
+  .screen-title, .state-head { padding-inline: var(--spacing-4); }
+  .frame { border-inline: 0; border-radius: 0; }
+  /* An open edit or rename: the frame is one phone screen tall, scrolled to the
+     item as the #todo-<id> / #list-<id> return lands, so Save is on screen. */
+  .frame-anchor { max-height: 100svh; overflow-y: auto; }
   .screen-title { font-size: var(--text-4xl); }
   .lists-head { font-size: var(--text-5xl); }
   .note-edit .edit-form { padding: var(--spacing-3) var(--spacing-4); }
@@ -184,4 +194,22 @@
   .list-item :is(.row-edit > summary, .pop-anchor > summary) { width: max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3))); height: max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3))); }
   .list-item .row-edit > summary { right: calc(var(--spacing-3) + max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3))) + var(--spacing-1)); }
   .list-item .edit-form .confirm-bar { padding-right: calc(max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3))) * 2 + var(--spacing-1) + var(--spacing-3)); }
+}
+
+/* Very narrow column (200% text on a phone). */
+@container (max-width: 15rem) {
+  /* The list's note: the pencil drops to its own line under the paper, so the
+     name has the note's full width (and the 3-line clamp counts real lines). */
+  .note-wrap .note { margin-inline: var(--spacing-1); padding: var(--spacing-3); }
+  .note-wrap .note { margin-bottom: var(--spacing-2); }
+  .note-edit { display: block; margin-bottom: var(--spacing-6); }
+  .note-edit > summary { position: static; display: grid; }
+  .note-edit .edit-form { margin: var(--spacing-2) 0 0; padding: var(--spacing-3); }
+  /* The open edit card keeps 8 px inside, so the actions and fields get the width. */
+  .rows > .row:has(.row-edit[open]) { margin-inline: 0; padding: var(--spacing-2); }
+  /* Overview rename: the field and its actions stack at full width; the card's
+     tools sit on their own line under them instead of covering Save. */
+  .list-item .edit-form .confirm-bar { padding-right: 0; }
+  .list-item:has(> .row-edit[open]) .edit-form { padding-bottom: calc(var(--spacing-3) * 2 + max(var(--size-control), calc(var(--spacing-6) + var(--spacing-3)))); }
+  .lists-head { font-size: clamp(var(--text-2xl), 12cqi, var(--text-5xl)); }
 }

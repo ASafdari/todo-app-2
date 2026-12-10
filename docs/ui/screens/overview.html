@@ -109,10 +109,10 @@
 
     <section class="state" id="s-stale" aria-labelledby="s-stale-h">
       <div class="state-head"><h2 class="state-name" id="s-stale-h">Stale list move</h2>
-        <p class="state-ids">Garden was moved up after lists changed in another tab; nothing moved, the current order is shown. R6, AC-040</p></div>
+        <p class="state-ids">Garden was moved up after lists changed in another tab: nothing moved, the current order is shown under J3’s “This changed elsewhere.” R6, AC-040</p></div>
       <div class="frame">
         <header class="top" data-header></header>
-        <div class="page"><nav class="chips" aria-label="Lists" data-chips="stale"></nav><h3 class="display lists-head" id="lists-stale">Your lists</h3><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Someone changed this in another tab. Compare with the current values below, then save again.</p></div><ul class="notes" aria-labelledby="lists-stale" data-cards="stale" data-open-move="Garden"></ul><div data-new-list></div></div>
+        <div class="page"><nav class="chips" aria-label="Lists" data-chips="stale"></nav><div class="stale stale-top" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>This changed elsewhere.</span></p></div><h3 class="display lists-head" id="lists-stale">Your lists</h3><ul class="notes" aria-labelledby="lists-stale" data-cards="stale"></ul><div data-new-list></div></div>
       </div>
     </section>
 
@@ -189,7 +189,7 @@
   var hue = function (id) { return ((id - 1) % 4) + 1; };
   var sfx = '';   // per-frame id suffix: the gallery repeats the page, the app renders it once
   var nextId = 100;
-  var STALE = '<div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + 'Someone changed this in another tab. Compare with the current values below, then save again.</p></div>';
+  var STALE = '<div class="stale" role="alert"><p class="stale-msg">' + icon('alert', 'icon') + '<span>Someone changed this in another tab. Compare with the current values below, then save again.</span></p></div>';
 
   var LONG = 'Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.';
   var BASE = [
@@ -287,9 +287,9 @@
       + (limit ? ' aria-describedby="' + err + '" disabled' : '')
       + (el.hasAttribute('data-autofocus') ? ' autofocus' : '');
     var fl = el.getAttribute('data-flash');
-    return (fl ? flashAbove(fl) : '') + '<form class="add lists-new" id="add' + sfx + '" method="post" data-act="add-list"><div class="add-fields">'
+    return (fl ? flashAbove(fl) : '') + '<form class="add add-card lists-new" id="add' + sfx + '" method="post" data-act="add-list"><div class="add-fields">'
       + '<label class="sr-only" for="' + id + '">New list</label><input class="input" id="' + id + '" name="name" type="text" placeholder="Add a list"' + attrs + '>'
-      + '<span></span><button class="btn btn-primary" type="submit"' + (busy || limit ? ' disabled' : '') + '>Add list</button></div>'
+      + '<button class="btn btn-primary" type="submit"' + (busy || limit ? ' disabled' : '') + '>Add list</button></div>'
       + (fieldErr ? '<p class="field-error" id="' + err + '">' + esc(fieldErr) + '</p>' : '')
       + (limit ? '<p class="form-error" id="' + err + '">' + icon('alert', 'icon') + esc(limit) + '</p>' : '')
       + '</form>';

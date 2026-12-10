@@ -8,12 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="screens/app.css">
+<link rel="stylesheet" href="screens/core.css">
+<link rel="stylesheet" href="screens/account.css">
 <style>
 /* Specimen layout for this page only; the components themselves are app.css. */
 .kit { max-width: calc(var(--size-content) * 1.5); margin: 0 auto; padding: var(--spacing-6) var(--spacing-5) var(--spacing-7); }
+/* The sheet is a container too, as body is on the screens: on a phone-width viewport every specimen takes app.css's phone (and 200% text) layout, not only the 360 frames. */
+.kit { container-type: inline-size; }
 .kit-intro { margin: 0 0 var(--spacing-7); max-width: 60ch; color: var(--color-text-muted); }
 .kit-title { margin: 0 0 var(--spacing-2); overflow-wrap: break-word; font-size: var(--text-6xl); line-height: var(--leading-tight); }
-.kit-section { padding: var(--spacing-6) 0; border-top: var(--border-width-line) solid var(--color-border); }
+/* 8 px of inline room, so a focus ring on a control at the column edge is never cut. */
+.kit-section { padding: var(--spacing-6) var(--spacing-2); border-top: var(--border-width-line) solid var(--color-border); }
 .kit-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--spacing-2) var(--spacing-4); margin-bottom: var(--spacing-5); }
 .kit-head h2 { margin: 0; font-size: var(--text-5xl); line-height: var(--leading-tight); }
 .kit-base { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
@@ -30,7 +35,8 @@
 .kit-head > * { min-width: 0; overflow-wrap: break-word; }
 .spec figcaption { color: var(--color-text-muted); font-size: var(--text-sm); }   /* muted ink, about 70% */
 .spec-row { display: flex; flex-wrap: wrap; gap: var(--spacing-2); align-items: center; }
-.spec.tag-room .top { margin-bottom: var(--spacing-6); }
+.spec.tag-room .top { margin-bottom: calc(var(--spacing-7) * 1.5); }
+.span-all { grid-column: 1 / -1; }
 .cap-top figcaption { order: -1; }
 .room-below { padding-bottom: calc(var(--spacing-7) * 2.5); }
 .room-above { padding-top: calc(var(--spacing-7) * 3.5); }
@@ -40,8 +46,29 @@
 .spec .top, .spec .page { margin: 0; max-width: none; }
 .spec .top { padding-inline: 0; }
 .phone .top { padding-inline: var(--spacing-4); }
+.spec .out { margin: 0; padding: 0; max-width: none; }
+.spec .phone .out { padding: var(--spacing-5) var(--spacing-4); }
+.spec .phone > .page { padding-block: var(--spacing-3); }
+/* 200% text on a phone: the frame keeps the app's narrow insets. */
+@container (max-width: 15rem) {
+  .phone .top { padding-inline: var(--spacing-2); }
+  .spec .phone .out { padding: var(--spacing-4) var(--spacing-2); }
+}
+/* On a phone-width viewport the sheet drops its own gutters around the 360 frames, so a
+   frame is a real 360 px phone; text and the other specimens keep a 12 px inset. */
+@media (max-width: 30rem) {
+  .kit, .kit-section { padding-inline: 0; }
+  .kit-title, .kit-intro, .kit-head, .kit-sub, .spec { padding-inline: var(--spacing-3); }
+  .spec:has(> .phone) { padding-inline: 0; }
+  .spec:has(> .phone) > figcaption { padding-inline: var(--spacing-3); }
+  /* The sheet's own headings follow the viewport, so their longest word fits whole at 200% text. */
+  .kit-title { font-size: clamp(var(--text-2xl), 12vw, var(--text-6xl)); }
+  .kit-head h2 { font-size: clamp(var(--text-xl), 9vw, var(--text-5xl)); }
+}
 .spec .note, .spec .empty { margin-bottom: var(--spacing-2); }
 .spec .chips { margin-bottom: 0; }
+/* In a phone frame the open edit card keeps to the column: no overhang past the frame's edge. */
+.phone .rows > .row:has(.row-edit[open]) { margin-inline: 0; }
 </style>
 </head>
 <body>
@@ -57,11 +84,11 @@
 
 <main class="kit">
   <h1 class="kit-title display">Components</h1>
-  <p class="kit-intro">Every piece the Todo screens are built from, in each of its states. Screens link screens/app.css and use these as they are. Phone layouts are shown in 360 px frames.</p>
+  <p class="kit-intro">Every piece the Todo screens are built from, in each of its states. Screens link screens/app.css and use these as they are; the layouts only some screens use (the open edit card, the overview grid, confirm, error) come from screens/core.css and screens/account.css, linked here too. Phone layouts are shown in 360 px frames.</p>
 
   <!-- ===== Header ===== -->
   <section class="kit-section" id="c-header" aria-labelledby="h-header">
-    <div class="kit-head"><h2 id="h-header" class="display">Header</h2><p class="kit-base">Builds on <b>custom</b> (a link, a link, a form). AC-004, AC-005</p></div>
+    <div class="kit-head"><h2 id="h-header" class="display">Header</h2><p class="kit-base">Builds on <b>custom</b> (a link, a link, a form). <span class="nowrap">AC-004</span>, <span class="nowrap">AC-005</span></p></div>
     <div class="grid grid-wide">
       <figure class="spec">
         <header class="top">
@@ -103,7 +130,7 @@
             <form><button class="btn" type="button">Sign out</button></form>
           </header>
         </div>
-        <figcaption>Phone (390 and below): Sign out turns quiet text, still 44 px tall and always visible</figcaption>
+        <figcaption>Phone (390 and below): Sign out stays the outlined secondary button, 44 px tall and always visible; at 200% text the brand takes its own line and the initials and Sign out share one start-aligned row</figcaption>
       </figure>
       <figure class="spec">
         <div class="phone">
@@ -120,7 +147,7 @@
 
   <!-- ===== Buttons ===== -->
   <section class="kit-section" id="c-buttons" aria-labelledby="h-buttons">
-    <div class="kit-head"><h2 id="h-buttons" class="display">Buttons</h2><p class="kit-base">Builds on <b>native &lt;button&gt;</b>; Cancel may be a link. AC-028</p></div>
+    <div class="kit-head"><h2 id="h-buttons" class="display">Buttons</h2><p class="kit-base">Builds on <b>native &lt;button&gt;</b>; Cancel may be a link. <span class="nowrap">AC-028</span></p></div>
     <div class="grid">
       <figure class="spec"><div class="spec-row"><button class="btn btn-primary" type="button">Add</button><button class="btn btn-primary" type="button" data-demo="hover">Add</button><button class="btn btn-primary" type="button" data-demo="focus">Add</button><button class="btn btn-primary" type="button" disabled>Adding…</button></div>
         <figcaption>Primary: default, hover, focus, in flight</figcaption></figure>
@@ -135,7 +162,7 @@
 
   <!-- ===== Icon buttons ===== -->
   <section class="kit-section" id="c-icons" aria-labelledby="h-icons">
-    <div class="kit-head"><h2 id="h-icons" class="display">Icon buttons</h2><p class="kit-base">Builds on <b>native &lt;button&gt;</b> (delete) and <b>&lt;details&gt;</b> (edit, move, calendar). AC-026, AC-040</p></div>
+    <div class="kit-head"><h2 id="h-icons" class="display">Icon buttons</h2><p class="kit-base">Builds on <b>native &lt;button&gt;</b> (delete) and <b>&lt;details&gt;</b> (edit, move, calendar). <span class="nowrap">AC-026</span>, <span class="nowrap">AC-040</span></p></div>
     <div class="grid">
       <figure class="spec"><div class="spec-row">
         <button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Buy milk'"><svg><use href="#i-del"/></svg></button>
@@ -182,7 +209,7 @@
   </section>
 
   <section class="kit-section" id="c-date" aria-labelledby="h-date">
-    <div class="kit-head"><h2 id="h-date" class="display">Date input</h2><p class="kit-base">Builds on <b>native &lt;input type=date&gt;</b> in a Field. AC-023</p></div>
+    <div class="kit-head"><h2 id="h-date" class="display">Date input</h2><p class="kit-base">Builds on <b>native &lt;input type=date&gt;</b> in a Field. <span class="nowrap">AC-023</span></p></div>
     <div class="grid">
       <figure class="spec"><div class="field"><label class="field-label" for="d1">Due date</label><input class="input" id="d1" type="date" value="2026-12-12"></div>
         <figcaption>Default</figcaption></figure>
@@ -194,25 +221,25 @@
   </section>
 
   <section class="kit-section" id="c-select" aria-labelledby="h-select">
-    <div class="kit-head"><h2 id="h-select" class="display">Select: timezone</h2><p class="kit-base">Builds on <b>native &lt;select&gt;</b> with &lt;optgroup&gt; per region, in a Field. AC-060, AC-061</p></div>
+    <div class="kit-head"><h2 id="h-select" class="display">Select: timezone</h2><p class="kit-base">Builds on <b>native &lt;select&gt;</b> with &lt;optgroup&gt; per region, in a Field. <span class="nowrap">AC-060</span>, <span class="nowrap">AC-061</span></p></div>
     <div class="grid">
       <figure class="spec"><div class="field"><label class="field-label" for="z1">Timezone</label>
-        <span class="select"><select class="input" id="z1"><optgroup label="Africa"><option>Africa/Lagos</option><option>Africa/Nairobi</option></optgroup><optgroup label="Europe"><option>Europe/Amsterdam</option><option selected>Europe/London</option><option>Europe/Lisbon</option></optgroup><optgroup label="Other"><option>UTC</option></optgroup></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span></div>
-        <figcaption>Default, current zone selected</figcaption></figure>
+        <span class="select"><select class="input" id="z1"><optgroup label="Africa"><option>Africa/Lagos</option><option>Africa/Nairobi</option></optgroup><optgroup label="Europe"><option>Europe/Amsterdam</option><option selected>Europe/London</option><option>Europe/Lisbon</option></optgroup><optgroup label="Other"><option>UTC</option></optgroup></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span><p class="select-current" aria-hidden="true">Current: Europe/London</p></div>
+        <figcaption>Default, current zone selected; the select fills the field. At 200% text a long zone is cut, so a “Current: &lt;zone&gt;” line under it names it in full</figcaption></figure>
       <figure class="spec"><div class="field"><label class="field-label" for="z2">Timezone</label>
-        <span class="select"><select class="input" id="z2" data-demo="focus"><optgroup label="Europe"><option selected>Europe/Amsterdam</option><option>Europe/London</option></optgroup></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span></div>
+        <span class="select"><select class="input" id="z2" data-demo="focus"><optgroup label="Europe"><option selected>Europe/Amsterdam</option><option>Europe/London</option></optgroup></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span><p class="select-current" aria-hidden="true">Current: Europe/Amsterdam</p></div>
         <figcaption>Focused</figcaption></figure>
       <figure class="spec"><div class="field"><label class="field-label" for="z3">Timezone</label>
-        <span class="select"><select class="input" id="z3" aria-invalid="true" aria-describedby="z3-err"><optgroup label="Europe"><option selected>Europe/Amsterdam</option></optgroup></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span><p class="field-error" id="z3-err">Choose a timezone from the list.</p></div>
+        <span class="select"><select class="input" id="z3" aria-invalid="true" aria-describedby="z3-err"><optgroup label="Europe"><option selected>Europe/Amsterdam</option></optgroup></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span><p class="select-current" aria-hidden="true">Current: Europe/Amsterdam</p><p class="field-error" id="z3-err">Choose a timezone from the list.</p></div>
         <figcaption>Error (AC-061)</figcaption></figure>
     </div>
   </section>
 
   <!-- ===== Chips ===== -->
   <section class="kit-section" id="c-chips" aria-labelledby="h-chips">
-    <div class="kit-head"><h2 id="h-chips" class="display">Chips: list nav</h2><p class="kit-base">Builds on <b>custom</b> (links in a &lt;nav&gt;; aria-current on the open list). AC-010</p></div>
+    <div class="kit-head"><h2 id="h-chips" class="display">Chips: list nav</h2><p class="kit-base">Builds on <b>custom</b> (links in a &lt;nav&gt;; aria-current on the open list). <span class="nowrap">AC-010</span></p></div>
     <div class="grid grid-wide">
-      <figure class="spec">
+      <figure class="spec span-all">
         <nav class="chips" aria-label="Lists">
           <a class="chip" href="#"><span class="chip-name">All lists</span></a>
           <a class="chip" data-hue="1" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
@@ -226,13 +253,23 @@
         <div class="phone"><div class="page">
           <nav class="chips" aria-label="Lists on phone">
             <a class="chip" href="#"><span class="chip-name">All lists</span></a>
-            <a class="chip" data-hue="1" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+            <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
             <a class="chip" data-hue="2" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
             <a class="chip" data-hue="3" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
-            <a class="chip" data-hue="1" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Trip to Lisbon</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
+            <a class="chip" data-hue="1" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Trip to Lisbon</span><span class="chip-count">4<span class="sr-only"> open</span></span></a>
+            <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garden</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
           </nav>
         </div></div>
-        <figcaption>360 px: one line, scrolls sideways</figcaption>
+        <figcaption>360 px: one line, scrolls sideways; on load the current list (Trip to Lisbon) scrolls into view 24 px in from the edge, clear of the 16 px fade</figcaption>
+      </figure>
+      <figure class="spec">
+        <div class="spec-row">
+          <a class="chip" data-hue="1" href="#" aria-current="page"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Home</span><span class="chip-count">5<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="2" href="#" data-demo="hover"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Work</span><span class="chip-count">12<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="3" href="#" data-demo="focus"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Groceries</span><span class="chip-count">8<span class="sr-only"> open</span></span></a>
+          <a class="chip" data-hue="4" href="#"><span class="chip-dot" aria-hidden="true"></span><span class="chip-name">Garden</span><span class="chip-count">0<span class="sr-only"> open</span></span></a>
+        </div>
+        <figcaption>Each state on its own, at every width: current (lime), hover (Work), focus (Groceries), default (Garden)</figcaption>
       </figure>
       <figure class="spec">
         <nav class="chips" aria-label="Lists, long name">
@@ -303,14 +340,14 @@
 
   <!-- ===== Notes ===== -->
   <section class="kit-section" id="c-notes" aria-labelledby="h-notes">
-    <div class="kit-head"><h2 id="h-notes" class="display">Note</h2><p class="kit-base">Builds on <b>custom</b>. Pastel and black ink in both modes. AC-010, AC-020</p></div>
+    <div class="kit-head"><h2 id="h-notes" class="display">Note</h2><p class="kit-base">Builds on <b>custom</b>. Pastel and black ink in both modes. <span class="nowrap">AC-010</span>, <span class="nowrap">AC-020</span></p></div>
     <div class="grid grid-wide">
       <figure class="spec">
-        <div class="note" data-hue="1"><h3 class="note-title">Home</h3><p class="note-sub">5 open, <span class="note-overdue">1 overdue</span></p></div>
-        <figcaption>The list’s header note, with an overdue count</figcaption>
+        <div class="note-wrap"><div class="note" data-hue="1"><h3 class="note-title">Home</h3><p class="note-sub">5 open <span class="badge">1 overdue</span></p></div><details class="note-edit"><summary class="btn icon-btn" aria-label="Rename 'Home'"><svg><use href="#i-edit"/></svg></summary></details></div>
+        <figcaption>The list’s header note, with an overdue count and its rename pencil</figcaption>
       </figure>
       <figure class="spec">
-        <div class="phone"><div class="page"><div class="note" data-hue="3"><h3 class="note-title">Groceries</h3><p class="note-sub">8 open</p></div></div></div>
+        <div class="phone"><div class="page"><div class="note-wrap"><div class="note" data-hue="3"><h3 class="note-title">Groceries</h3><p class="note-sub">8 open</p></div><details class="note-edit"><summary class="btn icon-btn" aria-label="Rename 'Groceries'"><svg><use href="#i-edit"/></svg></summary></details></div></div></div>
         <figcaption>360 px: the same −1.5° tilt and shadow</figcaption>
       </figure>
     </div>
@@ -333,13 +370,13 @@
           <li><a class="card" data-hue="1" href="#"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open</span></a></li>
         </ul>
       </div></div>
-      <figcaption>360 px overview: two notes across, still alternating −1.5° / +1.2°</figcaption>
+      <figcaption>360 px overview: two notes across (one across when a half is under 9 rem, as at 200% text), still alternating −1.5° / +1.2°</figcaption>
     </figure>
     <h3 class="kit-sub">Long name (200 characters)</h3>
     <div class="grid grid-wide">
       <figure class="spec">
-        <div class="note" data-hue="2"><h3 class="note-title note-title-long">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</h3><p class="note-sub">12 open</p></div>
-        <figcaption>Header note: over ~60 characters the name steps down to the Headline role (2 rem) and wraps in full, never clipped</figcaption>
+        <div class="note-wrap"><div class="note" data-hue="2"><h3 class="note-title note-title-long">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</h3><p class="note-sub">12 open</p></div><details class="note-edit"><summary class="btn icon-btn" aria-label="Rename 'Everything for the move to the new flat in March'"><svg><use href="#i-edit"/></svg></summary></details></div>
+        <figcaption>Header note: over ~60 characters the name steps down to the Headline role (2 rem) and wraps in full; on phones it clamps to 3 lines, and the full name stays in the DOM and the page title</figcaption>
       </figure>
       <figure class="spec">
         <ul class="notes" style="grid-template-columns: minmax(0, 18rem)"><li><a class="card" data-hue="2" href="#"><span class="card-title">Everything for the move to the new flat in March: boxes, the van, meter readings, the broadband switch, the change of address for the bank and the doctor, and handing the 2 old keys back to the agent.</span><span class="card-meta">12 open</span></a></li></ul>
@@ -350,7 +387,7 @@
 
   <!-- ===== Badge ===== -->
   <section class="kit-section" id="c-badge" aria-labelledby="h-badge">
-    <div class="kit-head"><h2 id="h-badge" class="display">Overdue badge</h2><p class="kit-base">Builds on <b>custom</b>. Always a word, never colour alone. AC-050</p></div>
+    <div class="kit-head"><h2 id="h-badge" class="display">Overdue badge</h2><p class="kit-base">Builds on <b>custom</b>. Always a word, never colour alone. <span class="nowrap">AC-050</span></p></div>
     <div class="grid">
       <figure class="spec"><div class="spec-row"><span class="row-meta">Due 5 Dec <span class="badge">Overdue</span></span></div><figcaption>In a row</figcaption></figure>
       <figure class="spec"><div class="card tilt-alt" data-hue="1" style="min-height:0"><span class="card-title">Trip to Lisbon</span><span class="card-meta">4 open <span class="badge">2 overdue</span></span></div><figcaption>On a note: alarm ink on pastel, in both modes</figcaption></figure>
@@ -359,7 +396,7 @@
 
   <!-- ===== Checkbox ===== -->
   <section class="kit-section" id="c-check" aria-labelledby="h-check">
-    <div class="kit-head"><h2 id="h-check" class="display">Checkbox: done toggle</h2><p class="kit-base">Builds on <b>native &lt;button&gt;</b> in a one-field form that posts the target state and version. AC-025</p></div>
+    <div class="kit-head"><h2 id="h-check" class="display">Checkbox: done toggle</h2><p class="kit-base">Builds on <b>native &lt;button&gt;</b> in a one-field form that posts the target state and version. <span class="nowrap">AC-025</span></p></div>
     <div class="spec-row" style="gap: var(--spacing-6)">
       <figure class="spec"><form><button class="check" type="button" aria-label="Mark 'Buy milk' done"><svg><use href="#i-check"/></svg></button></form><figcaption>Not done</figcaption></figure>
       <figure class="spec"><form><button class="check" type="button" aria-label="Mark 'Buy bread' done" data-demo="hover"><svg><use href="#i-check"/></svg></button></form><figcaption>Hover: previews the tick</figcaption></figure>
@@ -371,13 +408,13 @@
 
   <!-- ===== Todo row ===== -->
   <section class="kit-section" id="c-row" aria-labelledby="h-row">
-    <div class="kit-head"><h2 id="h-row" class="display">Todo row</h2><p class="kit-base">Builds on <b>custom</b>; edit and move are <b>&lt;details&gt;</b>; with JS the handle also drags. AC-020, AC-024–026, AC-040, AC-041, AC-050</p></div>
+    <div class="kit-head"><h2 id="h-row" class="display">Todo row</h2><p class="kit-base">Builds on <b>custom</b>; edit and move are <b>&lt;details&gt;</b>; with JS the handle also drags. <span class="nowrap">AC-020</span>, <span class="nowrap">AC-024–026</span>, <span class="nowrap">AC-040</span>, <span class="nowrap">AC-041</span>, <span class="nowrap">AC-050</span></p></div>
     <div class="grid grid-stack">
       <figure class="spec">
         <ul class="rows" aria-label="Open todos">
           <li class="row" id="todo-1">
             <form><button class="check" type="button" aria-label="Mark 'Call the plumber about the kitchen tap' done"><svg><use href="#i-check"/></svg></button></form>
-            <div class="row-body"><div class="row-title">Call the plumber about the kitchen tap</div><div class="row-meta">Due 7 Dec <span class="badge">Overdue</span></div></div>
+            <div class="row-body"><div class="row-title">Call the plumber about the kitchen tap</div><div class="row-meta">Due 7 Dec 2026 <span class="badge">Overdue</span></div></div>
             <div class="row-actions">
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Call the plumber about the kitchen tap'"><svg><use href="#i-del"/></svg></button></form>
               <details class="row-edit" role="group" aria-label="Edit 'Call the plumber about the kitchen tap'"><summary class="btn icon-btn" aria-label="Edit 'Call the plumber about the kitchen tap'"><svg><use href="#i-edit"/></svg></summary></details>
@@ -423,12 +460,12 @@
         <div class="phone"><div class="page">
           <ul class="rows" aria-label="Open todos on phone">
             <li class="row">
-              <form><button class="check" type="button" aria-label="Mark 'Book dentist appointment' done"><svg><use href="#i-check"/></svg></button></form>
-              <div class="row-body"><div class="row-title">Book dentist appointment</div><div class="row-meta">Due 15 Dec 2026</div></div>
+              <form><button class="check" type="button" aria-label="Mark 'Book the dentist' done"><svg><use href="#i-check"/></svg></button></form>
+              <div class="row-body"><div class="row-title">Book the dentist</div><div class="row-meta">Due 15 Dec 2026</div></div>
               <div class="row-actions">
-                <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Book dentist appointment'"><svg><use href="#i-del"/></svg></button></form>
-                <details class="row-edit" role="group" aria-label="Edit 'Book dentist appointment'"><summary class="btn icon-btn" aria-label="Edit 'Book dentist appointment'"><svg><use href="#i-edit"/></svg></summary></details>
-                <details class="pop-anchor" role="group" aria-label="Move 'Book dentist appointment'"><summary class="btn icon-btn handle" aria-label="Move 'Book dentist appointment'"><svg><use href="#i-grip"/></svg></summary>
+                <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Book the dentist'"><svg><use href="#i-del"/></svg></button></form>
+                <details class="row-edit" role="group" aria-label="Edit 'Book the dentist'"><summary class="btn icon-btn" aria-label="Edit 'Book the dentist'"><svg><use href="#i-edit"/></svg></summary></details>
+                <details class="pop-anchor" role="group" aria-label="Move 'Book the dentist'"><summary class="btn icon-btn handle" aria-label="Move 'Book the dentist'"><svg><use href="#i-grip"/></svg></summary>
                   <div class="popup move-menu"><button class="btn" type="button">Move down</button></div></details>
               </div>
             </li>
@@ -444,12 +481,12 @@
             </li>
           </ul>
         </div></div>
-        <figcaption>360 px: the icons sit right-aligned on their own line</figcaption>
+        <figcaption>360 px: the icons share the title line; the title wraps beside them</figcaption>
       </figure>
     </div>
 
     <div class="grid grid-3">
-      <figure class="spec room-below cap-top">
+      <figure class="spec cap-top">
         <ul class="rows" aria-label="Move menu, first row">
           <li class="row">
             <form><button class="check" type="button" aria-label="Mark 'Pay the window cleaner' done"><svg><use href="#i-check"/></svg></button></form>
@@ -464,7 +501,7 @@
         </ul>
         <figcaption>Move menu open on the first row: no Move up</figcaption>
       </figure>
-      <figure class="spec room-below cap-top">
+      <figure class="spec cap-top">
         <ul class="rows" aria-label="Move menu, middle row">
           <li class="row">
             <form><button class="check" type="button" aria-label="Mark 'Fix the squeaky hinge' done"><svg><use href="#i-check"/></svg></button></form>
@@ -477,9 +514,9 @@
             </div>
           </li>
         </ul>
-        <figcaption>Move menu open on a middle row, Move up hovered</figcaption>
+        <figcaption>Move menu open on a middle row, Move up hovered: it opens under the row, in flow</figcaption>
       </figure>
-      <figure class="spec room-below cap-top">
+      <figure class="spec cap-top">
         <ul class="rows" aria-label="Move menu, last row">
           <li class="row">
             <form><button class="check" type="button" aria-label="Mark 'Order new bike light' done"><svg><use href="#i-check"/></svg></button></form>
@@ -562,8 +599,8 @@
               <form><button class="btn icon-btn icon-btn-danger" type="button" aria-label="Delete 'Return library books'"><svg><use href="#i-del"/></svg></button></form>
               <details class="row-edit" role="group" aria-label="Edit 'Return library books'" open><summary class="btn icon-btn" aria-label="Edit 'Return library books'"><svg><use href="#i-edit"/></svg></summary>
                 <form class="edit-form">
-                  <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Someone changed this in another tab. Compare with the current values below, then save again.</p></div>
-                  <div class="field"><label class="field-label" for="e5a">Title</label><div class="field-row"><input class="input" id="e5a" type="text" value="Return library books and pay the fine" aria-describedby="e5a-cur"><p class="field-current" id="e5a-cur">Current value: <b>Return library books</b></p></div></div>
+                  <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Someone changed this in another tab. Compare with the current values below, then save again.</span></p></div>
+                  <div class="field"><label class="field-label" for="e5a">Title</label><input class="input" id="e5a" type="text" value="Return library books and pay the fine" aria-describedby="e5a-cur"><p class="field-current" id="e5a-cur">Current value: <b>Return library books</b></p></div>
                   <div class="field edit-date"><label class="field-label" for="e5b">Due date</label><input class="input" id="e5b" type="date" value="2026-12-12"></div>
                   <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div>
                 </form></details>
@@ -571,7 +608,7 @@
             </div>
           </li>
         </ul>
-        <figcaption>Edit, stale: your input kept, the current value beside it (R6)</figcaption>
+        <figcaption>Edit, stale: the panel on top, then your input kept with the current value under it (R6)</figcaption>
       </figure>
       <figure class="spec">
         <div class="phone"><ul class="rows" aria-label="360 px: the fields span the row under the icons">
@@ -655,7 +692,7 @@
 
   <!-- ===== Add form + phone date popup ===== -->
   <section class="kit-section" id="c-add" aria-labelledby="h-add">
-    <div class="kit-head"><h2 id="h-add" class="display">Add form</h2><p class="kit-base">Builds on <b>native</b> form, input and date; on phone the date is a <b>&lt;details&gt;</b> popup. Flows J1, AC-021–023, AC-028</p></div>
+    <div class="kit-head"><h2 id="h-add" class="display">Add form</h2><p class="kit-base">Builds on <b>native</b> form, input and date; on phone the date is a <b>&lt;details&gt;</b> popup. Flows J1, <span class="nowrap">AC-021–023</span>, <span class="nowrap">AC-028</span></p></div>
     <div class="grid grid-stack">
       <figure class="spec">
         <form class="add" style="margin:0">
@@ -665,7 +702,7 @@
             <button class="btn btn-primary" type="button">Add</button>
           </div>
         </form>
-        <figcaption>Desktop: title, optional date, Add</figcaption>
+        <figcaption>Default: title, optional date, Add</figcaption>
       </figure>
       <figure class="spec">
         <form class="add" style="margin:0">
@@ -713,7 +750,6 @@
         <form class="add" style="margin:0">
           <div class="add-fields">
             <label class="sr-only" for="a5">New list</label><input class="input" id="a5" type="text" value="Birthday party" aria-describedby="a5-err">
-            <span></span>
             <button class="btn btn-primary" type="button">Add list</button>
           </div>
           <p class="form-error" id="a5-err"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>You can have at most 50 lists.</p>
@@ -724,7 +760,6 @@
         <form class="add" style="margin:0">
           <div class="add-fields">
             <label class="sr-only" for="a8">New list</label><input class="input" id="a8" type="text" placeholder="Add a list" disabled aria-describedby="a8-err">
-            <span></span>
             <button class="btn btn-primary" type="button" disabled>Add list</button>
           </div>
           <p class="form-error" id="a8-err"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>You can have at most 50 lists.</p>
@@ -795,7 +830,7 @@
 
   <!-- ===== Flash ===== -->
   <section class="kit-section" id="c-flash" aria-labelledby="h-flash">
-    <div class="kit-head"><h2 id="h-flash" class="display">Flash</h2><p class="kit-base">Builds on <b>custom</b>, server-rendered (not Base UI Toast: it must work without JS). Mint for success, peach for notices. R5, AC-029</p></div>
+    <div class="kit-head"><h2 id="h-flash" class="display">Flash</h2><p class="kit-base">Builds on <b>custom</b>, server-rendered (not Base UI Toast: it must work without JS). Mint for success, peach for notices. R5, <span class="nowrap">AC-029</span></p></div>
     <div class="grid grid-wide">
       <figure class="spec"><div class="flash" role="status"><span class="flash-text">Todo added</span></div><figcaption>Success</figcaption></figure>
       <figure class="spec"><div class="flash" role="status"><span class="flash-text">List created: Groceries</span></div><figcaption>Success naming the item</figcaption></figure>
@@ -814,43 +849,84 @@
   <section class="kit-section" id="c-stale" aria-labelledby="h-stale">
     <div class="kit-head"><h2 id="h-stale" class="display">Stale panel</h2><p class="kit-base">Builds on <b>custom</b>; re-rendered with the current data. R6</p></div>
     <div class="grid grid-wide">
-      <figure class="spec"><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Someone changed this in another tab. Compare with the current values below, then save again.</p></div><figcaption>On its own (a move, a toggle)</figcaption></figure>
-      <figure class="spec"><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Someone changed this in another tab. Compare with the current values below, then save again.</p>
-        <div class="field"><label class="field-label" for="s1">Title</label><div class="field-row"><input class="input" id="s1" type="text" value="Return library books and pay the fine" aria-describedby="s1-cur"><p class="field-current" id="s1-cur">Current value: <b>Return library books</b></p></div></div>
-        <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div></div>
-        <figcaption>With a field: your input kept, the current value beside it</figcaption></figure>
+      <figure class="spec"><div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Someone changed this in another tab. Compare with the current values below, then save again.</span></p></div><figcaption>On its own (a move, a toggle)</figcaption></figure>
+      <figure class="spec"><form class="edit-form">
+        <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Someone changed this in another tab. Compare with the current values below, then save again.</span></p></div>
+        <div class="field"><label class="field-label" for="s1">Title</label><input class="input" id="s1" type="text" value="Return library books and pay the fine" aria-describedby="s1-cur"><p class="field-current" id="s1-cur">Current value: <b>Return library books</b></p></div>
+        <div class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Save</button></div></form>
+        <figcaption>With a field: the panel on top; under it, outside the panel, your input kept with the current value</figcaption></figure>
     </div>
   </section>
 
   <!-- ===== Confirm ===== -->
   <section class="kit-section" id="c-confirm" aria-labelledby="h-confirm">
-    <div class="kit-head"><h2 id="h-confirm" class="display">Confirm card</h2><p class="kit-base">Builds on <b>custom</b>: its own page, not a modal (R4). AC-015, AC-030, AC-032</p></div>
+    <div class="kit-head"><h2 id="h-confirm" class="display">Confirm card</h2><p class="kit-base">Builds on <b>custom</b>: its own page, not a modal (R4). <span class="nowrap">AC-015</span>, <span class="nowrap">AC-030</span>, <span class="nowrap">AC-032</span></p></div>
     <div class="grid grid-wide">
       <figure class="spec"><div class="confirm"><h3 class="confirm-q">Mark 5 todos as done?</h3>
         <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Mark 5 done</button></form></div>
         <figcaption>Reversible (Mark all done): the lime primary</figcaption></figure>
-      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete ‘Home’?</h3><p class="confirm-detail">12 todos will be deleted. This can’t be undone.</p>
+      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete <span class="nowrap"><span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</span></h3><p class="confirm-detail">12 todos will be deleted.</p><p class="confirm-final">This can’t be undone.</p>
         <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-danger" type="button">Delete list</button></form></div>
         <figcaption>Irreversible (Delete list, Clear completed, Delete my data): the danger button, alarm text and outline on paper; the label says what goes</figcaption></figure>
-      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete 3 completed todos from ‘Home’?</h3><p class="confirm-detail">This can’t be undone.</p>
+      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete 3 completed todos from <span class="nowrap"><span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</span></h3><p class="confirm-final">This can’t be undone.</p>
         <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-danger" type="button" data-demo="hover">Delete 3 todos</button></form></div>
         <figcaption>Irreversible, hover: the alarm wash</figcaption></figure>
       <figure class="spec"><div class="confirm">
-        <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>This list changed. Review and confirm again.</p></div>
+        <div class="stale" role="alert"><p class="stale-msg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>This list changed. Review and confirm again.</span></p></div>
         <h3 class="confirm-q">Mark 6 todos as done?</h3>
         <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Mark 6 done</button></form></div>
         <figcaption>Stale re-confirm, with the new count</figcaption></figure>
+      <figure class="spec"><div class="confirm"><h3 class="confirm-q">Delete <span class="nowrap"><span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</span></h3><p class="confirm-detail">12 todos will be deleted.</p><p class="confirm-final">This can’t be undone.</p>
+        <form class="confirm-bar"><button class="btn btn-plain" type="button" disabled>Cancel</button><button class="btn btn-danger" type="button" disabled>Deleting…</button></form></div>
+        <figcaption>In flight (Confirm pressed): Cancel and the confirm both disabled until the page loads, same size, only dimmed (AC-028)</figcaption></figure>
+      <figure class="spec"><div class="phone"><div class="page"><div class="confirm"><h3 class="confirm-q">Mark 5 todos as done?</h3>
+        <form class="confirm-bar"><a class="btn btn-plain" href="#">Cancel</a><button class="btn btn-primary" type="button">Mark 5 done</button></form></div></div></div>
+        <figcaption>360 px: Cancel and the confirm split the row in equal halves; at 200% text they stack, the confirm first, both full width</figcaption></figure>
+      <figure class="spec"><div class="phone"><div class="page"><div class="confirm"><h3 class="confirm-q">Delete <span class="nowrap"><span class="list-dot" data-hue="1" aria-hidden="true"></span>‘Home’?</span></h3><p class="confirm-detail">12 todos will be deleted.</p><p class="confirm-final">This can’t be undone.</p>
+        <form class="confirm-bar"><button class="btn btn-plain" type="button" disabled>Cancel</button><button class="btn btn-danger" type="button" disabled>Deleting…</button></form></div></div></div>
+        <figcaption>360 px, in flight: both halves disabled</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Error card ===== -->
+  <section class="kit-section" id="c-error" aria-labelledby="h-error">
+    <div class="kit-head"><h2 id="h-error" class="display">Error card</h2><p class="kit-base">Builds on <b>custom</b>: its own page when an action without a form fails. R7</p></div>
+    <div class="grid grid-stack">
+      <figure class="spec"><div class="out"><div class="out-text">
+          <h3 class="out-head">Couldn’t delete the list ‘Home’.</h3>
+          <p class="lede">Nothing was changed.</p>
+          <div class="out-actions"><form><button class="btn btn-primary" type="button">Try again</button></form><a class="btn btn-wrap btn-back" href="#" aria-label="Back to the list ‘Home’"><span>Back to the list&nbsp;‘Home’</span></a></div>
+          <p class="ref">Reference: 7d3a91c0e5f24b8a9c61f02b4e8d53a7</p>
+        </div></div>
+        <figcaption>Default: what failed and that nothing changed; Try again re-sends the same request; the way back; the request’s trace id as the reference</figcaption></figure>
+      <figure class="spec"><div class="phone"><div class="out"><div class="out-text">
+          <h3 class="out-head">Couldn’t delete the list ‘Home’.</h3>
+          <p class="lede">Nothing was changed.</p>
+          <div class="out-actions"><form><button class="btn btn-primary" type="button">Try again</button></form><a class="btn btn-wrap btn-back" href="#" aria-label="Back to the list ‘Home’"><span>Back to the list&nbsp;‘Home’</span></a></div>
+          <p class="ref">Reference: 7d3a91c0e5f24b8a9c61f02b4e8d53a7</p>
+        </div></div></div>
+        <figcaption>360 px: Try again fills the column, the way back under it</figcaption></figure>
     </div>
   </section>
 
   <!-- ===== Empty ===== -->
   <section class="kit-section" id="c-empty" aria-labelledby="h-empty">
-    <div class="kit-head"><h2 id="h-empty" class="display">Empty state</h2><p class="kit-base">Builds on <b>custom</b>: a blank note, dashed. AC-010, AC-020</p></div>
+    <div class="kit-head"><h2 id="h-empty" class="display">Empty state</h2><p class="kit-base">Builds on <b>custom</b>: a blank note, dashed. <span class="nowrap">AC-010</span>, <span class="nowrap">AC-020</span></p></div>
     <div class="grid grid-wide">
       <figure class="spec"><div class="empty"><h3 class="empty-title">No lists yet</h3><p class="empty-text">Name your first list in the field below, then press Enter.</p></div><figcaption>No lists (first sign-in)</figcaption></figure>
       <figure class="spec"><div class="empty"><h3 class="empty-title">No todos yet</h3><p class="empty-text">Type your first todo in the field below, then press Enter.</p></div><figcaption>No todos in this list</figcaption></figure>
     </div>
   </section>
 </main>
+<script>
+// As on the list screen: the current chip scrolls into view, the scroller's 24 px inset from the edge.
+document.querySelectorAll('.chips').forEach(function (nav) {
+  var c = nav.querySelector('[aria-current]');
+  if (!c) return;
+  var inset = parseFloat(getComputedStyle(nav).scrollPaddingInlineStart) || 0;
+  var left = c.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft;
+  if (left + c.offsetWidth > nav.clientWidth - inset) nav.scrollLeft = left - inset;
+});
+</script>
 </body>
 </html>
